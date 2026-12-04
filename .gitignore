@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+node_modules/
+.next/
+artifacts/*
+!artifacts/.gitkeep
+*.sqlite*
