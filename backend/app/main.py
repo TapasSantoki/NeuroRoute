@@ -1,3 +1,7 @@
+import os
+
+from .documents import router as document_router
+from .library import DocumentLibrary
 from contextlib import asynccontextmanager
 from time import perf_counter
 from uuid import UUID, uuid4
@@ -23,6 +27,8 @@ def create_app(model_path=MODEL_PATH, index_path=INDEX, retriever=None, provider
         load_dotenv(ROOT / ".env")
         app.state.settings = Settings.load()
         app.state.store = Store(db_path or model_path.parent / "runs.sqlite3")
+        app.state.library = DocumentLibrary(app.state.store.path.with_name("uploads.sqlite3"))
+        app.state.upload_limit = int(os.getenv("UPLOAD_MAX_BYTES", "2097152"))
         app.state.provider = provider or GroqProvider()
         app.state.retriever = retriever
         if retriever is None and index_path.is_file():
@@ -31,6 +37,7 @@ def create_app(model_path=MODEL_PATH, index_path=INDEX, retriever=None, provider
 
     service = FastAPI(title="NeuroRoute", lifespan=lifespan)
     service.include_router(evaluation_router)
+    service.include_router(document_router)
 
     def run_query(request: QueryRequest, run: bool) -> QueryResponse:
         start = perf_counter()

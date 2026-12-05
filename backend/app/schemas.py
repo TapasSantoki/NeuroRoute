@@ -59,6 +59,9 @@ class TraceStep(BaseModel):
 
 
 class Citation(BaseModel):
+    document_id: str | None = None
+    page: int | None = None
+    corpus_version: str | None = None
     similarity: float | None = None
     document: str
     section_id: str
