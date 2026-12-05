@@ -1,0 +1,20 @@
+{
+  "name": "neuroroute",
+  "private": true,
+  "scripts": {
+    "dev": "next dev --webpack",
+    "build": "next build --webpack",
+    "start": "next start"
+  },
+  "dependencies": {
+    "next": "^16.0.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "autoprefixer": "^10.4.0",
+    "playwright-core": "^1.65.2",
+    "postcss": "^8.5.0",
+    "tailwindcss": "^3.4.17"
+  }
+}

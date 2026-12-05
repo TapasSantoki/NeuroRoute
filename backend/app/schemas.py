@@ -41,6 +41,8 @@ class TraceStep(BaseModel):
 class Citation(BaseModel):
     document: str
     section_id: str
+    title: str
+    text: str
 
 
 class Totals(BaseModel):
@@ -51,12 +53,13 @@ class Totals(BaseModel):
 
 class QueryResponse(BaseModel):
     request_id: UUID
-    status: Literal["planned"]
+    status: Literal["planned", "answered", "error"]
+    error: str | None = None
     prediction: Prediction
     plan: RoutePlan
     answer: str | None = None
     citations: list[Citation] = Field(default_factory=list)
     answer_confidence: Literal["low", "medium", "high"] | None = None
     trace: list[TraceStep]
-    stop_reason: Literal["planning_complete"]
+    stop_reason: Literal["planning_complete", "answer_complete", "execution_failed", "synthesis_pending"]
     totals: Totals

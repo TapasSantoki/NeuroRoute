@@ -53,3 +53,54 @@ Pytest reported **14 passed, 1 warning in 1.92 seconds**. The suite covers split
 ## Pending work
 
 Day 2 adds embeddings and FAISS retrieval, the provider adapter, execution and the Next.js form. Day 3 adds answer confidence, verification, escalation, enforced budgets, persisted accounting and the visible trace. Day 4 grades the paired runs on the reserved test split and measures quality, cost and latency.
+
+# Day 2 | Handbook answers
+
+Day 1 checkpoint: `c592128`. The Git index excludes the virtual environment, real environment files, generated classifiers, reports, encoder weights, FAISS index and frontend build output.
+
+## Implementation
+
+- Ingest the handbook in document order and split at its section headings. Each chunk carries its stable section ID, title, document and exact passage. Build normalized MiniLM embeddings and store the FAISS inner-product index, passages, encoder revision and corpus hash together in one atomically replaced file.
+- Load the classifier, local encoder and saved index at service startup. Plain `POST /query` preserves the Day 1 contract. The frontend requests `POST /query?run=true`, which dispatches the selected steps. Direct uses one small-model call. Lookup first retrieves three passages and sends them to the same provider with citation instructions. Expand a cited section in the answer to read the indexed source. Synthesis returns its plan pending Day 3 verification.
+- All provider calls go from FastAPI to Groq. Unknown provider charges remain null. No live baseline or quality/cost comparison is available at this stage.
+
+## Configuration and startup
+
+Use Python 3.12 and Node 24. From the project root on PowerShell:
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+npm.cmd --prefix frontend ci
+.\.venv\Scripts\python.exe -m scripts.train_classifier
+.\.venv\Scripts\python.exe -m scripts.build_index
+if (!(Test-Path .env)) { Copy-Item .env.example .env }
+notepad .env
+```
+
+Create a GroqCloud API key at [Groq Console](https://console.groq.com/keys). Set `GROQ_API_KEY` in the root `.env` to that key, save, and start or restart FastAPI. Leave the frontend environment free of credentials. The template sets `SMALL_MODEL=openai/gpt-oss-20b` and `STRONG_MODEL=openai/gpt-oss-120b`. Day 2 uses the small tier. Access and quotas depend on the Groq account. The pinned public encoder downloads on the first index build and can subsequently rebuild with `--offline`.
+
+Run the services in two PowerShell windows from the repository root:
+
+```powershell
+.\.venv\Scripts\python.exe -m uvicorn backend.app.main:app --host 127.0.0.1 --port 8000
+```
+
+```powershell
+npm.cmd --prefix frontend run dev -- --hostname 127.0.0.1 --port 3000
+```
+
+Open `http://127.0.0.1:3000`. For the exit check submit “What does ID stand for?” and “What time does event registration close?” and expand REG-1. With both services running, `node frontend/check-browser.mjs` automates these checks in headless Edge. Set `EDGE_PATH` for another Chromium installation. The live check sends two requests to Groq.
+
+## Day 2 verification
+
+| Check | Observed result |
+|---|---|
+| Real embeddings and persisted index | Built and reloaded 12 vectors of dimension 384. The registration deadline query retrieved REG-1, REG-2 and REG-3 in that order. |
+| Full Python suite after index build | 22 passed, 1 Starlette test-client deprecation warning in 15.28 s. Pip dependency check passed. |
+| Frontend | Next.js production build passed using webpack. |
+| Browser integration | Headless Edge submitted Direct and Lookup via the built Next.js UI to FastAPI. Both returned HTTP 200. Lookup opened REG-1 and displayed the exact deadline passage. This run used the real classifier and FAISS retrieval with a deterministic provider double. |
+| Live Groq browser exit check | Pending a configured GROQ_API_KEY. No live generation, answer-quality measurement or provider charge was observed. |
+
+To repeat the offline browser check, run the built frontend with `npm.cmd --prefix frontend start` and use `.\.venv\Scripts\python.exe -m uvicorn --app-dir tests browser_fixture:app --host 127.0.0.1` as the test backend. The browser script prints the model name `test-double` in this mode. Stop the fixture server before running the live check.
+
+Day 2 closure, 5 December 2026. User confirmed live manual answers. Automated Edge check passed with real Groq, HTTP 200 for both routes and REG-1 opened (returned REG-1 and REG-2). Earlier attempts encountered a time-only answer, a startup race and an invalid citation. The deadline prompt now asks for date, time and timezone.
