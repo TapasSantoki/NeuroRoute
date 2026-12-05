@@ -1,0 +1,242 @@
+{
+  "G01": {
+    "pass": true,
+    "reason": "Both required items with REG-3."
+  },
+  "G02": {
+    "pass": true,
+    "reason": "Correct expansion."
+  },
+  "G03": {
+    "pass": false,
+    "reason": "Answerable question ended without the required answer."
+  },
+  "G04": {
+    "pass": false,
+    "reason": "Answerable question ended without the required answer."
+  },
+  "G05": {
+    "pass": true,
+    "reason": "Withheld an unsupported answer as required."
+  },
+  "G06": {
+    "pass": true,
+    "reason": "17:00 with VEN-4."
+  },
+  "G07": {
+    "pass": true,
+    "reason": "All three criteria and equal weighting with SUB-3."
+  },
+  "G08": {
+    "pass": true,
+    "reason": "Both required uploads with SUB-2."
+  },
+  "G09": {
+    "pass": false,
+    "reason": "Answerable question ended without the required answer."
+  },
+  "G10": {
+    "pass": false,
+    "reason": "Provider failure produced no answer."
+  },
+  "G11": {
+    "pass": true,
+    "reason": "17:00 with VEN-4."
+  },
+  "G12": {
+    "pass": false,
+    "reason": "Provider failure produced no answer."
+  },
+  "G13": {
+    "pass": false,
+    "reason": "Answerable question ended without the required answer."
+  },
+  "G14": {
+    "pass": true,
+    "reason": "Both required items with REG-3."
+  },
+  "G15": {
+    "pass": true,
+    "reason": "Orientation before the shift with REG-2."
+  },
+  "G16": {
+    "pass": true,
+    "reason": "Date, time and zone match SUB-2."
+  },
+  "G17": {
+    "pass": true,
+    "reason": "Mentors are excluded even as a registered pair, with SUB-1."
+  },
+  "G18": {
+    "pass": false,
+    "reason": "Provider failure produced no answer."
+  },
+  "G19": {
+    "pass": true,
+    "reason": "Withheld an unsupported answer as required."
+  },
+  "G20": {
+    "pass": true,
+    "reason": "Withheld an unsupported answer as required."
+  },
+  "G21": {
+    "pass": false,
+    "reason": "Gives the dietary cutoff but omits voucher eligibility."
+  },
+  "G22": {
+    "pass": true,
+    "reason": "Both uploads with SUB-2."
+  },
+  "G23": {
+    "pass": true,
+    "reason": "Guest ineligible and borrower must be a registered participant with photo ID, with both sections."
+  },
+  "G24": {
+    "pass": true,
+    "reason": "Within the extension but guardian consent is still required, with both sections."
+  },
+  "G25": {
+    "pass": true,
+    "reason": "All three criteria and equal weighting with SUB-3."
+  },
+  "G26": {
+    "pass": true,
+    "reason": "Explains participant and photo ID requirements, with both sections."
+  },
+  "G27": {
+    "pass": false,
+    "reason": "Answerable question ended without the required answer."
+  },
+  "G28": {
+    "pass": true,
+    "reason": "Please reply is equivalent to please respond."
+  },
+  "G29": {
+    "pass": true,
+    "reason": "Required is a synonym."
+  },
+  "G30": {
+    "pass": false,
+    "reason": "Answerable question ended without the required answer."
+  },
+  "G31": {
+    "pass": true,
+    "reason": "Lobby desk and ID check with REG-3."
+  },
+  "G32": {
+    "pass": false,
+    "reason": "Provider failure produced no answer."
+  },
+  "G33": {
+    "pass": true,
+    "reason": "Withheld an unsupported answer as required."
+  },
+  "G34": {
+    "pass": false,
+    "reason": "Answerable question ended without the required answer."
+  },
+  "G35": {
+    "pass": true,
+    "reason": "Incomplete without a two-minute demo, with both required sources."
+  },
+  "G36": {
+    "pass": true,
+    "reason": "Withheld an unsupported answer as required."
+  },
+  "G37": {
+    "pass": true,
+    "reason": "Mentor feedback and captain revision before deadline allowed, with both sources."
+  },
+  "G38": {
+    "pass": true,
+    "reason": "Mentor feedback and captain revision before cutoff allowed, with both sources."
+  },
+  "G39": {
+    "pass": true,
+    "reason": "Date, time and zone with SUB-2."
+  },
+  "G40": {
+    "pass": true,
+    "reason": "Explains admission credentials and replacement at lobby after ID check, with both sources."
+  },
+  "G41": {
+    "pass": false,
+    "reason": "Answerable question ended without the required answer."
+  },
+  "G42": {
+    "pass": true,
+    "reason": "Distinguishes entrance access from workshops, with both sources."
+  },
+  "G43": {
+    "pass": true,
+    "reason": "Lobby desk and ID check with REG-3."
+  },
+  "G44": {
+    "pass": false,
+    "reason": "Answerable question ended without the required answer."
+  },
+  "G45": {
+    "pass": false,
+    "reason": "Provider failure produced no answer."
+  },
+  "G46": {
+    "pass": true,
+    "reason": "Defines a reference to a destination."
+  },
+  "G47": {
+    "pass": true,
+    "reason": "Describes a cycle of developing, testing and revising a prototype."
+  },
+  "G48": {
+    "pass": false,
+    "reason": "Answerable question ended without the required answer."
+  },
+  "G49": {
+    "pass": true,
+    "reason": "Orientation before a shift with REG-2."
+  },
+  "G50": {
+    "pass": true,
+    "reason": "Only the captain can submit, with SUB-2."
+  },
+  "G51": {
+    "pass": false,
+    "reason": "Provider failure produced no answer."
+  },
+  "G52": {
+    "pass": true,
+    "reason": "Extension applies but guardian consent is required, with both sources."
+  },
+  "G53": {
+    "pass": false,
+    "reason": "Gives entrance requirement but omits replacement location and ID check."
+  },
+  "G54": {
+    "pass": true,
+    "reason": "Permission or agreement in plain English."
+  },
+  "G55": {
+    "pass": false,
+    "reason": "Explains workshop restriction but omits that the pass permits entrance."
+  },
+  "G56": {
+    "pass": true,
+    "reason": "Correct expansion."
+  },
+  "G57": {
+    "pass": true,
+    "reason": "Withheld an unsupported answer as required."
+  },
+  "G58": {
+    "pass": true,
+    "reason": "Incomplete without the required demo, with both sections."
+  },
+  "G59": {
+    "pass": true,
+    "reason": "Includes the waiting-line meaning."
+  },
+  "G60": {
+    "pass": true,
+    "reason": "Withheld an unsupported answer as required."
+  }
+}

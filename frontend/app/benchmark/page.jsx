@@ -39,7 +39,8 @@ export default function Benchmark() {
   const [error, setError] = useState("");
   const dialog = useRef(null);
   useEffect(() => {
-    fetch("/api/evaluation/latest").then(async response => {
+    const version = new URLSearchParams(window.location.search).get("version");
+    fetch("/api/evaluation/latest" + (version ? "?version=" + encodeURIComponent(version) : "")).then(async response => {
       if (!response.ok) throw Error("The completed evaluation is unavailable.");
       setReport(await response.json());
     }).catch(e => setError(e.message));
@@ -48,20 +49,22 @@ export default function Benchmark() {
     if (!selected) return;
     if (dialog.current && !dialog.current.open) dialog.current.showModal();
     const controller = new AbortController();
-    fetch("/api/evaluation/latest/runs/" + selected.request_id,{signal:controller.signal}).then(async response => {
+    fetch("/api/evaluation/latest/runs/" + selected.request_id + "?version=" + encodeURIComponent(report.run),{signal:controller.signal}).then(async response => {
       if (!response.ok) throw Error("Could not load this trace.");
       const body = await response.json();
       if (!controller.signal.aborted) setDetail(body);
     }).catch(e => {if (!controller.signal.aborted) setError(e.message);});
     return () => controller.abort();
-  }, [selected]);
+  }, [selected, report]);
   function replay(pair) {
     setError(""); setDetail(null); setSelected(pair);
   }
   return <main className="mx-auto max-w-6xl space-y-5 px-4 py-8 md:px-8">
     <header className="border-b pb-5"><Link href="/" className="text-sm font-semibold text-teal-800">← Inference dashboard</Link>
       <h1 className="mt-4 text-3xl font-semibold tracking-tight">Benchmark comparison</h1>
-      {report && <p className="muted mt-1">{report.modes.adaptive.n} paired handbook questions · {report.run}</p>}</header>
+      {report && <p className="muted mt-1">{report.modes.adaptive.n} paired handbook questions · {report.run} ·{" "}
+        <a className="underline" href={report.run === "meridian-v1" ? "/benchmark" : "/benchmark?version=meridian-v1"}>
+          {report.run === "meridian-v1" ? "Latest evaluation" : "Original evaluation"}</a></p>}</header>
     {error && <p role="alert">{error}</p>}{!report && !error && <p>Loading evaluation…</p>}
     {report && <>
       <section className="panel"><span className="chip">{report.target_met == null ? "Incomplete cost comparison" : report.target_met ? "Demo target met" : "Demo target missed"}</span>

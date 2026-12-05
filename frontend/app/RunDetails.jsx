@@ -4,10 +4,13 @@ const time = value => value < 1000 ? Math.round(value) + " ms" : (value / 1000).
 
 export default function RunDetails({ run }) {
   const { totals, prediction } = run;
+  const issue = run.signals.filter(s => s !== run.stop_reason).at(-1);
+  const outcome = run.status === "abstained" && run.stop_reason === "confidence_insufficient"
+    ? "Answer withheld after the evidence checks" + (issue ? " · " + words(issue) : "") : words(run.stop_reason);
   return <div className="space-y-5">
     <section className="panel"><div className="flex flex-wrap justify-between gap-2">
       <h2>Response</h2><span className="chip">{run.mode} · {run.plan.route}</span></div>
-      <p className="my-5 whitespace-pre-wrap text-lg">{run.answer || run.error || words(run.stop_reason)}</p>
+      <p className="my-5 whitespace-pre-wrap text-lg">{run.answer || run.error || outcome}</p>
       <p className="muted">Answer confidence: {run.answer_confidence} · {words(run.stop_reason)}</p>
       <div className="mt-4 grid grid-cols-2 gap-4 border-t pt-4 md:grid-cols-4">
         {[["Provider calls", totals.provider_calls], ["Input / output tokens", (totals.input_tokens ?? "—") + " / " + (totals.output_tokens ?? "—")],
@@ -25,7 +28,7 @@ export default function RunDetails({ run }) {
       <details className="mt-4"><summary>Step usage and decisions</summary><div className="overflow-x-auto">
         <table><thead><tr>{["Component","Model","Reason","Tokens in / out","Estimated USD"].map(x=><th key={x}>{x}</th>)}</tr></thead>
         <tbody>{run.trace.map(s=><tr key={s.sequence}><td>{words(s.component)}</td><td>{s.model || "Local"}</td>
-          <td>{words(s.reason)}</td><td>{s.input_tokens ?? "—"} / {s.output_tokens ?? "—"}</td><td>{money(s.cost_usd)}</td></tr>)}</tbody></table>
+          <td>{words(s.reason)}{s.validation && <small className="block">{words(s.validation)}</small>}</td><td>{s.input_tokens ?? "—"} / {s.output_tokens ?? "—"}</td><td>{money(s.cost_usd)}</td></tr>)}</tbody></table>
       </div></details></section>
     <div className="grid gap-5 lg:grid-cols-2">
       <section className="panel"><h2>Query classification</h2><p className="muted mt-1">Predicted class · {prediction.label}</p>
