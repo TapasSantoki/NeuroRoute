@@ -7,6 +7,7 @@ from dotenv import load_dotenv
 
 from .classifier import MODEL_PATH, ROOT, classify, load_classifier
 from .executor import execute
+from .evaluation import router as evaluation_router
 from .accounting import Settings
 from .store import Store
 from .provider import GroqProvider
@@ -29,6 +30,7 @@ def create_app(model_path=MODEL_PATH, index_path=INDEX, retriever=None, provider
         yield
 
     service = FastAPI(title="NeuroRoute", lifespan=lifespan)
+    service.include_router(evaluation_router)
 
     @service.post("/query", response_model=QueryResponse)
     def query(request: QueryRequest, response: Response, run: bool = False) -> QueryResponse:
