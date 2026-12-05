@@ -1,0 +1,21 @@
+# NeuroRoute technical interview
+
+**What decision does the classifier make?** It predicts the work needed for a query: Direct, Lookup or Synthesis. The saved Scikit-learn pipeline combines word TF-IDF unigrams and bigrams with logistic regression. It was fit on 45 labeled questions. The policy uses Synthesis when the winning probability falls below 0.65.
+
+**What makes a route more than model selection?** A Direct plan calls the small model. Lookup adds local retrieval and a citation-bearing answer. Synthesis retrieves, drafts with the strong model and verifies with the small model. Each execution records the components that actually ran.
+
+**Why use an exact FAISS index?** There are 12 sections. Exact inner-product search over normalized 384-dimensional MiniLM vectors returns the three highest cosine similarities. Each vector maps to a stable document and section ID. Approximate indexing would buy little at this scale.
+
+**What does a high confidence band mean?** The draft was substantive, cited retrieved IDs and passed a separate structured evidence check. The verifier returns a boolean, a reason and supporting IDs. A verifier can agree with a wrong claim. Class probabilities measure a different quantity.
+
+**How does the system terminate?** The adaptive policy permits one revision and at most four model calls. It checks the remaining deadline and reserves a conservative input estimate plus the full output allowance against a USD ceiling before dispatch. Weak retrieval can request clarification without generation. A failed final check withholds the draft.
+
+**How is cost measured?** The backend multiplies each reported input and output token count by the configured per-million price. It sums all calls, including revisions. Missing usage produces an incomplete total. Monotonic timers measure server work and each executed step. SQLite commits each completed request and its trace together.
+
+**How was the baseline made comparable?** It uses the same executor, prompts for each operation, provider adapter, evidence, per-call output allowance and request limits. It always requests retrieval, strong drafting and a separate verifier with no adaptive revision. Both modes run the classifier for instrumentation. This deliberately grounded baseline can abstain on general-knowledge questions.
+
+**How did you prevent test leakage?** Paraphrase groups were assigned to one split. Training, validation and held-out counts are 45, 15 and 30. Routing and retrieval gates were frozen before evaluation. Both modes received every held-out query in alternating order. Grading used shuffled responses, a shared answer key and supporting citations. Per-response grades and evidence are published.
+
+**Can another judge reproduce the numbers?** The report can be regenerated exactly from the recorded rows and grades. Fresh live generation can vary with model output, rate limits and network latency. A single paired run of 30 cases does not establish generalization beyond the demonstration corpus.
+
+**Where does this prototype stop?** It processes text, exposes FAISS lookup as its tool and asks for text when it recognizes an unsupported attachment request. It has no vision/audio model, general tool agent, authentication or multi-tenant history isolation. Run it on a trusted local machine.
