@@ -2,5 +2,12 @@
 @tailwind components;
 @tailwind utilities;
 
-body { font-family: "Segoe UI", sans-serif; }
-summary { cursor: pointer; }
+body {font-family: Inter, "Segoe UI", sans-serif; background:#f2f5f5; color:#172e34;}
+h2 {font-size:1.12rem; font-weight:650;}
+.panel {background:white; border:1px solid #d5dfe0; border-radius:14px; padding:1.25rem;}
+.chip {border-radius:1rem; background:#def3ee; color:#0b5d54; padding:.2rem .75rem; font-size:.8rem;}
+small,.muted {color:#52656b; font-size:.82rem;}
+summary {cursor:pointer; font-weight:550;}
+table {width:100%; font-size:.8rem; margin-top:.75rem;}
+th,td {text-align:left; padding:.5rem; border-bottom:1px solid #dce5e6; vertical-align:top;}
+:focus-visible {outline:2px solid #007c72; outline-offset:2px;}

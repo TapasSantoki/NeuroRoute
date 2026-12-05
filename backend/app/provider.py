@@ -18,9 +18,11 @@ class Completion:
 
 
 def messages_for(question, passages, step, draft="", feedback=""):
-    instruction = "Answer concisely. If key facts are missing reply INSUFFICIENT_EVIDENCE."
+    instruction = ("Give a concise general-knowledge answer. For acronyms give the common meaning. "
+                   "Only reply INSUFFICIENT_EVIDENCE if essential details are missing.")
     if passages:
-        instruction += (" Use only the provided handbook. Cite supporting sections as [REG-1] "
+        instruction = ("Use only the provided handbook. If unsupported reply INSUFFICIENT_EVIDENCE. "
+                        "Cite each supporting section in separate square brackets as [REG-1] "
                         "using their actual IDs. Give full dates, times and zones for deadlines.")
     if step == "small_verify":
         instruction = ("Check whether the draft fully answers the question and all material claims follow "

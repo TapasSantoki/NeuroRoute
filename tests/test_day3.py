@@ -77,3 +77,21 @@ def test_rejected_synthesis_stops_after_four(client, monkeypatch):
     assert body["status"] == "abstained" and body["answer"] is None
     assert len(body["verification"]) == 2 and len(body["escalations"]) == 1
     assert body["totals"]["provider_calls"] == 4
+
+
+def test_low_direct_escalates_to_retrieval_and_strong_answer(client, monkeypatch):
+    from backend.app.schemas import Citation
+
+    monkeypatch.setattr(client.app.state.retriever, "search", lambda q: [
+        Citation(document="fixture", section_id="REG-1", title="Fixture", text="Fixture text", similarity=.8)])
+    def replies(messages, tier, step, timeout, max_tokens):
+        if step == "small_answer":
+            return Completion("INSUFFICIENT_EVIDENCE", None, None)
+        assert tier == "strong"
+        return Completion("An identification document [REG-1]", 20, 8)
+    monkeypatch.setattr(client.app.state.provider, "complete", replies)
+    body = run(client, "What does ID stand for?")
+    assert body["answer_confidence"] == "medium" and len(body["escalations"]) == 1
+    assert body["totals"]["cost_usd"] is None
+    assert body["totals"]["input_tokens"] is None
+    assert body["trace"][-1]["cost_usd"] > 0
