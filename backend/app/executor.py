@@ -34,6 +34,7 @@ def execute(question, result, retriever, provider, settings, start):
     spent = 0.0
     while steps:
         verdict = None
+        valid_verdict = False
         for operation in steps:
             remaining = deadline - perf_counter()
             if remaining <= 0:
@@ -78,6 +79,7 @@ def execute(question, result, retriever, provider, settings, start):
                     if operation == "small_verify":
                         try:
                             verdict = Verdict.model_validate_json(reply.text)
+                            valid_verdict = True
                         except ValidationError:
                             verdict = Verdict(supported=False, reason="Malformed verification response", evidence_ids=[])
                         result.verification.append(verdict)
@@ -122,6 +124,10 @@ def execute(question, result, retriever, provider, settings, start):
             band, reason = "low", "insufficient_evidence"
         result.signals.append(reason)
         result.trace[-1].validation = reason
+        if (candidate and candidate.status == "insufficient_evidence" and not candidate.evidence_ids
+                and valid_verdict and not verdict.supported and not verdict.evidence_ids):
+            stop(result, "insufficient_evidence")
+            return
         if band != "low":
             result.answer = draft
             result.citations = citations

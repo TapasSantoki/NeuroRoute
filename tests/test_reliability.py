@@ -36,8 +36,21 @@ def test_sources_independent_of_citation_typography():
 
 
 def test_no_keyword_rejection_for_supported_negative_answer():
-    assert confidence("The handbook does not provide an extension.", [passage()], True,
+    source = passage().model_copy(update={"text": "Extensions are unavailable."})
+    assert confidence("The handbook does not provide an extension.", [source], True,
                       evidence_ids=["ABC-7"])[0] == "medium"
+
+
+def test_confirmed_absence_stops_without_speculative_revision(client, monkeypatch):
+    def replies(messages, tier, step, timeout, max_tokens):
+        value = ({"supported": False, "reason": "The number is absent.", "evidence_ids": []}
+                 if step == "small_verify" else
+                 {"status": "insufficient_evidence", "answer": "", "evidence_ids": []})
+        return Completion(json.dumps(value), 20, 4)
+    monkeypatch.setattr(client.app.state.provider, "complete", replies)
+    body = run(client, "Can a volunteer register late if the coordinator approves?")
+    assert body["stop_reason"] == "insufficient_evidence" and body["answer"] is None
+    assert body["totals"]["provider_calls"] == 2 and not body["escalations"]
 
 
 @pytest.mark.parametrize("bad", ["this is not JSON", '{"status":"answered","answer":"x"}',
