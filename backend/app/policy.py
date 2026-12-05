@@ -1,4 +1,7 @@
-from .schemas import Operation, Prediction, Route, RoutePlan
+import re
+
+from .calculator import requested
+from .schemas import PlannerDecisions, Operation, Prediction, Route, RoutePlan
 
 ROUTING_THRESHOLD = 0.65
 PATHS: dict[Route, tuple[list[Operation], int]] = {
@@ -69,3 +72,27 @@ def budget_stop(calls, limit, available_usd, reserve, remaining_seconds):
     if reserve > available_usd:
         return "cost_limit"
     return None
+
+def plan_query(question, prediction, mode, settings):
+    plan = baseline_plan() if mode == "baseline" else select_plan(prediction)
+    modality = "text"
+    media = re.search(r"\b(?:attached|this|my|the uploaded)\s+(audio|recording|image|screenshot|photo(?![ -](?:ID|identification)\b))\b", question, re.I)
+    if media:
+        modality = "audio" if media[1].lower() in ("audio", "recording") else "image"
+        plan = RoutePlan(route="clarification", steps=[], model_call_budget=0, reason="text_required")
+    elif re.fullmatch(r"\s*(?:when|where|how much)\s+(?:is|was|will)\s+(?:it|that|this)(?:\s+(?:due|close|open|be))?\s*[?.!]*\s*", question, re.I):
+        plan = RoutePlan(route="clarification", steps=[], model_call_budget=0, reason="missing_subject")
+    elif mode == "adaptive" and requested(question):
+        plan = RoutePlan(route="calculator", steps=["calculator"], model_call_budget=0, reason="arithmetic_requested")
+
+    local = plan.route in ("calculator", "clarification")
+    complexity = {"direct": "low", "lookup": "moderate", "synthesis": "high"}[prediction.label]
+    plan.decisions = PlannerDecisions(
+        complexity="low" if plan.route == "calculator" else complexity,
+        needs_retrieval="retrieve_top_3" in plan.steps, needs_tool=plan.route == "calculator",
+        modality=modality, needs_verification="small_verify" in plan.steps,
+        max_provider_calls=0 if local else settings.max_calls, max_cost_usd=0 if local else settings.max_usd,
+        deadline_seconds=settings.seconds, max_output_tokens_per_call=0 if local else settings.max_output,
+        reasons=[plan.reason, "classifier_" + prediction.label],
+    )
+    return plan

@@ -1,7 +1,7 @@
 """Serve completed, shareable evaluation artifacts only."""
 import json
 
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, HTTPException, Response
 
 from .classifier import ROOT
 
@@ -21,8 +21,11 @@ def latest(version=None):
 
 
 @router.get("/latest")
-def summary(version: str | None = None):
-    return latest(version)[2]
+def summary(response: Response, version: str | None = None):
+    _, folder, report = latest(version)
+    manifest = json.loads((folder / "manifest.json").read_text(encoding="utf8"))
+    response.headers["X-Policy-Version"] = manifest["settings"]["policy_version"]
+    return report
 
 
 @router.get("/latest/runs/{request_id}")

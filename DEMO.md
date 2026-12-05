@@ -12,3 +12,7 @@ Start the local API and Next.js using the README. Open the inference dashboard, 
 | 2:45–3:00 | Point to the paired answers and open a miss. | Every grade can be inspected. The corpus and sample are small, and the fixed grounded baseline struggles with general knowledge. The next test should use more independently labeled paraphrases and repeat the timing measurements. |
 
 For a live Lookup, ask “What time does event registration close?” Open REG-1 and check 18:00 IST on 10 January. For Synthesis, ask “Can a sponsored guest visit the exhibition and then work in Maple Room?” Check exhibition-only guest access and the participant badge requirement in REG-4 and VEN-1, then inspect the separate verifier. For missing evidence, ask “What number do I call for the shuttle bus?” The handbook supplies no number. Expect a withheld answer. These checks succeeded in the final live matrix. Groq output and timing can vary. [All rehearsal attempts](qa/REVIEW.md)
+
+### Calculator variation for the current policy
+
+Replace the live Lookup segment with “Calculate 12% of 200”. Show the planner choosing calculator, skipping retrieval and verification, and allocating zero provider calls. Inspect the local step, result 24, latency and zero estimated provider cost. Reopen it from history. Use “What time does event registration close?” to show calculator skipping on a handbook query. The archived benchmark slides refer to day3-v1 and grounded-v2. They do not measure calculator-v3.

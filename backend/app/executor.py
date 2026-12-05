@@ -1,8 +1,8 @@
-import re
 from time import perf_counter
 
 from pydantic import ValidationError
 
+from .calculator import calculate
 from .accounting import reserve_charge, summarize
 from .policy import budget_stop, confidence, next_steps
 from .provider import ProviderError, messages_for, output_format
@@ -19,12 +19,39 @@ def stop(result, reason, status="abstained", message=None):
 
 def execute(question, result, retriever, provider, settings, start):
     deadline = start + settings.seconds
-    media = r"(?:audio|recording|image|screenshot|photo(?![ -](?:ID|identification)\b))"
-    if re.search(r"\b(?:attached|this|my|the uploaded)\s+" + media + r"\b", question, re.I):
-        stop(result, "text_required", "clarification", "Please provide a transcript or text description.")
+    if result.plan.route == "clarification":
+        reason = result.plan.reason
+        message = ("Please provide a transcript or text description." if reason == "text_required"
+                   else "Which event, item or deadline are you asking about?")
+        stop(result, reason, "clarification", message)
         return
-    if re.fullmatch(r"\s*(?:when|where|how much)\s+(?:is|was|will)\s+(?:it|that|this)(?:\s+(?:due|close|open|be))?\s*[?.!]*\s*", question, re.I):
-        stop(result, "missing_subject", "clarification", "Which event, item or deadline are you asking about?")
+    if result.plan.route == "calculator":
+        tick = perf_counter()
+        if tick >= deadline:
+            stop(result, "deadline_exceeded")
+            return
+        trace = TraceStep(sequence=len(result.trace) + 1, component="calculator", reason=result.plan.reason,
+                          status="completed", usage_source="local", cost_usd=0, elapsed_ms=0)
+        result.trace.append(trace)
+        try:
+            trace.completion = calculate(question)
+        except ValueError as exc:
+            trace.status = "failed"
+            trace.validation = "invalid_calculation"
+            stop(result, "invalid_calculation", "clarification", str(exc))
+            return
+        finally:
+            trace.elapsed_ms = (perf_counter() - tick) * 1000
+            summarize(result)
+        if perf_counter() >= deadline:
+            stop(result, "deadline_exceeded")
+            return
+        trace.validation = "deterministic_result"
+        result.answer = trace.completion
+        result.signals.append(trace.validation)
+        result.answer_confidence = "high"
+        result.status = "answered"
+        result.stop_reason = "answer_complete"
         return
 
     steps = result.plan.steps

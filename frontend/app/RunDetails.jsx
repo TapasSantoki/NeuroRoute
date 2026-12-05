@@ -4,6 +4,7 @@ const time = value => value < 1000 ? Math.round(value) + " ms" : (value / 1000).
 
 export default function RunDetails({ run }) {
   const { totals, prediction } = run;
+  const decisions = run.plan.decisions;
   const issue = run.signals.filter(s => s !== run.stop_reason).at(-1);
   const outcome = run.status === "abstained" && run.stop_reason === "confidence_insufficient"
     ? "Answer withheld after the evidence checks" + (issue ? " · " + words(issue) : "") : words(run.stop_reason);
@@ -18,11 +19,17 @@ export default function RunDetails({ run }) {
           <div key={label}><small>{label}</small><b className="block font-mono text-sm">{value}</b></div>)}
       </div></section>
     <section className="panel"><h2>Execution graph</h2><p className="muted mt-1">{words(run.plan.reason)} · {run.status}</p>
+      {decisions && <div className="mt-3 text-sm">
+        <p>Initial pathway · {run.plan.route} · {decisions.complexity} complexity · {decisions.modality} input</p>
+        <p>Retrieve · {decisions.needs_retrieval ? "yes" : "no"} · Calculator · {decisions.needs_tool ? "yes" : "no"} · Verify · {decisions.needs_verification ? "yes" : "no"}</p>
+        <p>Initial calls · {run.plan.model_call_budget} · Request ceiling · {decisions.max_provider_calls} calls · {money(decisions.max_cost_usd)} · {decisions.deadline_seconds} s · {decisions.max_output_tokens_per_call} output tokens/call</p>
+        <p>Reasons · {decisions.reasons.map(words).join(" · ")}</p>
+      </div>}
       <ol className="mt-5 flex flex-wrap items-stretch gap-2" aria-label="Executed components">
         {run.trace.map((s,i) => <li key={s.sequence} className="flex items-center gap-2">
           {i > 0 && <span aria-hidden="true" className="text-teal-700">→</span>}
           <div className="rounded-lg border border-teal-200 bg-teal-50 px-3 py-2">
-            <b className="text-sm">{words(s.component)}</b><small className="block">{s.status} · {time(s.elapsed_ms)}</small>
+            <b className="text-sm">{words(s.component)}</b>{s.component === "calculator" && s.completion && <span className="block">Result · {s.completion}</span>}<small className="block">{s.status} · {time(s.elapsed_ms)}</small>
           </div></li>)}
       </ol>
       <details className="mt-4"><summary>Step usage and decisions</summary><div className="overflow-x-auto">

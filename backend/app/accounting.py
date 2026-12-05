@@ -25,7 +25,7 @@ class Settings(BaseModel):
     max_output: int = Field(default=1024, gt=0, le=4096)
     rates: dict[str, Rate]
     currency: str = "USD"
-    policy_version: str = "grounded-v2"
+    policy_version: str = "calculator-v3"
     routing_threshold: float = ROUTING_THRESHOLD
     evidence_threshold: float = EVIDENCE_THRESHOLD
 

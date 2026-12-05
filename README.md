@@ -2,6 +2,16 @@
 
 NeuroRoute is a four-day prototype for **SNH-AI-02, Self-Optimizing AI Inference Architecture**. The challenge asks how much computation an input needs. A fixed pipeline can overspend on simple questions and give complex ones too little evidence or verification. NeuroRoute answers general questions and questions about a fictional event, Meridian Build Weekend. Each response comes with the plan, the actual operations and the reason execution stopped. [Original challenge, pages 3–5](AI%20Track%20_%20SpectoV%20National%20Hackathon.pdf)
 
+## Current planner and calculator (calculator-v3)
+
+`POST /query` returns the classifier prediction and an initial plan. The plan includes the selected route, reasons, initial call count and decisions for complexity, retrieval, calculator use, input modality, verification and resource ceilings. These requirements describe the initial path. The execution graph records later escalation. Complexity is a work estimate derived from the existing classifier, with a low-complexity override for recognized arithmetic. Recognized media-dependent questions plan text clarification.
+
+In adaptive mode, try `What is (2+3)^2?`, `Calculate 12% of 200` or `Convert 1.25 km to m`. Append `?run=true` to execute. Expect 25, 24 and 1250 m respectively, with high deterministic confidence, one local calculator step, zero provider calls and zero estimated provider cost. The step result and duration survive history replay. Fixed baseline retains its grounded model pipeline for arithmetic.
+
+Use decimal literals, +, -, *, /, parentheses, integer powers (^ or **), literal percentages and same-dimension conversions among mm/cm/m/km, s/min/h or g/kg. Arithmetic uses 28 significant digits, a 160-character expression limit, a bounded syntax tree and integer exponents from -32 to 32. Arbitrary Python, algebra and general word problems are outside this grammar. Invalid calculations request clarification. Existing request deadlines apply. Local computation still consumes CPU time.
+
+The archived meridian-v1 report measured **day3-v1**. The archived meridian-v2 report measured **grounded-v2**. Neither measures calculator-v3. Timing and quality claims below apply only to their named archive.
+
 ## Architecture
 
 ```mermaid
@@ -139,7 +149,7 @@ One adaptive execution received provider HTTP 400. One baseline execution timed 
 
 ## Scope, security and next steps
 
-The MVP implements the challenge’s classifier, per-input graph, at least three computational components, evidence checks, escalation, termination and measured comparison. Retrieval is its only tool. It recognizes some text references to unsupported media and requests a transcript or description. It has no media understanding or general external action execution.
+The MVP implements the challenge’s classifier, per-input graph, at least three computational components, evidence checks, escalation, termination and measured comparison. The current policy also supports local deterministic arithmetic. It recognizes some text references to unsupported media and requests a transcript or description. It has no media understanding or general external action execution.
 
 Use localhost for the demo. The history API exposes local questions and answers without user isolation. Only train/load trusted local joblib artifacts and trusted pinned encoder weights. The frozen environment’s advisory scan flagged pip 24.0, sentence-transformers 5.1.2 and transformers 4.57.6. Upgrading and revalidating those packages is deployment work. The frontend lockfile audit reported zero advisories at verification time.
 

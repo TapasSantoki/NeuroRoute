@@ -5,7 +5,7 @@ from pydantic import BaseModel, ConfigDict, Field, StringConstraints
 
 Route = Literal["direct", "lookup", "synthesis"]
 Probability = Annotated[float, Field(ge=0, le=1)]
-Operation = Literal["retrieve_top_3", "small_answer", "small_cited_answer", "strong_draft", "small_verify"]
+Operation = Literal["retrieve_top_3", "small_answer", "small_cited_answer", "strong_draft", "small_verify", "calculator"]
 
 
 class QueryRequest(BaseModel):
@@ -20,10 +20,24 @@ class Prediction(BaseModel):
     probabilities: dict[Route, Probability]
 
 
+class PlannerDecisions(BaseModel):
+    complexity: Literal["low", "moderate", "high"]
+    needs_retrieval: bool
+    needs_tool: bool
+    modality: Literal["text", "image", "audio"]
+    needs_verification: bool
+    max_provider_calls: int
+    max_cost_usd: float
+    deadline_seconds: float
+    max_output_tokens_per_call: int
+    reasons: list[str]
+
+
 class RoutePlan(BaseModel):
-    route: Route
+    decisions: PlannerDecisions | None = None
+    route: Route | Literal["calculator", "clarification"]
     steps: list[Operation]
-    reason: Literal["predicted_class", "uncertain_prediction", "fixed_baseline"]
+    reason: Literal["predicted_class", "uncertain_prediction", "fixed_baseline", "arithmetic_requested", "text_required", "missing_subject"]
     model_call_budget: int
 
 

@@ -12,7 +12,7 @@ from .accounting import Settings
 from .store import Store
 from .provider import GroqProvider
 from .retrieval import INDEX, Retriever, load_encoder
-from .policy import select_plan, baseline_plan
+from .policy import plan_query
 from .schemas import QueryRequest, QueryResponse, Totals, TraceStep
 
 
@@ -37,7 +37,7 @@ def create_app(model_path=MODEL_PATH, index_path=INDEX, retriever=None, provider
         start = perf_counter()
         prediction = classify(service.state.classifier, request.question)
         classified = perf_counter()
-        plan = baseline_plan() if request.mode == "baseline" else select_plan(prediction)
+        plan = plan_query(request.question, prediction, request.mode, service.state.settings)
         planned = perf_counter()
         trace = [
             TraceStep(sequence=1, component="classifier", model="tfidf-logreg-v1",
