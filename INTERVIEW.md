@@ -14,10 +14,15 @@
 
 **Why did the deadline query sometimes abstain?** Retrieval found the deadline, but the old code parsed citation punctuation from generated prose. The current grounded draft carries an answer, a status and a separate list of evidence IDs constrained to the retrieved sections. The backend checks those IDs, guards against unsupported calendar years and keeps visible completions and validation outcomes in the trace. A factual draft that fails verification can still be revised. An explicit missing-evidence draft corroborated by the verifier can stop immediately.
 
-**How was the baseline made comparable?** It uses the same executor, prompts for each operation, provider adapter, evidence, per-call output allowance and request limits. It always requests retrieval, strong drafting and a separate verifier with no adaptive revision. Both modes run the classifier for instrumentation. This deliberately grounded baseline can abstain on general-knowledge questions.
+**How was the archived fixed grounded baseline made comparable?** It uses the same executor, prompts for each operation, provider adapter, evidence, per-call output allowance and request limits. It always requests retrieval, strong drafting and a separate verifier with no adaptive revision. Both modes run the classifier for instrumentation. This deliberately grounded baseline can abstain on general-knowledge questions.
 
 **How did you prevent test leakage?** Paraphrase groups were assigned to one split. Training, validation and held-out counts are 45, 15 and 30. Routing and retrieval gates were frozen before evaluation. Both modes received every held-out query in alternating order. Grading used shuffled responses, a shared answer key and supporting citations. Per-response grades and evidence are published.
 
 **Can another judge reproduce the numbers?** The report can be regenerated exactly from the recorded rows and grades. Fresh live generation can vary with model output, rate limits and network latency. A single paired run of 30 cases does not establish generalization beyond the demonstration corpus.
 
 **Where does this prototype stop?** It processes text, exposes FAISS lookup as its tool and asks for text when it recognizes an unsupported attachment request. It has no vision/audio model, general tool agent, authentication or multi-tenant history isolation. Run it on a trusted local machine.
+
+
+**Why compare against two model-only controls?** They test the value of changing the model tier while holding the Direct prompt and information constant. Either can answer general knowledge without calling retrieval. Fixed grounded tests a different question: how does adaptive execution compare with always buying retrieval, strong generation and verification? Report outcomes by query class because each arm has different access to event evidence.
+
+**How do live results relate to the evaluation?** Live comparison executes one question in the selected order and shows each request's metrics and failures. The collector rotates the four modes across 30 frozen questions, warms the local models, and emits a shuffled, mode-hidden grading packet. The two existing published runs used two modes. There are no published four-mode aggregate results yet.

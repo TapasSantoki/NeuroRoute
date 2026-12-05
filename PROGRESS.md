@@ -151,3 +151,20 @@ Policy `calculator-v3` preserves the trained classifier and adds structured init
 The full regression suite passed **77 tests in 53.89 seconds** with one existing Starlette TestClient deprecation warning. Coverage includes decimal arithmetic, percentages, powers, conversions, rejected syntax, resource bounds, deadlines, tool selection/skipping, history replay and archived policy labels. The Next.js production build succeeded for the inference and benchmark pages.
 
 The original benchmark artifacts remain unchanged. Their manifests identify `day3-v1` and `grounded-v2`. No full benchmark was run for `calculator-v3`, so the earlier performance comparisons apply only to the archived releases.
+
+## Four-mode evaluation architecture and live comparison · 6 December 2026
+
+- Preserved the adaptive policy and fixed grounded wire mode `baseline`. Added `always_small` and `always_strong` as fixed one-call controls using the same ungrounded Direct prompt. Both obey the existing call, time and cost ceilings. All attempts use the same executor, accounting and SQLite history.
+- Added sequential `POST /compare`, per-arm outcomes, validation and explicit reporting of pending modes skipped after an upstream 429. The comparison dashboard renders actual measurements, pathways, evidence and per-metric changes relative to the adaptive execution.
+- Extended the evaluation collector to rotate four modes through the existing 30 cases. New reports require 120 graded rows and compare adaptive with each control. The frozen data, grading criteria, two historical archives and their labels are unchanged. The complete new benchmark remains pending.
+- Final regression: 89 passed in 14.82 seconds, one existing Starlette TestClient deprecation warning. An intermediate test run had one failure caused by monkeypatch teardown on shared Starlette state. The corrected test makes retrieval unavailable at the search method. Production Next.js build passed, including /compare.
+- Real Edge/Groq comparison for “What is 12% of 250?” returned the following recorded attempts. Latency is server inference time, costs are estimates, and unknown usage stays unknown.
+
+| Mode | Outcome | Calls | Tokens in / out | Latency | Estimated USD |
+|---|---|---:|---|---:|---:|
+| Adaptive | 30, local calculator | 0 | 0 / 0 | 27.84 ms | 0 |
+| Always-small | 30 | 1 | 119 / 29 | 1494.94 ms | 0.00003067 |
+| Always-strong | 30 | 1 | 119 / 32 | 751.38 ms | 0.00006199 |
+| Fixed grounded | Groq HTTP 400, structured output validation failed | 1 | Unknown | 1006.92 ms | Unknown |
+
+- The comparison browser check opened all four graphs, verified all four history IDs, and checked mobile width. The fixed grounded failure remains in history. The independent existing live browser smoke returned HTTP 200 for Direct, Lookup and Synthesis, with cost, token and latency reconciliation against SQLite. The archive check verified 30 paired rows and original trace replay. These single-request measurements do not establish an aggregate ranking.

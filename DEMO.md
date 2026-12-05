@@ -16,3 +16,7 @@ For a live Lookup, ask “What time does event registration close?” Open REG-1
 ### Calculator variation for the current policy
 
 Replace the live Lookup segment with “Calculate 12% of 200”. Show the planner choosing calculator, skipping retrieval and verification, and allocating zero provider calls. Inspect the local step, result 24, latency and zero estimated provider cost. Reopen it from history. Use “What time does event registration close?” to show calculator skipping on a handbook query. The archived benchmark slides refer to day3-v1 and grounded-v2. They do not measure calculator-v3.
+
+### Single-query comparison variation
+
+Open **Live comparison** on the inference dashboard. Ask “What is 12% of 250?” and select Always-small, Always-strong and Fixed grounded. Click **Run comparison** once. Compare the local calculator node with the model-only calls. Expand the evidence and trace on the grounded card. A withheld answer or provider failure remains visible with its termination reason. When adaptive spends zero, the relative-cost cell shows a dash. Switch to **Archived benchmarks** to discuss aggregate results from the historical two-mode releases.

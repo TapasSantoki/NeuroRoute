@@ -42,7 +42,7 @@ export default function Home() {
   return <main className="mx-auto max-w-7xl px-4 py-8 md:px-8">
     <header className="mb-7 border-b border-slate-300 pb-5"><p className="font-semibold text-teal-700">NeuroRoute</p>
       <h1 className="mt-1 text-3xl font-semibold tracking-tight">Inference dashboard</h1>
-      <div className="mt-2 flex flex-wrap items-center justify-between gap-3"><p className="muted">Meridian Build Weekend</p><Link className="font-semibold text-teal-800 underline" href="/benchmark">Benchmark comparison →</Link></div></header>
+      <div className="mt-2 flex flex-wrap items-center justify-between gap-3"><p className="muted">Meridian Build Weekend</p><Link className="font-semibold text-teal-800 underline" href="/compare">Live comparison</Link><Link className="font-semibold text-teal-800 underline" href="/benchmark">Benchmark comparison →</Link></div></header>
     <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_18rem]">
       <div className="min-w-0 space-y-5"><form onSubmit={submit} className="panel">
         <label htmlFor="question" className="font-semibold">Ask a question</label>

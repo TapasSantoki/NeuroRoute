@@ -6,6 +6,10 @@
 
 Policy **calculator-v3** implements the two essential recommendations. [Planner decisions](backend/app/policy.py) now describe the initial route, complexity, modality, retrieval, calculator, verification, reasons and budgets. [The bounded calculator](backend/app/calculator.py) runs as a local traced operation or is skipped. [Focused regression cases](tests/test_calculator.py) cover arithmetic, conversions, rejection, deadline handling, history and compatibility. C05 is implemented as a local deterministic tool independent of handbook retrieval. C01 remains partial against the broader wishlist because it has no dedicated risk estimator. S02 now has deterministic implementation and regression coverage. U02/U03 expose planner decisions and tool results after completion. The numbered findings, counts and effort estimates below retain their original audit date. The measured archives predate this change.
 
+### Comparison phase update
+
+C11 and E15 now have four-mode execution, collection, blind grading and reporting support. The four-mode held-out measurement remains pending. U05/U06 and S12 now have a live same-question screen with actual outcomes, traces, costs and latency. A01 accepts two additional fixed model choices. Historical archives and the original counts below describe the original audited release. [Comparison contract](README.md#live-comparison)
+
 ## Scope and counting
 
 Audited local commit `2ea774b`. Inspected the tracked implementation, typed contracts, dependencies and configuration example, handbook, CSV split manifest, test sources, both releases' evaluation artifacts and recorded QA responses. Read [AGENTS](AGENTS.md), [PLAN](PLAN.md), [README](README.md), [PROGRESS](PROGRESS.md), [DEMO](DEMO.md), [INTERVIEW](INTERVIEW.md), [the QA investigation](qa/REVIEW.md) and pages 3–5 of the [original challenge](AI%20Track%20_%20SpectoV%20National%20Hackathon.pdf). Test results below are historical. This audit used static inspection and existing records only.

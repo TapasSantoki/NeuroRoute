@@ -66,9 +66,29 @@ npm.cmd --prefix frontend run dev -- --hostname 127.0.0.1 --port 3000
 
 Open [Inference](http://127.0.0.1:3000), [Benchmark comparison](http://127.0.0.1:3000/benchmark) or [API docs](http://127.0.0.1:8000/docs). Ask “What time does event registration close?” and expand REG-1. For synthesis try “Can a late volunteer register on January 11 if the coordinator approved in writing?” Plain `POST /query` plans without executing. Add `?run=true` to execute. Set the JSON field `mode` to `baseline` for the fixed path.
 
+## Live comparison
+
+Open [Live comparison](http://127.0.0.1:3000/compare), enter a question and select one or more controls. Each card contains one independently persisted execution. Expand its details for retrieved passages, citations, verification, model steps and termination signals. Relative differences use (control − adaptive) / adaptive for the same question. A zero or unknown reference has no percentage. Errors and short-circuited calls can look fast, so read the outcome before interpreting latency.
+
+| API mode | Components for supported text | Interpretation |
+|---|---|---|
+| `adaptive` | Existing calculator-v3 policy with optional retrieval, model calls, verification and escalation | Can stop locally on calculator tasks. |
+| `always_small` | One small LLM answer using the Direct prompt | Uses model knowledge. No handbook retrieval, calculator, independent verifier or escalation. |
+| `always_strong` | One strong LLM answer using the same Direct prompt | Same information and output allowance as always-small. |
+| `baseline` (fixed grounded) | Top-three retrieval, strong draft, small verifier | Preserves the historical mode and evidence requirement. May withhold general-knowledge answers or terminate early on failure. |
+
+All modes run classifier instrumentation and share the provider adapter, token pricing, deadlines, cost/call caps, trace format and SQLite store. Medium confidence on a model-only answer indicates a substantive response without independent verification. Grounded questions can require citations under the frozen rubric, which limits what model-only controls can score. Compare class-level results as well as totals.
+
+`POST /query?run=true` accepts any mode above. `POST /compare` requires a question and two to four distinct modes including adaptive. It returns the question, an ordered list of full query responses in `runs`, and `skipped_modes`. Invalid selections return HTTP 422. A valid batch returns HTTP 200 with individual statuses, errors and request IDs. Arms execute sequentially with independent budgets. On a Groq 429 the failed attempt is saved and pending arms are skipped to avoid additional calls during the rate limit. The dashboard proxy allows 120 seconds for the default four-arm batch.
+
+```powershell
+$payload = @{question='What is 12% of 250?'; modes=@('adaptive','always_small','always_strong','baseline')} | ConvertTo-Json
+Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8000/compare -ContentType application/json -Body $payload
+```
+
 ## Evaluation protocol
 
-Every held-out question runs once per mode. A single warmed service alternates mode order by question, pauses between sequential requests and preserves failures. The baseline always requests retrieval, strong drafting and small verification before accepting or abstaining. Both modes use the same corpus, prompts for each shared operation, models, prices and ceilings. The baseline’s grounding requirement disadvantages it on general-knowledge questions.
+Every held-out question runs once per mode. A single warmed service rotates the four-mode order by question, pauses between sequential requests and preserves failures. The baseline always requests retrieval, strong drafting and small verification before accepting or abstaining. All modes use identical prices, ceilings and prompts for shared operations. The grounded paths use the same corpus. The baseline’s grounding requirement disadvantages it on general-knowledge questions.
 
 The grading packet shuffles answers and hides mode labels. Review each against the frozen expected facts, passage IDs and expected abstentions. Accept equivalent wording. Count missing facts, insufficient citations, incorrect answers, erroneous abstentions and service errors as misses. The reviewed grades and mapping back to recorded requests are shareable. The benchmark’s relative change is (adaptive − baseline) / baseline. Latency is server inference before SQLite commit and HTTP serialization. p95 uses linear interpolation. Cost is estimated from provider-reported tokens and configured prices.
 
@@ -81,7 +101,7 @@ The grading packet shuffles answers and hides mode labels. Review each against t
 .\.venv\Scripts\python -m scripts.evaluate artifacts/new-evaluation
 ```
 
-For a new run, grade only `blind.json`, producing `grades.json` keyed by blind code with a boolean `pass` and a short `reason`. Run `scripts.report` on that directory. Each scored run needs 60 unique case/mode pairs. Publish a reviewed run under `benchmarks/` to make it available to the dashboard. Raw runs inside `artifacts/` are Git-ignored.
+For a new run, grade only `blind.json`, producing `grades.json` keyed by blind code with a boolean `pass` and a short `reason`. Run `scripts.report` on that directory. New runs need 120 distinct rows (30 questions × four modes). The manifest declares the mode order. Historical two-mode runs retain their 60-row contract. New reports include adaptive percentage changes against each control. The original success target still refers to fixed grounded. Publish a reviewed run under `benchmarks/` to make it available to the dashboard. Raw runs inside `artifacts/` are Git-ignored.
 
 ## Live reliability checks
 
