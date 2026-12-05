@@ -20,7 +20,7 @@ def test_published_report_recomputes(directory):
 def test_missing_pair_rejected(tmp_path):
     rows = (RUN / "raw.jsonl").read_text(encoding="utf8").splitlines()
     (tmp_path/"raw.jsonl").write_text("\n".join(rows[:-1]), encoding="utf8")
-    for name in ["grades.json", "key.json"]:
+    for name in ["grades.json", "key.json", "manifest.json"]:
         (tmp_path/name).write_bytes((RUN/name).read_bytes())
     with pytest.raises(ValueError, match="pair"):
         make_report(tmp_path)
@@ -31,7 +31,7 @@ def test_latest_and_replay():
     service.include_router(router)
     with TestClient(service) as client:
         report = client.get("/evaluation/latest").json()
-        assert len(report["pairs"]) == 60
+        assert len(report["pairs"]) == 30 * len(report["modes"])
         for pair in report["pairs"]:
             body = client.get("/evaluation/latest/runs/" + pair["request_id"]).json()
             assert body["mode"] == pair["mode"] and body["request_id"] == pair["request_id"]

@@ -68,7 +68,7 @@ def execute(question, result, retriever, provider, settings, start):
                 stop(result, "deadline_exceeded")
                 return
             local = operation == "retrieve_top_3"
-            tier = "strong" if operation == "strong_draft" else "small"
+            tier = "strong" if operation in ("strong_answer", "strong_draft") else "small"
             model = None if local else provider.models[tier]
             if not local:
                 if not provider.key:
@@ -110,7 +110,7 @@ def execute(question, result, retriever, provider, settings, start):
                         except ValidationError:
                             verdict = Verdict(supported=False, reason="Malformed verification response", evidence_ids=[])
                         result.verification.append(verdict)
-                    elif operation == "small_answer":
+                    elif operation in ("small_answer", "strong_answer"):
                         draft = reply.text
                     else:
                         candidate = None

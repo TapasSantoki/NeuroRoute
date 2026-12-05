@@ -18,6 +18,9 @@ from backend.app.retrieval import INDEX, ENCODER, REVISION
 from scripts.train_classifier import DATA_PATH
 
 
+EVALUATION_MODES = ("adaptive", "always_small", "always_strong", "baseline")
+
+
 def cases():
     with DATA_PATH.open(encoding="utf8", newline="") as stream:
         held = [row for row in csv.DictReader(stream) if row["split"] == "test"]
@@ -56,7 +59,7 @@ def collect(out, pause):
         app.state.retriever.search("warmup")
         manifest = dict(started_utc=datetime.now(timezone.utc).isoformat(),
                         git=subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
-                        models=app.state.provider.models, encoder=ENCODER, revision=REVISION,
+                        modes=EVALUATION_MODES, models=app.state.provider.models, encoder=ENCODER, revision=REVISION,
                         settings=app.state.settings.model_dump(), pause_seconds=pause,
                         hashes={p.name: hashlib.sha256(p.read_bytes()).hexdigest()
                                 for p in (DATA_PATH, MODEL_PATH, INDEX, ROOT/"backend/app/provider.py",
@@ -65,9 +68,8 @@ def collect(out, pause):
         rows = []
         with (out/"raw.jsonl").open("x", encoding="utf8", buffering=1) as raw:
             for i, case in enumerate(held):
-                order = ["adaptive", "baseline"]
-                if i % 2:
-                    order.reverse()
+                offset = i % len(EVALUATION_MODES)
+                order = EVALUATION_MODES[offset:] + EVALUATION_MODES[:offset]
                 for mode in order:
                     response = client.post("/query?run=true", json=dict(question=case["question"],
                                            case_id=case["id"], mode=mode))

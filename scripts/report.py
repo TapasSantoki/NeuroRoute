@@ -8,7 +8,7 @@ from statistics import mean, median
 import numpy as np
 from sklearn.metrics import confusion_matrix, f1_score
 
-from scripts.evaluate import cases, save
+from scripts.evaluate import EVALUATION_MODES, cases, save
 
 MODES = ("adaptive", "baseline")
 LABELS = ["direct", "lookup", "synthesis"]
@@ -55,7 +55,11 @@ def make_report(folder):
     raw = [json.loads(line) for line in (folder/"raw.jsonl").read_text(encoding="utf8").splitlines()]
     key, grades = load(folder/"key.json"), load(folder/"grades.json")
     held = {case["id"]: case for case in cases()}
-    expected = {(case_id, mode) for case_id in held for mode in MODES}
+    manifest = load(folder / "manifest.json")
+    selected = manifest.get("modes", MODES)
+    if tuple(selected) not in (MODES, EVALUATION_MODES):
+        raise ValueError("Unsupported evaluation mode contract")
+    expected = {(case_id, mode) for case_id in held for mode in selected}
     pairs = [(row["case"]["id"], row["result"]["mode"]) for row in raw]
     if set(pairs) != expected or len(pairs) != len(expected):
         raise ValueError("Missing or duplicate evaluation pair")
@@ -74,11 +78,15 @@ def make_report(folder):
         row["grade"] = grade
         comparison.append(dict(id=pair[0],mode=pair[1],question=row["case"]["question"],
                                grade=grade,request_id=row["result"]["request_id"]))
-    modes = {m:metrics([r for r in raw if r["result"]["mode"]==m]) for m in MODES}
-    adaptive, baseline = modes.values()
-    change = {k:100*(adaptive[k]-b)/b if b and adaptive[k] is not None else None
-              for k,b in baseline.items() if k in ("mean_usd","median_ms","p95_ms","calls","accuracy",
-                                                     "input_tokens","output_tokens","route_accuracy")}
+    modes = {m:metrics([r for r in raw if r["result"]["mode"]==m]) for m in selected}
+    adaptive, baseline = modes["adaptive"], modes["baseline"]
+    def relative_changes(control):
+        fields = ("mean_usd", "median_ms", "p95_ms", "calls", "accuracy",
+                  "input_tokens", "output_tokens", "route_accuracy")
+        return {k: 100 * (adaptive[k] - control[k]) / control[k]
+                if control[k] and adaptive[k] is not None else None for k in fields}
+
+    change = relative_changes(baseline)
     subset = [row for row in raw if row["result"]["mode"] == "adaptive"]
     actual = [row["case"]["label"] for row in subset]
     predicted = [row["result"]["prediction"]["label"] for row in subset]
@@ -87,12 +95,15 @@ def make_report(folder):
     target = quality_ok and efficiency
     if quality_ok and not efficiency and change["mean_usd"] is None:
         target = None
-    return dict(run=folder.name, started_utc=load(folder/"manifest.json")["started_utc"], modes=modes,
+    report = dict(run=folder.name, started_utc=manifest["started_utc"], modes=modes,
                 change_pct=change, target_met=target,
                 classifier=dict(labels=LABELS,accuracy=mean(a==p for a,p in zip(actual,predicted)),
                                 macro_f1=float(f1_score(actual,predicted,average="macro")),
                                 confusion=confusion_matrix(actual,predicted,labels=LABELS).tolist()),
                 pairs=comparison)
+    if "modes" in manifest:
+        report["change_pct_by_control"] = {m: relative_changes(modes[m]) for m in selected if m != "adaptive"}
+    return report
 
 
 if __name__ == "__main__":

@@ -57,7 +57,7 @@ def confidence(draft, evidence, grounded, verdict=None, evidence_ids=(), questio
 
 
 def next_steps(route, mode, escalated):
-    if mode == "baseline" or escalated:
+    if mode != "adaptive" or escalated:
         return []
     if route == "direct":
         return ["retrieve_top_3", "strong_draft"]
@@ -80,6 +80,9 @@ def plan_query(question, prediction, mode, settings):
     if media:
         modality = "audio" if media[1].lower() in ("audio", "recording") else "image"
         plan = RoutePlan(route="clarification", steps=[], model_call_budget=0, reason="text_required")
+    elif mode in ("always_small", "always_strong"):
+        step = "small_answer" if mode == "always_small" else "strong_answer"
+        plan = RoutePlan(route="direct", steps=[step], model_call_budget=1, reason="fixed_baseline")
     elif re.fullmatch(r"\s*(?:when|where|how much)\s+(?:is|was|will)\s+(?:it|that|this)(?:\s+(?:due|close|open|be))?\s*[?.!]*\s*", question, re.I):
         plan = RoutePlan(route="clarification", steps=[], model_call_budget=0, reason="missing_subject")
     elif mode == "adaptive" and requested(question):

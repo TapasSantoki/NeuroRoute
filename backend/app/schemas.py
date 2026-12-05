@@ -1,17 +1,19 @@
 from typing import Annotated, Literal
 from uuid import UUID
 
-from pydantic import BaseModel, ConfigDict, Field, StringConstraints
+from pydantic import BaseModel, ConfigDict, Field, StringConstraints, field_validator
 
+Mode = Literal["adaptive", "always_small", "always_strong", "baseline"]
+Question = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=4000)]
 Route = Literal["direct", "lookup", "synthesis"]
 Probability = Annotated[float, Field(ge=0, le=1)]
-Operation = Literal["retrieve_top_3", "small_answer", "small_cited_answer", "strong_draft", "small_verify", "calculator"]
+Operation = Literal["retrieve_top_3", "small_answer", "strong_answer", "small_cited_answer", "strong_draft", "small_verify", "calculator"]
 
 
 class QueryRequest(BaseModel):
-    mode: Literal["adaptive", "baseline"] = "adaptive"
+    mode: Mode = "adaptive"
     case_id: str | None = None
-    question: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=4000)]
+    question: Question
 
 
 class Prediction(BaseModel):
@@ -87,7 +89,7 @@ class Verdict(BaseModel):
 
 
 class QueryResponse(BaseModel):
-    mode: Literal["adaptive", "baseline"] = "adaptive"
+    mode: Mode = "adaptive"
     evidence: list[Citation] = Field(default_factory=list)
     verification: list[Verdict] = Field(default_factory=list)
     escalations: list[str] = Field(default_factory=list)
@@ -104,3 +106,21 @@ class QueryResponse(BaseModel):
     trace: list[TraceStep]
     stop_reason: str
     totals: Totals
+
+
+class ComparisonRequest(BaseModel):
+    question: Question
+    modes: list[Mode] = Field(min_length=2, max_length=4)
+
+    @field_validator("modes")
+    @classmethod
+    def validate_modes(cls, modes):
+        if "adaptive" not in modes or len(set(modes)) != len(modes):
+            raise ValueError("Choose adaptive and at least one distinct fixed mode.")
+        return modes
+
+
+class ComparisonResponse(BaseModel):
+    question: str
+    runs: list[QueryResponse]
+    skipped_modes: list[Mode]

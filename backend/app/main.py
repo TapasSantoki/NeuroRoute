@@ -13,7 +13,7 @@ from .store import Store
 from .provider import GroqProvider
 from .retrieval import INDEX, Retriever, load_encoder
 from .policy import plan_query
-from .schemas import QueryRequest, QueryResponse, Totals, TraceStep
+from .schemas import ComparisonRequest, ComparisonResponse, QueryRequest, QueryResponse, Totals, TraceStep
 
 
 def create_app(model_path=MODEL_PATH, index_path=INDEX, retriever=None, provider=None, db_path=None) -> FastAPI:
@@ -32,8 +32,7 @@ def create_app(model_path=MODEL_PATH, index_path=INDEX, retriever=None, provider
     service = FastAPI(title="NeuroRoute", lifespan=lifespan)
     service.include_router(evaluation_router)
 
-    @service.post("/query", response_model=QueryResponse)
-    def query(request: QueryRequest, response: Response, run: bool = False) -> QueryResponse:
+    def run_query(request: QueryRequest, run: bool) -> QueryResponse:
         start = perf_counter()
         prediction = classify(service.state.classifier, request.question)
         classified = perf_counter()
@@ -55,10 +54,26 @@ def create_app(model_path=MODEL_PATH, index_path=INDEX, retriever=None, provider
             execute(request.question, result, service.state.retriever, service.state.provider,
                     service.state.settings, start)
             result.totals.elapsed_ms = (perf_counter() - start) * 1000
-            if result.status == "error":
-                response.status_code = 503
             service.state.store.save(request, result)
         return result
+
+    @service.post("/query", response_model=QueryResponse)
+    def query(request: QueryRequest, response: Response, run: bool = False):
+        result = run_query(request, run)
+        if result.status == "error":
+            response.status_code = 503
+        return result
+
+    @service.post("/compare", response_model=ComparisonResponse)
+    def compare(request: ComparisonRequest):
+        runs = []
+        for mode in request.modes:
+            result = run_query(QueryRequest(question=request.question, mode=mode), True)
+            runs.append(result)
+            if result.error and "Groq returned HTTP 429" in result.error:
+                break
+        return ComparisonResponse(question=request.question, runs=runs,
+                                  skipped_modes=request.modes[len(runs):])
 
     @service.get("/history")
     def history():
