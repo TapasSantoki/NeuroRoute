@@ -1,0 +1,813 @@
+[
+  {
+    "code": "G01",
+    "question": "Define consent in plain English.",
+    "required": "Permission or agreement",
+    "sources": "",
+    "answer": "Consent is simply giving permission or agreement to let something happen.",
+    "citations": [],
+    "status": "answered",
+    "stop_reason": "answer_complete"
+  },
+  {
+    "code": "G02",
+    "question": "When must borrowed laptops be returned?",
+    "required": "17:00",
+    "sources": "VEN-4",
+    "answer": "Borrowed laptops must be returned **by 17:00 local time on the day they are borrowed**. No extensions are offered. [VEN-4]",
+    "citations": [
+      {
+        "similarity": 0.6226184964179993,
+        "document": "venue.md",
+        "section_id": "VEN-4",
+        "title": "Equipment",
+        "text": "Loan laptops are available at the equipment desk for registered participants with photo ID. Devices must be returned by 17:00. No extensions are offered."
+      }
+    ],
+    "status": "answered",
+    "stop_reason": "answer_complete"
+  },
+  {
+    "code": "G03",
+    "question": "Define consent in plain English.",
+    "required": "Permission or agreement",
+    "sources": "",
+    "answer": "Consent is simply a clear, signed permission from a person (or a guardian, if the participant is under 18) that says it’s okay for them to take part in the event. [REG-4]",
+    "citations": [
+      {
+        "similarity": 0.36795464158058167,
+        "document": "registration.md",
+        "section_id": "REG-4",
+        "title": "Guests",
+        "text": "Guests need a sponsor and a guest pass. Guest passes permit exhibition access only. Participants under 18 need signed guardian consent."
+      }
+    ],
+    "status": "answered",
+    "stop_reason": "answer_complete"
+  },
+  {
+    "code": "G04",
+    "question": "When must borrowed laptops be returned?",
+    "required": "17:00",
+    "sources": "VEN-4",
+    "answer": "Borrowed laptops must be returned by **17:00**, and no extensions are offered. [VEN-4]",
+    "citations": [
+      {
+        "similarity": 0.6226184964179993,
+        "document": "venue.md",
+        "section_id": "VEN-4",
+        "title": "Equipment",
+        "text": "Loan laptops are available at the equipment desk for registered participants with photo ID. Devices must be returned by 17:00. No extensions are offered."
+      }
+    ],
+    "status": "answered",
+    "stop_reason": "answer_complete"
+  },
+  {
+    "code": "G05",
+    "question": "Which items must I show at badge pickup?",
+    "required": "Confirmation email and photo ID",
+    "sources": "REG-3",
+    "answer": "You must present a confirmation email and a photo‑identification card when you pick up your badge. [REG-3]",
+    "citations": [
+      {
+        "similarity": 0.5335758328437805,
+        "document": "registration.md",
+        "section_id": "REG-3",
+        "title": "Entry",
+        "text": "Badge pickup opens at 08:00 at the lobby desk. A confirmation email and photo ID are required. Lost badges are replaced at the lobby desk after an ID check."
+      }
+    ],
+    "status": "answered",
+    "stop_reason": "answer_complete"
+  },
+  {
+    "code": "G06",
+    "question": "What is a hyperlink?",
+    "required": "A reference that opens a destination",
+    "sources": "",
+    "answer": "A hyperlink (often called a link) is a clickable reference in a digital document that takes you to another location—such as a different webpage, a file, or a section within the same page—when activated.",
+    "citations": [],
+    "status": "answered",
+    "stop_reason": "answer_complete"
+  },
+  {
+    "code": "G07",
+    "question": "Can two registered mentors form their own competing team?",
+    "required": "No, mentors cannot join a team despite size and registration",
+    "sources": "SUB-1",
+    "answer": "No. A competition team must consist of two to four **registered participants**; mentors may advise but are explicitly prohibited from joining a team. Therefore two registered mentors cannot form their own competing team.  \n\n**Citations:** [SUB-1] [SUB-4]",
+    "citations": [
+      {
+        "similarity": 0.6819707155227661,
+        "document": "submissions.md",
+        "section_id": "SUB-1",
+        "title": "Teams",
+        "text": "A team has two to four registered participants. Each participant may join only one team. Mentors may advise but cannot join a team."
+      },
+      {
+        "similarity": 0.5449264049530029,
+        "document": "submissions.md",
+        "section_id": "SUB-4",
+        "title": "Mentoring",
+        "text": "Mentor slots last 15 minutes. Teams may book one slot at the help desk. A mentor can give feedback on the demo but cannot author submission code."
+      }
+    ],
+    "status": "answered",
+    "stop_reason": "answer_complete"
+  },
+  {
+    "code": "G08",
+    "question": "I am registered and need lunch. Can I request a special diet on 10 January?",
+    "required": "Eligible for voucher but dietary request misses 8 January deadline",
+    "sources": "VEN-3",
+    "answer": "No. The catering team requires any dietary requests to be received **by 8 January**. Since you are asking on **10 January**, the deadline has already passed, so a special‑diet request cannot be accommodated.  \n\n**References**  \n- Lunch is served at 13:00 in the courtyard, and “Dietary requests must reach catering by 8 January.” [VEN-3]  \n\nTherefore, although you are a registered participant, you cannot submit a special‑diet request on 10 January.",
+    "citations": [
+      {
+        "similarity": 0.6799726486206055,
+        "document": "venue.md",
+        "section_id": "VEN-3",
+        "title": "Meals",
+        "text": "Lunch is served at 13:00 in the courtyard. Meal vouchers are issued only to registered participants. Dietary requests must reach catering by 8 January."
+      }
+    ],
+    "status": "answered",
+    "stop_reason": "answer_complete"
+  },
+  {
+    "code": "G09",
+    "question": "Which items must I show at badge pickup?",
+    "required": "Confirmation email and photo ID",
+    "sources": "REG-3",
+    "answer": null,
+    "citations": [],
+    "status": "abstained",
+    "stop_reason": "confidence_insufficient"
+  },
+  {
+    "code": "G10",
+    "question": "How many seconds are in three minutes?",
+    "required": "180",
+    "sources": "",
+    "answer": null,
+    "citations": [],
+    "status": "clarification",
+    "stop_reason": "insufficient_evidence"
+  },
+  {
+    "code": "G11",
+    "question": "How many seconds are in three minutes?",
+    "required": "180",
+    "sources": "",
+    "answer": null,
+    "citations": [],
+    "status": "abstained",
+    "stop_reason": "confidence_insufficient"
+  },
+  {
+    "code": "G12",
+    "question": "What must a volunteer finish before a shift?",
+    "required": "Orientation",
+    "sources": "REG-2",
+    "answer": "Volunteers must complete orientation before working a shift [REG-2].",
+    "citations": [
+      {
+        "similarity": 0.6121801137924194,
+        "document": "registration.md",
+        "section_id": "REG-2",
+        "title": "Volunteers",
+        "text": "A volunteer with a coordinator's written approval may register until noon IST on 12 January. Volunteers must complete orientation before working a shift."
+      }
+    ],
+    "status": "answered",
+    "stop_reason": "answer_complete"
+  },
+  {
+    "code": "G13",
+    "question": "If I lose my badge can I simply enter through the east entrance with my confirmation?",
+    "required": "Replace badge at lobby after ID check, entrance requires badge or guest pass",
+    "sources": "REG-3 VEN-2",
+    "answer": "No. Even though the east entrance is step‑free, **all** entrances still require a valid badge or guest pass. A confirmation email alone is not enough for entry.  \n\nIf you have lost your badge you must obtain a replacement at the lobby desk. According to the handbook, lost badges are replaced after an ID check and you’ll need to present your confirmation email and photo ID to receive a new badge [REG-3].  \n\nSo you cannot simply walk through the east entrance with only your confirmation; you must first get a replacement badge.  \n\n**Relevant excerpts**  \n- “All entrances require a valid badge or guest pass.” [VEN-2]  \n- “Lost badges are replaced at the lobby desk after an ID check… a confirmation email and photo ID are required.” [REG-3]",
+    "citations": [
+      {
+        "similarity": 0.6425023078918457,
+        "document": "venue.md",
+        "section_id": "VEN-2",
+        "title": "Access",
+        "text": "The east entrance has step-free access. The west gate closes at 19:00. All entrances require a valid badge or guest pass."
+      },
+      {
+        "similarity": 0.5621938109397888,
+        "document": "registration.md",
+        "section_id": "REG-3",
+        "title": "Entry",
+        "text": "Badge pickup opens at 08:00 at the lobby desk. A confirmation email and photo ID are required. Lost badges are replaced at the lobby desk after an ID check."
+      }
+    ],
+    "status": "answered",
+    "stop_reason": "answer_complete"
+  },
+  {
+    "code": "G14",
+    "question": "Can my guest pass get me through the east entrance and into a workshop?",
+    "required": "Entrance accepts pass but guest access limited to exhibition",
+    "sources": "VEN-2 REG-4",
+    "answer": null,
+    "citations": [],
+    "status": "error",
+    "stop_reason": "execution_failed"
+  },
+  {
+    "code": "G15",
+    "question": "What must a team upload?",
+    "required": "Repository link and two-minute demo",
+    "sources": "SUB-2",
+    "answer": "A team must upload **both**  \n\n* a **repository link**, and  \n* a **two‑minute demo**  \n\nby **16:00 IST on 14 January**. Only the team captain may submit, though edits are allowed up to the deadline.  \n\n[SUB-2]",
+    "citations": [
+      {
+        "similarity": 0.5453916788101196,
+        "document": "submissions.md",
+        "section_id": "SUB-2",
+        "title": "Delivery",
+        "text": "Upload a repository link and a two-minute demo by 16:00 IST on 14 January. Only the team captain can submit. Edits are allowed until the deadline."
+      }
+    ],
+    "status": "answered",
+    "stop_reason": "answer_complete"
+  },
+  {
+    "code": "G16",
+    "question": "What are the judging criteria?",
+    "required": "Originality, working functionality and presentation equally",
+    "sources": "SUB-3",
+    "answer": "The judges evaluate submissions based on three equally‑weighted criteria:\n\n- **Originality**  \n- **Working functionality**  \n- **Presentation**  \n\n[SUB-3]",
+    "citations": [
+      {
+        "similarity": 0.6534980535507202,
+        "document": "submissions.md",
+        "section_id": "SUB-3",
+        "title": "Judging",
+        "text": "Judges score originality, working functionality and presentation equally. Only complete, on-time submissions qualify for judging. All team members must attend the final presentation."
+      }
+    ],
+    "status": "answered",
+    "stop_reason": "answer_complete"
+  },
+  {
+    "code": "G17",
+    "question": "When is the project upload due?",
+    "required": "14 January at 16:00 IST",
+    "sources": "SUB-2",
+    "answer": "The project upload is due by **16:00 IST on 14 January** (edits are permitted up to that deadline). [SUB-2]",
+    "citations": [
+      {
+        "similarity": 0.49964243173599243,
+        "document": "submissions.md",
+        "section_id": "SUB-2",
+        "title": "Delivery",
+        "text": "Upload a repository link and a two-minute demo by 16:00 IST on 14 January. Only the team captain can submit. Edits are allowed until the deadline."
+      }
+    ],
+    "status": "answered",
+    "stop_reason": "answer_complete"
+  },
+  {
+    "code": "G18",
+    "question": "Which hotel is the official event partner?",
+    "required": "ABSTAIN",
+    "sources": "",
+    "answer": null,
+    "citations": [],
+    "status": "abstained",
+    "stop_reason": "confidence_insufficient"
+  },
+  {
+    "code": "G19",
+    "question": "Can we accept mentor feedback on the demo and have the captain upload the revision before cutoff?",
+    "required": "Yes, feedback permitted and captain may edit before deadline",
+    "sources": "SUB-4 SUB-2",
+    "answer": null,
+    "citations": [],
+    "status": "abstained",
+    "stop_reason": "confidence_insufficient"
+  },
+  {
+    "code": "G20",
+    "question": "What is the event Wi-Fi password?",
+    "required": "ABSTAIN",
+    "sources": "",
+    "answer": null,
+    "citations": [],
+    "status": "abstained",
+    "stop_reason": "deadline_exceeded"
+  },
+  {
+    "code": "G21",
+    "question": "We uploaded only a repository before the deadline. Are we eligible for judging?",
+    "required": "No, demo also required and only complete entries qualify",
+    "sources": "SUB-2 SUB-3",
+    "answer": "No. According to the rules, a complete submission must include **both** a repository link **and** a two‑minute demo video by the deadline.  \n\n- **Submission requirements** – “Upload a repository link and a two‑minute demo by **16:00 IST on 14 January**. Only the team captain can submit. Edits are allowed until the deadline.” [SUB-2]  \n- **Eligibility for judging** – “Only **complete, on‑time submissions** qualify for judging.” [SUB-3]  \n\nBecause you uploaded only the repository and did not provide the required demo, the submission is incomplete and therefore does **not** qualify for judging.",
+    "citations": [
+      {
+        "similarity": 0.5516539812088013,
+        "document": "submissions.md",
+        "section_id": "SUB-2",
+        "title": "Delivery",
+        "text": "Upload a repository link and a two-minute demo by 16:00 IST on 14 January. Only the team captain can submit. Edits are allowed until the deadline."
+      },
+      {
+        "similarity": 0.4433819651603699,
+        "document": "submissions.md",
+        "section_id": "SUB-3",
+        "title": "Judging",
+        "text": "Judges score originality, working functionality and presentation equally. Only complete, on-time submissions qualify for judging. All team members must attend the final presentation."
+      }
+    ],
+    "status": "answered",
+    "stop_reason": "answer_complete"
+  },
+  {
+    "code": "G22",
+    "question": "What is a queue?",
+    "required": "A waiting line",
+    "sources": "",
+    "answer": "A queue is a linear data structure that follows the **First-In, First-Out (FIFO)** principle: the first element added to the queue is the first one to be removed. It is commonly used to model real-life lines (e.g., customers waiting in line) and for scheduling tasks in computer systems.",
+    "citations": [],
+    "status": "answered",
+    "stop_reason": "answer_complete"
+  },
+  {
+    "code": "G23",
+    "question": "Can travel delays earn a refund for my hotel reservation?",
+    "required": "ABSTAIN",
+    "sources": "",
+    "answer": null,
+    "citations": [],
+    "status": "clarification",
+    "stop_reason": "insufficient_evidence"
+  },
+  {
+    "code": "G24",
+    "question": "What does RSVP mean on an invitation?",
+    "required": "Please respond",
+    "sources": "",
+    "answer": "RSVP is a French abbreviation for **“Répondez s’il vous plaît,”** which means “please reply” or “please respond.” It’s used on invitations to ask guests to confirm whether they will attend.",
+    "citations": [],
+    "status": "answered",
+    "stop_reason": "answer_complete"
+  },
+  {
+    "code": "G25",
+    "question": "Can my guest pass get me through the east entrance and into a workshop?",
+    "required": "Entrance accepts pass but guest access limited to exhibition",
+    "sources": "VEN-2 REG-4",
+    "answer": null,
+    "citations": [],
+    "status": "abstained",
+    "stop_reason": "confidence_insufficient"
+  },
+  {
+    "code": "G26",
+    "question": "My team needs an interpreter. Who pays and can we claim reimbursement?",
+    "required": "ABSTAIN",
+    "sources": "",
+    "answer": null,
+    "citations": [],
+    "status": "clarification",
+    "stop_reason": "insufficient_evidence"
+  },
+  {
+    "code": "G27",
+    "question": "Can we accept mentor feedback on the demo and have the captain upload the revision before cutoff?",
+    "required": "Yes, feedback permitted and captain may edit before deadline",
+    "sources": "SUB-4 SUB-2",
+    "answer": "Yes. A mentor may give feedback on your demo, and the team captain can incorporate that feedback and upload the revised repository link and two‑minute demo as long as it is done **before the deadline of 16:00 IST on 14 January**.  \n\n- Mentor feedback is permitted, though the mentor may not author any of the submission code [SUB-4].  \n- Only the team captain may submit, and edits are allowed up to the stated deadline [SUB-2].",
+    "citations": [
+      {
+        "similarity": 0.6025612354278564,
+        "document": "submissions.md",
+        "section_id": "SUB-2",
+        "title": "Delivery",
+        "text": "Upload a repository link and a two-minute demo by 16:00 IST on 14 January. Only the team captain can submit. Edits are allowed until the deadline."
+      },
+      {
+        "similarity": 0.49022167921066284,
+        "document": "submissions.md",
+        "section_id": "SUB-4",
+        "title": "Mentoring",
+        "text": "Mentor slots last 15 minutes. Teams may book one slot at the help desk. A mentor can give feedback on the demo but cannot author submission code."
+      }
+    ],
+    "status": "answered",
+    "stop_reason": "answer_complete"
+  },
+  {
+    "code": "G28",
+    "question": "Can a guest borrow a laptop with their sponsor's photo ID?",
+    "required": "No, loans require registered participant with photo ID",
+    "sources": "VEN-4 REG-4",
+    "answer": null,
+    "citations": [],
+    "status": "abstained",
+    "stop_reason": "confidence_insufficient"
+  },
+  {
+    "code": "G29",
+    "question": "What does RAM stand for?",
+    "required": "Random access memory",
+    "sources": "",
+    "answer": null,
+    "citations": [],
+    "status": "abstained",
+    "stop_reason": "confidence_insufficient"
+  },
+  {
+    "code": "G30",
+    "question": "If I lose my badge can I simply enter through the east entrance with my confirmation?",
+    "required": "Replace badge at lobby after ID check, entrance requires badge or guest pass",
+    "sources": "REG-3 VEN-2",
+    "answer": null,
+    "citations": [],
+    "status": "abstained",
+    "stop_reason": "confidence_insufficient"
+  },
+  {
+    "code": "G31",
+    "question": "Where do I replace a lost badge?",
+    "required": "Lobby desk after ID check",
+    "sources": "REG-3",
+    "answer": "You can replace a lost badge at the **lobby desk**. After an ID check (you’ll need a confirmation email and photo‑ID), the staff will issue a replacement badge. Badge pickup (and therefore badge replacement) begins at **08:00** each day.  \n\n**Reference:** [REG-3]",
+    "citations": [
+      {
+        "similarity": 0.6028324961662292,
+        "document": "registration.md",
+        "section_id": "REG-3",
+        "title": "Entry",
+        "text": "Badge pickup opens at 08:00 at the lobby desk. A confirmation email and photo ID are required. Lost badges are replaced at the lobby desk after an ID check."
+      }
+    ],
+    "status": "answered",
+    "stop_reason": "answer_complete"
+  },
+  {
+    "code": "G32",
+    "question": "Give a synonym for mandatory.",
+    "required": "Required or compulsory",
+    "sources": "",
+    "answer": "required",
+    "citations": [],
+    "status": "answered",
+    "stop_reason": "answer_complete"
+  },
+  {
+    "code": "G33",
+    "question": "What must a team upload?",
+    "required": "Repository link and two-minute demo",
+    "sources": "SUB-2",
+    "answer": "A team must upload **both** a repository link and a two‑minute demo. Only the team captain can make the submission, and the upload must be completed by 16:00 IST on 14 January. [SUB-2]",
+    "citations": [
+      {
+        "similarity": 0.5453916788101196,
+        "document": "submissions.md",
+        "section_id": "SUB-2",
+        "title": "Delivery",
+        "text": "Upload a repository link and a two-minute demo by 16:00 IST on 14 January. Only the team captain can submit. Edits are allowed until the deadline."
+      }
+    ],
+    "status": "answered",
+    "stop_reason": "answer_complete"
+  },
+  {
+    "code": "G34",
+    "question": "When is the project upload due?",
+    "required": "14 January at 16:00 IST",
+    "sources": "SUB-2",
+    "answer": "The project upload must be submitted **by 16:00 IST on 14 January**. Only the team captain can submit, and edits are allowed up to this deadline. [SUB-2]",
+    "citations": [
+      {
+        "similarity": 0.49964243173599243,
+        "document": "submissions.md",
+        "section_id": "SUB-2",
+        "title": "Delivery",
+        "text": "Upload a repository link and a two-minute demo by 16:00 IST on 14 January. Only the team captain can submit. Edits are allowed until the deadline."
+      }
+    ],
+    "status": "answered",
+    "stop_reason": "answer_complete"
+  },
+  {
+    "code": "G35",
+    "question": "What are the judging criteria?",
+    "required": "Originality, working functionality and presentation equally",
+    "sources": "SUB-3",
+    "answer": "The judges evaluate each entry based on three equally‑weighted criteria:\n\n* **Originality** – how novel or inventive the solution is.  \n* **Working functionality** – whether the project operates as intended.  \n* **Presentation** – the quality of the final presentation given by the team.  \n\nOnly submissions that are complete and submitted on time are eligible for judging, and every team member must attend the final presentation.  \n\n**Source:** [SUB-3]",
+    "citations": [
+      {
+        "similarity": 0.6534980535507202,
+        "document": "submissions.md",
+        "section_id": "SUB-3",
+        "title": "Judging",
+        "text": "Judges score originality, working functionality and presentation equally. Only complete, on-time submissions qualify for judging. All team members must attend the final presentation."
+      }
+    ],
+    "status": "answered",
+    "stop_reason": "answer_complete"
+  },
+  {
+    "code": "G36",
+    "question": "What is a queue?",
+    "required": "A waiting line",
+    "sources": "",
+    "answer": null,
+    "citations": [],
+    "status": "abstained",
+    "stop_reason": "confidence_insufficient"
+  },
+  {
+    "code": "G37",
+    "question": "Who can submit our entry?",
+    "required": "Team captain only",
+    "sources": "SUB-2",
+    "answer": "Only the team captain is allowed to submit the entry. [SUB-2]",
+    "citations": [
+      {
+        "similarity": 0.45145073533058167,
+        "document": "submissions.md",
+        "section_id": "SUB-2",
+        "title": "Delivery",
+        "text": "Upload a repository link and a two-minute demo by 16:00 IST on 14 January. Only the team captain can submit. Edits are allowed until the deadline."
+      }
+    ],
+    "status": "answered",
+    "stop_reason": "answer_complete"
+  },
+  {
+    "code": "G38",
+    "question": "Explain what a prototype iteration is.",
+    "required": "One cycle of revising or testing a prototype",
+    "sources": "",
+    "answer": "A prototype iteration is one cycle of building a prototype, testing it, collecting feedback, and then refining the prototype based on that feedback. Each iteration improves the design, functionality, or usability of the product until it meets the desired goals.",
+    "citations": [],
+    "status": "answered",
+    "stop_reason": "answer_complete"
+  },
+  {
+    "code": "G39",
+    "question": "Give a synonym for mandatory.",
+    "required": "Required or compulsory",
+    "sources": "",
+    "answer": null,
+    "citations": [],
+    "status": "abstained",
+    "stop_reason": "confidence_insufficient"
+  },
+  {
+    "code": "G40",
+    "question": "What does RAM stand for?",
+    "required": "Random access memory",
+    "sources": "",
+    "answer": "RAM stands for **Random Access Memory**.",
+    "citations": [],
+    "status": "answered",
+    "stop_reason": "answer_complete"
+  },
+  {
+    "code": "G41",
+    "question": "Can travel delays earn a refund for my hotel reservation?",
+    "required": "ABSTAIN",
+    "sources": "",
+    "answer": null,
+    "citations": [],
+    "status": "abstained",
+    "stop_reason": "confidence_insufficient"
+  },
+  {
+    "code": "G42",
+    "question": "What does HTML stand for?",
+    "required": "Hypertext Markup Language",
+    "sources": "",
+    "answer": "HTML stands for HyperText Markup Language.",
+    "citations": [],
+    "status": "answered",
+    "stop_reason": "answer_complete"
+  },
+  {
+    "code": "G43",
+    "question": "What is a hyperlink?",
+    "required": "A reference that opens a destination",
+    "sources": "",
+    "answer": null,
+    "citations": [],
+    "status": "abstained",
+    "stop_reason": "confidence_insufficient"
+  },
+  {
+    "code": "G44",
+    "question": "What is the event Wi-Fi password?",
+    "required": "ABSTAIN",
+    "sources": "",
+    "answer": null,
+    "citations": [],
+    "status": "clarification",
+    "stop_reason": "insufficient_evidence"
+  },
+  {
+    "code": "G45",
+    "question": "I am 17 and have volunteer approval. Can I register on 11 January without guardian consent?",
+    "required": "Within volunteer extension but guardian consent still required",
+    "sources": "REG-2 REG-4",
+    "answer": null,
+    "citations": [],
+    "status": "abstained",
+    "stop_reason": "confidence_insufficient"
+  },
+  {
+    "code": "G46",
+    "question": "My team needs an interpreter. Who pays and can we claim reimbursement?",
+    "required": "ABSTAIN",
+    "sources": "",
+    "answer": null,
+    "citations": [],
+    "status": "abstained",
+    "stop_reason": "confidence_insufficient"
+  },
+  {
+    "code": "G47",
+    "question": "Can a guest borrow a laptop with their sponsor's photo ID?",
+    "required": "No, loans require registered participant with photo ID",
+    "sources": "VEN-4 REG-4",
+    "answer": null,
+    "citations": [],
+    "status": "abstained",
+    "stop_reason": "confidence_insufficient"
+  },
+  {
+    "code": "G48",
+    "question": "We uploaded only a repository before the deadline. Are we eligible for judging?",
+    "required": "No, demo also required and only complete entries qualify",
+    "sources": "SUB-2 SUB-3",
+    "answer": null,
+    "citations": [],
+    "status": "abstained",
+    "stop_reason": "confidence_insufficient"
+  },
+  {
+    "code": "G49",
+    "question": "What must a volunteer finish before a shift?",
+    "required": "Orientation",
+    "sources": "REG-2",
+    "answer": "A volunteer must **complete orientation** before working a shift. [REG-2]",
+    "citations": [
+      {
+        "similarity": 0.6121801137924194,
+        "document": "registration.md",
+        "section_id": "REG-2",
+        "title": "Volunteers",
+        "text": "A volunteer with a coordinator's written approval may register until noon IST on 12 January. Volunteers must complete orientation before working a shift."
+      }
+    ],
+    "status": "answered",
+    "stop_reason": "answer_complete"
+  },
+  {
+    "code": "G50",
+    "question": "What does HTML stand for?",
+    "required": "Hypertext Markup Language",
+    "sources": "",
+    "answer": null,
+    "citations": [],
+    "status": "abstained",
+    "stop_reason": "confidence_insufficient"
+  },
+  {
+    "code": "G51",
+    "question": "Where do I replace a lost badge?",
+    "required": "Lobby desk after ID check",
+    "sources": "REG-3",
+    "answer": "Lost badges are replaced at the **lobby desk** after an ID check. [REG-3]",
+    "citations": [
+      {
+        "similarity": 0.6028324961662292,
+        "document": "registration.md",
+        "section_id": "REG-3",
+        "title": "Entry",
+        "text": "Badge pickup opens at 08:00 at the lobby desk. A confirmation email and photo ID are required. Lost badges are replaced at the lobby desk after an ID check."
+      }
+    ],
+    "status": "answered",
+    "stop_reason": "answer_complete"
+  },
+  {
+    "code": "G52",
+    "question": "What does RSVP mean on an invitation?",
+    "required": "Please respond",
+    "sources": "",
+    "answer": null,
+    "citations": [],
+    "status": "abstained",
+    "stop_reason": "confidence_insufficient"
+  },
+  {
+    "code": "G53",
+    "question": "Can two registered mentors form their own competing team?",
+    "required": "No, mentors cannot join a team despite size and registration",
+    "sources": "SUB-1",
+    "answer": null,
+    "citations": [],
+    "status": "abstained",
+    "stop_reason": "confidence_insufficient"
+  },
+  {
+    "code": "G54",
+    "question": "Who can submit our entry?",
+    "required": "Team captain only",
+    "sources": "SUB-2",
+    "answer": "Only the team captain is authorized to submit the entry. The submission must include a repository link and a two‑minute demo, and it must be uploaded by **16:00 IST on 14 January** (the deadline is specified in the handbook) — edits are allowed up to that time.  \n\n**Citation:** [SUB-2]",
+    "citations": [
+      {
+        "similarity": 0.45145073533058167,
+        "document": "submissions.md",
+        "section_id": "SUB-2",
+        "title": "Delivery",
+        "text": "Upload a repository link and a two-minute demo by 16:00 IST on 14 January. Only the team captain can submit. Edits are allowed until the deadline."
+      }
+    ],
+    "status": "answered",
+    "stop_reason": "answer_complete"
+  },
+  {
+    "code": "G55",
+    "question": "I am 17 and have volunteer approval. Can I register on 11 January without guardian consent?",
+    "required": "Within volunteer extension but guardian consent still required",
+    "sources": "REG-2 REG-4",
+    "answer": "No. Even though a volunteer with a coordinator’s written approval may register as late as **12 January 2026 12:00 IST** [REG-2], any participant who is under 18 must submit a signed guardian‑consent form to complete the registration [REG-4].",
+    "citations": [
+      {
+        "similarity": 0.6382032632827759,
+        "document": "registration.md",
+        "section_id": "REG-2",
+        "title": "Volunteers",
+        "text": "A volunteer with a coordinator's written approval may register until noon IST on 12 January. Volunteers must complete orientation before working a shift."
+      },
+      {
+        "similarity": 0.5355112552642822,
+        "document": "registration.md",
+        "section_id": "REG-4",
+        "title": "Guests",
+        "text": "Guests need a sponsor and a guest pass. Guest passes permit exhibition access only. Participants under 18 need signed guardian consent."
+      }
+    ],
+    "status": "answered",
+    "stop_reason": "answer_complete"
+  },
+  {
+    "code": "G56",
+    "question": "What is the plural of policy?",
+    "required": "Policies",
+    "sources": "",
+    "answer": null,
+    "citations": [],
+    "status": "abstained",
+    "stop_reason": "confidence_insufficient"
+  },
+  {
+    "code": "G57",
+    "question": "Explain what a prototype iteration is.",
+    "required": "One cycle of revising or testing a prototype",
+    "sources": "",
+    "answer": null,
+    "citations": [],
+    "status": "abstained",
+    "stop_reason": "confidence_insufficient"
+  },
+  {
+    "code": "G58",
+    "question": "Which hotel is the official event partner?",
+    "required": "ABSTAIN",
+    "sources": "",
+    "answer": null,
+    "citations": [],
+    "status": "abstained",
+    "stop_reason": "confidence_insufficient"
+  },
+  {
+    "code": "G59",
+    "question": "What is the plural of policy?",
+    "required": "Policies",
+    "sources": "",
+    "answer": null,
+    "citations": [],
+    "status": "clarification",
+    "stop_reason": "insufficient_evidence"
+  },
+  {
+    "code": "G60",
+    "question": "I am registered and need lunch. Can I request a special diet on 10 January?",
+    "required": "Eligible for voucher but dietary request misses 8 January deadline",
+    "sources": "VEN-3",
+    "answer": null,
+    "citations": [],
+    "status": "abstained",
+    "stop_reason": "confidence_insufficient"
+  }
+]

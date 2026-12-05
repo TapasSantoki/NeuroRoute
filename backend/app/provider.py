@@ -61,6 +61,10 @@ class GroqProvider:
             usage = body.get("usage") or {}
             return Completion(text.strip(), usage.get("prompt_tokens"), usage.get("completion_tokens"))
         except httpx.HTTPStatusError as exc:
+            if exc.response.status_code == 429:
+                delay = exc.response.headers.get("retry-after", "60")
+                seconds = float(delay) if delay.replace(".", "", 1).isdigit() else 60
+                raise ProviderError(f"Groq returned HTTP 429; retry after {seconds} seconds.") from exc
             raise ProviderError(f"Groq returned HTTP {exc.response.status_code}. Check key, model and quota.") from exc
         except (httpx.TimeoutException, TimeoutError) as exc:
             raise TimeoutError("Provider deadline exceeded.") from exc

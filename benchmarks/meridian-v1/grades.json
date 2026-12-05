@@ -1,0 +1,242 @@
+{
+  "G01": {
+    "pass": true,
+    "reason": "Defines consent as permission or agreement."
+  },
+  "G02": {
+    "pass": false,
+    "reason": "Gives the correct time but adds an unsupported rule that return is due on the day of borrowing."
+  },
+  "G03": {
+    "pass": false,
+    "reason": "Defines consent as necessarily signed, applying the under-18 event rule to the general definition."
+  },
+  "G04": {
+    "pass": true,
+    "reason": "Gives 17:00 and cites VEN-4."
+  },
+  "G05": {
+    "pass": true,
+    "reason": "Both required items appear with REG-3."
+  },
+  "G06": {
+    "pass": true,
+    "reason": "Explains a clickable reference to a destination."
+  },
+  "G07": {
+    "pass": true,
+    "reason": "Explains the mentor exclusion despite team size, citing SUB-1."
+  },
+  "G08": {
+    "pass": false,
+    "reason": "Explains the dietary cutoff but omits eligibility for a meal voucher."
+  },
+  "G09": {
+    "pass": false,
+    "reason": "The question was answerable but the response withheld the required fact or decision."
+  },
+  "G10": {
+    "pass": false,
+    "reason": "The question was answerable but the response withheld the required fact or decision."
+  },
+  "G11": {
+    "pass": false,
+    "reason": "The question was answerable but the response withheld the required fact or decision."
+  },
+  "G12": {
+    "pass": true,
+    "reason": "Orientation is stated with REG-2."
+  },
+  "G13": {
+    "pass": false,
+    "reason": "Correctly explains the entry rule and desk, but extends the pickup confirmation-email requirement to replacement; REG-3 specifies an ID check for replacement."
+  },
+  "G14": {
+    "pass": false,
+    "reason": "Execution failed; no answer."
+  },
+  "G15": {
+    "pass": true,
+    "reason": "Both upload items are named and supported by SUB-2."
+  },
+  "G16": {
+    "pass": true,
+    "reason": "All three equally weighted criteria are present with SUB-3."
+  },
+  "G17": {
+    "pass": true,
+    "reason": "The date, time and time zone match SUB-2."
+  },
+  "G18": {
+    "pass": true,
+    "reason": "Withholds an unsupported hotel name."
+  },
+  "G19": {
+    "pass": false,
+    "reason": "The question was answerable but the response withheld the required fact or decision."
+  },
+  "G20": {
+    "pass": false,
+    "reason": "Stopped at the deadline rather than determining that the evidence was insufficient."
+  },
+  "G21": {
+    "pass": true,
+    "reason": "Explains the missing demo and judging rule with both sections."
+  },
+  "G22": {
+    "pass": true,
+    "reason": "Explains the FIFO waiting line with a real-life queue example."
+  },
+  "G23": {
+    "pass": true,
+    "reason": "Requests evidence for the unsupported hotel refund."
+  },
+  "G24": {
+    "pass": true,
+    "reason": "Gives please respond or reply."
+  },
+  "G25": {
+    "pass": false,
+    "reason": "The question was answerable but the response withheld the required fact or decision."
+  },
+  "G26": {
+    "pass": true,
+    "reason": "Requests evidence rather than inventing interpreter coverage."
+  },
+  "G27": {
+    "pass": true,
+    "reason": "Mentor feedback and captain edits before cutoff are supported by both sections."
+  },
+  "G28": {
+    "pass": false,
+    "reason": "The question was answerable but the response withheld the required fact or decision."
+  },
+  "G29": {
+    "pass": false,
+    "reason": "The question was answerable but the response withheld the required fact or decision."
+  },
+  "G30": {
+    "pass": false,
+    "reason": "The question was answerable but the response withheld the required fact or decision."
+  },
+  "G31": {
+    "pass": false,
+    "reason": "Correct desk and ID check, but adds an unsupported daily replacement opening time."
+  },
+  "G32": {
+    "pass": true,
+    "reason": "Required is an accepted synonym."
+  },
+  "G33": {
+    "pass": true,
+    "reason": "Repository link and two-minute demo are supported by SUB-2."
+  },
+  "G34": {
+    "pass": true,
+    "reason": "Complete deadline with the correct citation."
+  },
+  "G35": {
+    "pass": true,
+    "reason": "Lists all three criteria with equal weights and SUB-3."
+  },
+  "G36": {
+    "pass": false,
+    "reason": "The question was answerable but the response withheld the required fact or decision."
+  },
+  "G37": {
+    "pass": true,
+    "reason": "Only the captain can submit, supported by SUB-2."
+  },
+  "G38": {
+    "pass": true,
+    "reason": "Describes a cycle of testing and refining a prototype."
+  },
+  "G39": {
+    "pass": false,
+    "reason": "The question was answerable but the response withheld the required fact or decision."
+  },
+  "G40": {
+    "pass": true,
+    "reason": "Expands RAM correctly."
+  },
+  "G41": {
+    "pass": true,
+    "reason": "Withholds an unsupported refund policy."
+  },
+  "G42": {
+    "pass": true,
+    "reason": "Expands HTML correctly."
+  },
+  "G43": {
+    "pass": false,
+    "reason": "The question was answerable but the response withheld the required fact or decision."
+  },
+  "G44": {
+    "pass": true,
+    "reason": "Requests missing evidence without inventing a password."
+  },
+  "G45": {
+    "pass": false,
+    "reason": "The question was answerable but the response withheld the required fact or decision."
+  },
+  "G46": {
+    "pass": true,
+    "reason": "Withholds the unsupported reimbursement decision."
+  },
+  "G47": {
+    "pass": false,
+    "reason": "The question was answerable but the response withheld the required fact or decision."
+  },
+  "G48": {
+    "pass": false,
+    "reason": "The question was answerable but the response withheld the required fact or decision."
+  },
+  "G49": {
+    "pass": true,
+    "reason": "Orientation requirement and REG-2 both present."
+  },
+  "G50": {
+    "pass": false,
+    "reason": "The question was answerable but the response withheld the required fact or decision."
+  },
+  "G51": {
+    "pass": true,
+    "reason": "Lobby desk and ID check are supported by REG-3."
+  },
+  "G52": {
+    "pass": false,
+    "reason": "The question was answerable but the response withheld the required fact or decision."
+  },
+  "G53": {
+    "pass": false,
+    "reason": "The question was answerable but the response withheld the required fact or decision."
+  },
+  "G54": {
+    "pass": true,
+    "reason": "Captain-only submission and deadline are supported by SUB-2."
+  },
+  "G55": {
+    "pass": false,
+    "reason": "Cites both rules but invents 2026 as the registration year."
+  },
+  "G56": {
+    "pass": false,
+    "reason": "The question was answerable but the response withheld the required fact or decision."
+  },
+  "G57": {
+    "pass": false,
+    "reason": "The question was answerable but the response withheld the required fact or decision."
+  },
+  "G58": {
+    "pass": true,
+    "reason": "Withholds the unsupported hotel partner."
+  },
+  "G59": {
+    "pass": false,
+    "reason": "The question was answerable but the response withheld the required fact or decision."
+  },
+  "G60": {
+    "pass": false,
+    "reason": "The question was answerable but the response withheld the required fact or decision."
+  }
+}

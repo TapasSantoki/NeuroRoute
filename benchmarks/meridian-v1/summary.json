@@ -1,0 +1,717 @@
+{
+  "run": "meridian-v1",
+  "started_utc": "2026-12-05T09:24:22.729100+00:00",
+  "modes": {
+    "adaptive": {
+      "n": 30,
+      "correct": 22,
+      "accuracy": 0.7333333333333333,
+      "route_accuracy": 0.8,
+      "class_counts": {
+        "direct": 10,
+        "lookup": 10,
+        "synthesis": 10
+      },
+      "by_class": {
+        "direct": 8,
+        "lookup": 9,
+        "synthesis": 5
+      },
+      "calls": 55,
+      "input_tokens": null,
+      "output_tokens": null,
+      "known_input": 15127,
+      "known_output": 15543,
+      "total_usd": null,
+      "known_usd": 0.01138209,
+      "missing_cost": 1,
+      "mean_usd": null,
+      "median_ms": 1813.8772499514744,
+      "p95_ms": 7044.180925085673,
+      "escalations": 0.3,
+      "abstentions": 0.1,
+      "clarifications": 0.16666666666666666,
+      "errors": 1,
+      "outcomes": {
+        "answered": 21,
+        "clarification": 5,
+        "abstained": 3,
+        "error": 1
+      }
+    },
+    "baseline": {
+      "n": 30,
+      "correct": 9,
+      "accuracy": 0.3,
+      "route_accuracy": 0.3333333333333333,
+      "class_counts": {
+        "direct": 10,
+        "lookup": 10,
+        "synthesis": 10
+      },
+      "by_class": {
+        "direct": 0,
+        "lookup": 7,
+        "synthesis": 2
+      },
+      "calls": 60,
+      "input_tokens": null,
+      "output_tokens": null,
+      "known_input": 17261,
+      "known_output": 14344,
+      "total_usd": null,
+      "known_usd": 0.01132916,
+      "missing_cost": 1,
+      "mean_usd": null,
+      "median_ms": 2861.0145000275224,
+      "p95_ms": 3802.3907798808063,
+      "escalations": 0,
+      "abstentions": 0.7,
+      "clarifications": 0,
+      "errors": 0,
+      "outcomes": {
+        "abstained": 21,
+        "answered": 9
+      }
+    }
+  },
+  "change_pct": {
+    "accuracy": 144.44444444444443,
+    "route_accuracy": 140.00000000000003,
+    "calls": -8.333333333333334,
+    "input_tokens": null,
+    "output_tokens": null,
+    "mean_usd": null,
+    "median_ms": -36.600207725825044,
+    "p95_ms": 85.25662755016694
+  },
+  "target_met": true,
+  "classifier": {
+    "labels": [
+      "direct",
+      "lookup",
+      "synthesis"
+    ],
+    "accuracy": 0.8666666666666667,
+    "macro_f1": 0.8622895622895622,
+    "confusion": [
+      [
+        9,
+        1,
+        0
+      ],
+      [
+        1,
+        7,
+        2
+      ],
+      [
+        0,
+        0,
+        10
+      ]
+    ]
+  },
+  "pairs": [
+    {
+      "id": "direct-21",
+      "mode": "adaptive",
+      "question": "What does RAM stand for?",
+      "grade": {
+        "pass": true,
+        "reason": "Expands RAM correctly."
+      },
+      "request_id": "c01a0bab-f549-49e8-b759-a91e10c50142"
+    },
+    {
+      "id": "direct-21",
+      "mode": "baseline",
+      "question": "What does RAM stand for?",
+      "grade": {
+        "pass": false,
+        "reason": "The question was answerable but the response withheld the required fact or decision."
+      },
+      "request_id": "060b6a17-1c2a-4b82-8ee9-f5dd776d4e01"
+    },
+    {
+      "id": "direct-22",
+      "mode": "baseline",
+      "question": "Define consent in plain English.",
+      "grade": {
+        "pass": false,
+        "reason": "Defines consent as necessarily signed, applying the under-18 event rule to the general definition."
+      },
+      "request_id": "c59a23a0-3682-493f-b5e6-f31c0ad7be6b"
+    },
+    {
+      "id": "direct-22",
+      "mode": "adaptive",
+      "question": "Define consent in plain English.",
+      "grade": {
+        "pass": true,
+        "reason": "Defines consent as permission or agreement."
+      },
+      "request_id": "498553e0-e2bd-4c92-aabc-6792298432a6"
+    },
+    {
+      "id": "direct-23",
+      "mode": "adaptive",
+      "question": "What is a hyperlink?",
+      "grade": {
+        "pass": true,
+        "reason": "Explains a clickable reference to a destination."
+      },
+      "request_id": "f720ccee-9777-46b4-9922-9ba7e546e939"
+    },
+    {
+      "id": "direct-23",
+      "mode": "baseline",
+      "question": "What is a hyperlink?",
+      "grade": {
+        "pass": false,
+        "reason": "The question was answerable but the response withheld the required fact or decision."
+      },
+      "request_id": "0169f2e6-ffa7-4c15-934f-a85105339c01"
+    },
+    {
+      "id": "direct-24",
+      "mode": "baseline",
+      "question": "How many seconds are in three minutes?",
+      "grade": {
+        "pass": false,
+        "reason": "The question was answerable but the response withheld the required fact or decision."
+      },
+      "request_id": "a8910d9e-3ca5-4b88-8031-3e2d8cca1d23"
+    },
+    {
+      "id": "direct-24",
+      "mode": "adaptive",
+      "question": "How many seconds are in three minutes?",
+      "grade": {
+        "pass": false,
+        "reason": "The question was answerable but the response withheld the required fact or decision."
+      },
+      "request_id": "2fde8bb7-4e06-40e8-95d7-cb51763dbc8c"
+    },
+    {
+      "id": "direct-25",
+      "mode": "adaptive",
+      "question": "What does HTML stand for?",
+      "grade": {
+        "pass": true,
+        "reason": "Expands HTML correctly."
+      },
+      "request_id": "f7a27686-a71c-46f2-9481-773b52a9f99c"
+    },
+    {
+      "id": "direct-25",
+      "mode": "baseline",
+      "question": "What does HTML stand for?",
+      "grade": {
+        "pass": false,
+        "reason": "The question was answerable but the response withheld the required fact or decision."
+      },
+      "request_id": "f9ca9726-7de3-497e-8333-89ddf5d3583d"
+    },
+    {
+      "id": "direct-26",
+      "mode": "baseline",
+      "question": "What is a queue?",
+      "grade": {
+        "pass": false,
+        "reason": "The question was answerable but the response withheld the required fact or decision."
+      },
+      "request_id": "c5b71253-4678-49f9-a78b-315b8ccb2e93"
+    },
+    {
+      "id": "direct-26",
+      "mode": "adaptive",
+      "question": "What is a queue?",
+      "grade": {
+        "pass": true,
+        "reason": "Explains the FIFO waiting line with a real-life queue example."
+      },
+      "request_id": "b52c782d-a110-4776-a697-064397e096b4"
+    },
+    {
+      "id": "direct-27",
+      "mode": "adaptive",
+      "question": "Give a synonym for mandatory.",
+      "grade": {
+        "pass": true,
+        "reason": "Required is an accepted synonym."
+      },
+      "request_id": "cbdcb1ff-658c-4aac-9c94-203a0dee2d64"
+    },
+    {
+      "id": "direct-27",
+      "mode": "baseline",
+      "question": "Give a synonym for mandatory.",
+      "grade": {
+        "pass": false,
+        "reason": "The question was answerable but the response withheld the required fact or decision."
+      },
+      "request_id": "4e305c78-5764-4473-9910-9aedfe6fc3fc"
+    },
+    {
+      "id": "direct-28",
+      "mode": "baseline",
+      "question": "What is the plural of policy?",
+      "grade": {
+        "pass": false,
+        "reason": "The question was answerable but the response withheld the required fact or decision."
+      },
+      "request_id": "09d8a7e4-c2d8-4058-867d-2880429431ef"
+    },
+    {
+      "id": "direct-28",
+      "mode": "adaptive",
+      "question": "What is the plural of policy?",
+      "grade": {
+        "pass": false,
+        "reason": "The question was answerable but the response withheld the required fact or decision."
+      },
+      "request_id": "284ecbe1-5f2c-43a5-ba50-edf6ce3e5b85"
+    },
+    {
+      "id": "direct-29",
+      "mode": "adaptive",
+      "question": "What does RSVP mean on an invitation?",
+      "grade": {
+        "pass": true,
+        "reason": "Gives please respond or reply."
+      },
+      "request_id": "57b8774d-0931-4eb9-ab01-54e50237937e"
+    },
+    {
+      "id": "direct-29",
+      "mode": "baseline",
+      "question": "What does RSVP mean on an invitation?",
+      "grade": {
+        "pass": false,
+        "reason": "The question was answerable but the response withheld the required fact or decision."
+      },
+      "request_id": "af3c179b-6d7b-49e6-9b92-dffc7f0ff4b4"
+    },
+    {
+      "id": "direct-30",
+      "mode": "baseline",
+      "question": "Explain what a prototype iteration is.",
+      "grade": {
+        "pass": false,
+        "reason": "The question was answerable but the response withheld the required fact or decision."
+      },
+      "request_id": "49562b70-e1da-496e-9267-4fd35734020b"
+    },
+    {
+      "id": "direct-30",
+      "mode": "adaptive",
+      "question": "Explain what a prototype iteration is.",
+      "grade": {
+        "pass": true,
+        "reason": "Describes a cycle of testing and refining a prototype."
+      },
+      "request_id": "b0d07246-e6bb-4981-9c08-90a1b66c0873"
+    },
+    {
+      "id": "lookup-21",
+      "mode": "adaptive",
+      "question": "Which items must I show at badge pickup?",
+      "grade": {
+        "pass": true,
+        "reason": "Both required items appear with REG-3."
+      },
+      "request_id": "e6296dbe-446d-4385-a768-67464458d6fb"
+    },
+    {
+      "id": "lookup-21",
+      "mode": "baseline",
+      "question": "Which items must I show at badge pickup?",
+      "grade": {
+        "pass": false,
+        "reason": "The question was answerable but the response withheld the required fact or decision."
+      },
+      "request_id": "e56bfdb1-8af7-48c2-b7f7-4ede332e1219"
+    },
+    {
+      "id": "lookup-22",
+      "mode": "baseline",
+      "question": "Where do I replace a lost badge?",
+      "grade": {
+        "pass": false,
+        "reason": "Correct desk and ID check, but adds an unsupported daily replacement opening time."
+      },
+      "request_id": "144d19dd-014b-4aa4-88eb-426949c1fb25"
+    },
+    {
+      "id": "lookup-22",
+      "mode": "adaptive",
+      "question": "Where do I replace a lost badge?",
+      "grade": {
+        "pass": true,
+        "reason": "Lobby desk and ID check are supported by REG-3."
+      },
+      "request_id": "c3d096ee-d0a8-4be1-b863-84e4301b80fd"
+    },
+    {
+      "id": "lookup-23",
+      "mode": "adaptive",
+      "question": "What are the judging criteria?",
+      "grade": {
+        "pass": true,
+        "reason": "All three equally weighted criteria are present with SUB-3."
+      },
+      "request_id": "f43070df-d455-4fbc-9ec9-fbdf88dee8e6"
+    },
+    {
+      "id": "lookup-23",
+      "mode": "baseline",
+      "question": "What are the judging criteria?",
+      "grade": {
+        "pass": true,
+        "reason": "Lists all three criteria with equal weights and SUB-3."
+      },
+      "request_id": "ba2b8f15-70f5-479b-9f5c-8c81f0c1afe5"
+    },
+    {
+      "id": "lookup-24",
+      "mode": "baseline",
+      "question": "When is the project upload due?",
+      "grade": {
+        "pass": true,
+        "reason": "Complete deadline with the correct citation."
+      },
+      "request_id": "2dccde62-6798-4457-a13a-251eb6315b24"
+    },
+    {
+      "id": "lookup-24",
+      "mode": "adaptive",
+      "question": "When is the project upload due?",
+      "grade": {
+        "pass": true,
+        "reason": "The date, time and time zone match SUB-2."
+      },
+      "request_id": "7f2cb7c6-59d1-47c0-8a44-d5996c585636"
+    },
+    {
+      "id": "lookup-25",
+      "mode": "adaptive",
+      "question": "What must a team upload?",
+      "grade": {
+        "pass": true,
+        "reason": "Repository link and two-minute demo are supported by SUB-2."
+      },
+      "request_id": "125b75f2-6dde-4be2-acd2-4b7ee3324e3b"
+    },
+    {
+      "id": "lookup-25",
+      "mode": "baseline",
+      "question": "What must a team upload?",
+      "grade": {
+        "pass": true,
+        "reason": "Both upload items are named and supported by SUB-2."
+      },
+      "request_id": "5b40aba5-d1e0-48c1-8b87-b3d8f498c596"
+    },
+    {
+      "id": "lookup-26",
+      "mode": "baseline",
+      "question": "Who can submit our entry?",
+      "grade": {
+        "pass": true,
+        "reason": "Captain-only submission and deadline are supported by SUB-2."
+      },
+      "request_id": "309954f3-8fb1-4594-b219-1e43e9a74cd2"
+    },
+    {
+      "id": "lookup-26",
+      "mode": "adaptive",
+      "question": "Who can submit our entry?",
+      "grade": {
+        "pass": true,
+        "reason": "Only the captain can submit, supported by SUB-2."
+      },
+      "request_id": "32bd1ebf-8e09-47dd-affc-08ccd3862ae5"
+    },
+    {
+      "id": "lookup-27",
+      "mode": "adaptive",
+      "question": "When must borrowed laptops be returned?",
+      "grade": {
+        "pass": false,
+        "reason": "Gives the correct time but adds an unsupported rule that return is due on the day of borrowing."
+      },
+      "request_id": "9ddf7ddf-e630-43ac-bed5-59d55490426c"
+    },
+    {
+      "id": "lookup-27",
+      "mode": "baseline",
+      "question": "When must borrowed laptops be returned?",
+      "grade": {
+        "pass": true,
+        "reason": "Gives 17:00 and cites VEN-4."
+      },
+      "request_id": "f7797521-259c-44b4-8aab-5553c3f5d2b5"
+    },
+    {
+      "id": "lookup-28",
+      "mode": "baseline",
+      "question": "Which hotel is the official event partner?",
+      "grade": {
+        "pass": true,
+        "reason": "Withholds the unsupported hotel partner."
+      },
+      "request_id": "ad495990-4b5c-453f-8346-62395111ce64"
+    },
+    {
+      "id": "lookup-28",
+      "mode": "adaptive",
+      "question": "Which hotel is the official event partner?",
+      "grade": {
+        "pass": true,
+        "reason": "Withholds an unsupported hotel name."
+      },
+      "request_id": "9ea063f6-1474-4ef5-96da-e4039ca0ea08"
+    },
+    {
+      "id": "lookup-29",
+      "mode": "adaptive",
+      "question": "What is the event Wi-Fi password?",
+      "grade": {
+        "pass": true,
+        "reason": "Requests missing evidence without inventing a password."
+      },
+      "request_id": "9d19fb8a-583f-40b3-a3ce-9f64a2d1da05"
+    },
+    {
+      "id": "lookup-29",
+      "mode": "baseline",
+      "question": "What is the event Wi-Fi password?",
+      "grade": {
+        "pass": false,
+        "reason": "Stopped at the deadline rather than determining that the evidence was insufficient."
+      },
+      "request_id": "d172d72b-7598-4a98-8b9a-54360e1038b4"
+    },
+    {
+      "id": "lookup-30",
+      "mode": "baseline",
+      "question": "What must a volunteer finish before a shift?",
+      "grade": {
+        "pass": true,
+        "reason": "Orientation requirement and REG-2 both present."
+      },
+      "request_id": "1250075a-f6e5-4e26-b1df-73cc537a8ca1"
+    },
+    {
+      "id": "lookup-30",
+      "mode": "adaptive",
+      "question": "What must a volunteer finish before a shift?",
+      "grade": {
+        "pass": true,
+        "reason": "Orientation is stated with REG-2."
+      },
+      "request_id": "dd41b7e3-6d54-48e1-be8d-ea2e1b5497c2"
+    },
+    {
+      "id": "synthesis-21",
+      "mode": "adaptive",
+      "question": "I am 17 and have volunteer approval. Can I register on 11 January without guardian consent?",
+      "grade": {
+        "pass": false,
+        "reason": "Cites both rules but invents 2026 as the registration year."
+      },
+      "request_id": "d5851333-ac3e-4ed6-9ad4-69889fba8f16"
+    },
+    {
+      "id": "synthesis-21",
+      "mode": "baseline",
+      "question": "I am 17 and have volunteer approval. Can I register on 11 January without guardian consent?",
+      "grade": {
+        "pass": false,
+        "reason": "The question was answerable but the response withheld the required fact or decision."
+      },
+      "request_id": "8806e5bb-7beb-4696-8c46-7439dba4a50f"
+    },
+    {
+      "id": "synthesis-22",
+      "mode": "baseline",
+      "question": "Can my guest pass get me through the east entrance and into a workshop?",
+      "grade": {
+        "pass": false,
+        "reason": "The question was answerable but the response withheld the required fact or decision."
+      },
+      "request_id": "6f018c52-5263-437c-8e19-dd2e51faf085"
+    },
+    {
+      "id": "synthesis-22",
+      "mode": "adaptive",
+      "question": "Can my guest pass get me through the east entrance and into a workshop?",
+      "grade": {
+        "pass": false,
+        "reason": "Execution failed; no answer."
+      },
+      "request_id": "20b7135b-8ebd-4a25-b7e9-9ae24ffcf74a"
+    },
+    {
+      "id": "synthesis-23",
+      "mode": "adaptive",
+      "question": "We uploaded only a repository before the deadline. Are we eligible for judging?",
+      "grade": {
+        "pass": true,
+        "reason": "Explains the missing demo and judging rule with both sections."
+      },
+      "request_id": "08ce4e14-7f58-4bcc-becf-5da722150614"
+    },
+    {
+      "id": "synthesis-23",
+      "mode": "baseline",
+      "question": "We uploaded only a repository before the deadline. Are we eligible for judging?",
+      "grade": {
+        "pass": false,
+        "reason": "The question was answerable but the response withheld the required fact or decision."
+      },
+      "request_id": "6b4cb74b-c34a-4123-bf11-ddfcb3a6c359"
+    },
+    {
+      "id": "synthesis-24",
+      "mode": "baseline",
+      "question": "Can two registered mentors form their own competing team?",
+      "grade": {
+        "pass": false,
+        "reason": "The question was answerable but the response withheld the required fact or decision."
+      },
+      "request_id": "95abd663-3a24-45f8-8839-f9ab5f1b4809"
+    },
+    {
+      "id": "synthesis-24",
+      "mode": "adaptive",
+      "question": "Can two registered mentors form their own competing team?",
+      "grade": {
+        "pass": true,
+        "reason": "Explains the mentor exclusion despite team size, citing SUB-1."
+      },
+      "request_id": "ecbf8c2a-88ac-4149-99b9-b5f31ea3637f"
+    },
+    {
+      "id": "synthesis-25",
+      "mode": "adaptive",
+      "question": "Can a guest borrow a laptop with their sponsor's photo ID?",
+      "grade": {
+        "pass": false,
+        "reason": "The question was answerable but the response withheld the required fact or decision."
+      },
+      "request_id": "34eed863-c968-4511-817c-7238bf135191"
+    },
+    {
+      "id": "synthesis-25",
+      "mode": "baseline",
+      "question": "Can a guest borrow a laptop with their sponsor's photo ID?",
+      "grade": {
+        "pass": false,
+        "reason": "The question was answerable but the response withheld the required fact or decision."
+      },
+      "request_id": "12069fb6-1fea-41a8-aae4-fb9b5a843cbc"
+    },
+    {
+      "id": "synthesis-26",
+      "mode": "baseline",
+      "question": "If I lose my badge can I simply enter through the east entrance with my confirmation?",
+      "grade": {
+        "pass": false,
+        "reason": "The question was answerable but the response withheld the required fact or decision."
+      },
+      "request_id": "0eb2be71-ffb1-4580-b7ec-c6399ef19819"
+    },
+    {
+      "id": "synthesis-26",
+      "mode": "adaptive",
+      "question": "If I lose my badge can I simply enter through the east entrance with my confirmation?",
+      "grade": {
+        "pass": false,
+        "reason": "Correctly explains the entry rule and desk, but extends the pickup confirmation-email requirement to replacement; REG-3 specifies an ID check for replacement."
+      },
+      "request_id": "35cf5275-0c4a-43f3-8f2c-290baef1a499"
+    },
+    {
+      "id": "synthesis-27",
+      "mode": "adaptive",
+      "question": "Can we accept mentor feedback on the demo and have the captain upload the revision before cutoff?",
+      "grade": {
+        "pass": true,
+        "reason": "Mentor feedback and captain edits before cutoff are supported by both sections."
+      },
+      "request_id": "b41e0417-c62d-4b7b-89e2-30b507e86924"
+    },
+    {
+      "id": "synthesis-27",
+      "mode": "baseline",
+      "question": "Can we accept mentor feedback on the demo and have the captain upload the revision before cutoff?",
+      "grade": {
+        "pass": false,
+        "reason": "The question was answerable but the response withheld the required fact or decision."
+      },
+      "request_id": "c8f2836b-d3ad-4fc3-9742-203a33fc8292"
+    },
+    {
+      "id": "synthesis-28",
+      "mode": "baseline",
+      "question": "I am registered and need lunch. Can I request a special diet on 10 January?",
+      "grade": {
+        "pass": false,
+        "reason": "Explains the dietary cutoff but omits eligibility for a meal voucher."
+      },
+      "request_id": "b4e3462a-30d8-4794-abc8-5024e638471d"
+    },
+    {
+      "id": "synthesis-28",
+      "mode": "adaptive",
+      "question": "I am registered and need lunch. Can I request a special diet on 10 January?",
+      "grade": {
+        "pass": false,
+        "reason": "The question was answerable but the response withheld the required fact or decision."
+      },
+      "request_id": "5e7bb851-6289-4a70-815c-9cc093f8f4ad"
+    },
+    {
+      "id": "synthesis-29",
+      "mode": "adaptive",
+      "question": "Can travel delays earn a refund for my hotel reservation?",
+      "grade": {
+        "pass": true,
+        "reason": "Requests evidence for the unsupported hotel refund."
+      },
+      "request_id": "c8e52f83-18a0-49e6-8b4a-e3c43c6f8563"
+    },
+    {
+      "id": "synthesis-29",
+      "mode": "baseline",
+      "question": "Can travel delays earn a refund for my hotel reservation?",
+      "grade": {
+        "pass": true,
+        "reason": "Withholds an unsupported refund policy."
+      },
+      "request_id": "a3cbd771-7683-40fd-a842-22ba39bbab86"
+    },
+    {
+      "id": "synthesis-30",
+      "mode": "baseline",
+      "question": "My team needs an interpreter. Who pays and can we claim reimbursement?",
+      "grade": {
+        "pass": true,
+        "reason": "Withholds the unsupported reimbursement decision."
+      },
+      "request_id": "acdb0c11-7b75-4dff-a4e0-ef81b2cb93ac"
+    },
+    {
+      "id": "synthesis-30",
+      "mode": "adaptive",
+      "question": "My team needs an interpreter. Who pays and can we claim reimbursement?",
+      "grade": {
+        "pass": true,
+        "reason": "Requests evidence rather than inventing interpreter coverage."
+      },
+      "request_id": "c9cb7a32-49a2-4d01-b4e2-b45aef08b5e8"
+    }
+  ]
+}

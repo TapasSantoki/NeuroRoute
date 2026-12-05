@@ -1,0 +1,39 @@
+{
+  "started_utc": "2026-12-05T09:24:22.729100+00:00",
+  "git": "63c64d52589ad0057091c0e82ca8b1ce9a0a81aa",
+  "models": {
+    "small": "openai/gpt-oss-20b",
+    "strong": "openai/gpt-oss-120b"
+  },
+  "encoder": "sentence-transformers/all-MiniLM-L6-v2",
+  "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+  "settings": {
+    "max_calls": 4,
+    "max_usd": 0.02,
+    "seconds": 25.0,
+    "max_output": 1024,
+    "rates": {
+      "openai/gpt-oss-20b": {
+        "input": 0.17,
+        "output": 0.36
+      },
+      "openai/gpt-oss-120b": {
+        "input": 0.33,
+        "output": 0.71
+      }
+    },
+    "currency": "USD",
+    "policy_version": "day3-v1",
+    "routing_threshold": 0.65,
+    "evidence_threshold": 0.3
+  },
+  "pause_seconds": 4,
+  "hashes": {
+    "queries.csv": "2847ecfaa7cae9c94f2a98e9e221c968a5f529ed02a2d2f88c3402b20e36049b",
+    "classifier.joblib": "670941d7b37bc63b0544026726f9a5800c96c096940b1d8560bdfec14086b425",
+    "handbook.npz": "a437728bf91f9dc4e47ae0a90fe30de518e6ae87ecb33e90903c6a0aee8fe0f7",
+    "provider.py": "4ad9d28a25aa5317cb1c9fdc32c179e1565b37bcdce795394291e135da1071ac",
+    "policy.py": "29fcee23158a874db06d1c9ed418f90415b0658933743ec3e7f6c2d41bf5bf41",
+    "executor.py": "10df2ff885d7e4a37edc423df851928cc7a4f64a297acc09e2509d3005a1ef83"
+  }
+}
