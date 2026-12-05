@@ -77,5 +77,6 @@ class Retriever:
 
     def search(self, question):
         vector = self.encoder.encode([question], normalize_embeddings=True)
-        _, ids = self.index.search(np.asarray(vector, dtype="float32"), min(3, self.index.ntotal))
-        return [self.passages[i] for i in ids[0]]
+        scores, ids = self.index.search(np.asarray(vector, dtype="float32"), min(3, self.index.ntotal))
+        return [self.passages[i].model_copy(update={"similarity": float(score)})
+                for i, score in zip(ids[0], scores[0])]

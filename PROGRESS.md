@@ -104,3 +104,8 @@ Open `http://127.0.0.1:3000`. For the exit check submit “What does ID stand fo
 To repeat the offline browser check, run the built frontend with `npm.cmd --prefix frontend start` and use `.\.venv\Scripts\python.exe -m uvicorn --app-dir tests browser_fixture:app --host 127.0.0.1` as the test backend. The browser script prints the model name `test-double` in this mode. Stop the fixture server before running the live check.
 
 Day 2 closure, 5 December 2026. User confirmed live manual answers. Automated Edge check passed with real Groq, HTTP 200 for both routes and REG-1 opened (returned REG-1 and REG-2). Earlier attempts encountered a time-only answer, a startup race and an invalid citation. The deadline prompt now asks for date, time and timezone.
+
+## Day 3 policy and accounting
+Implemented structured evidence verification, confidence signals, bounded revision, fixed baseline and transactional SQLite history. Validation-only gate sweep accepted the expected handbook/general-query split on 15/15 at cutoffs 0.25, 0.30, 0.35 and 0.40. Froze 0.30 with routing threshold 0.65. This proxy measures corpus relevance, not entailment.
+
+Backend exit checks: 30 tests passed with one existing warning. Fixtures demonstrated invalid-citation revision and verification, rejection after four calls, timeout, budget stops and atomic history replay. The three-call accounting fixture recorded USD 0.0014 per provider step and USD 0.0042 total. These are fixture values.

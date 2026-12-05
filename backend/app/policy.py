@@ -14,3 +14,51 @@ def select_plan(prediction: Prediction) -> RoutePlan:
     steps, budget = PATHS[route]
     return RoutePlan(route=route, steps=steps, model_call_budget=budget,
                      reason="uncertain_prediction" if uncertain else "predicted_class")
+
+
+def baseline_plan():
+    steps, budget = PATHS["synthesis"]
+    return RoutePlan(route="synthesis", steps=steps, model_call_budget=budget, reason="fixed_baseline")
+
+# Frozen from validation on 2026-12-05.
+EVIDENCE_THRESHOLD = 0.30
+
+
+def confidence(draft, evidence, grounded, verdict=None):
+    import re
+
+    text = draft.strip().lower()
+    if not text or any(marker in text for marker in (
+        "insufficient_evidence", "does not provide", "cannot determine", "not enough information",
+        "could you clarify", "need more information", "i don't know"
+    )) or text.endswith("?"):
+        return "low", "missing_answer", []
+    if not grounded:
+        return "medium", "substantive_direct_answer", []
+    ids = set(re.findall(r"\[([A-Z]+-\d+)\]", draft))
+    cited = [p for p in evidence if p.section_id in ids]
+    if not ids or len(cited) != len(ids):
+        return "low", "invalid_citations", []
+    if verdict is None:
+        return "medium", "grounded_citations", cited
+    if not verdict.supported or not verdict.evidence_ids or not set(verdict.evidence_ids) <= ids:
+        return "low", "verification_failed", []
+    return "high", "verified_evidence", cited
+
+
+def next_steps(route, mode, escalated):
+    if mode == "baseline" or escalated:
+        return []
+    if route == "direct":
+        return ["retrieve_top_3", "strong_draft"]
+    return ["strong_draft", "small_verify"]
+
+
+def budget_stop(calls, limit, available_usd, reserve, remaining_seconds):
+    if remaining_seconds <= 0:
+        return "deadline_exceeded"
+    if calls >= limit:
+        return "call_limit"
+    if reserve > available_usd:
+        return "cost_limit"
+    return None

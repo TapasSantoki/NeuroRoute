@@ -9,6 +9,8 @@ Operation = Literal["retrieve_top_3", "small_answer", "small_cited_answer", "str
 
 
 class QueryRequest(BaseModel):
+    mode: Literal["adaptive", "baseline"] = "adaptive"
+    case_id: str | None = None
     question: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=4000)]
 
 
@@ -21,7 +23,7 @@ class Prediction(BaseModel):
 class RoutePlan(BaseModel):
     route: Route
     steps: list[Operation]
-    reason: Literal["predicted_class", "uncertain_prediction"]
+    reason: Literal["predicted_class", "uncertain_prediction", "fixed_baseline"]
     model_call_budget: int
 
 
@@ -39,6 +41,7 @@ class TraceStep(BaseModel):
 
 
 class Citation(BaseModel):
+    similarity: float | None = None
     document: str
     section_id: str
     title: str
@@ -46,14 +49,28 @@ class Citation(BaseModel):
 
 
 class Totals(BaseModel):
+    input_tokens: int | None = 0
+    output_tokens: int | None = 0
     elapsed_ms: float
     provider_calls: int
     cost_usd: float | None
 
 
+class Verdict(BaseModel):
+    supported: bool = Field(strict=True)
+    reason: str = Field(min_length=1)
+    evidence_ids: list[str]
+
+
 class QueryResponse(BaseModel):
+    mode: Literal["adaptive", "baseline"] = "adaptive"
+    evidence: list[Citation] = Field(default_factory=list)
+    verification: list[Verdict] = Field(default_factory=list)
+    escalations: list[str] = Field(default_factory=list)
+    signals: list[str] = Field(default_factory=list)
+    settings: dict = Field(default_factory=dict)
     request_id: UUID
-    status: Literal["planned", "answered", "error"]
+    status: Literal["planned", "answered", "error", "abstained", "clarification"]
     error: str | None = None
     prediction: Prediction
     plan: RoutePlan
@@ -61,5 +78,5 @@ class QueryResponse(BaseModel):
     citations: list[Citation] = Field(default_factory=list)
     answer_confidence: Literal["low", "medium", "high"] | None = None
     trace: list[TraceStep]
-    stop_reason: Literal["planning_complete", "answer_complete", "execution_failed", "synthesis_pending"]
+    stop_reason: str
     totals: Totals

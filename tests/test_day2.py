@@ -17,10 +17,12 @@ class FixtureEncoder:
 
 class FixtureProvider:
     key = "fixture"
-    models = {"small": "test-double", "strong": "unused"}
+    models = {"small": "test-double", "strong": "test-strong"}
 
-    def generate(self, question, passages):
-        return Completion("Fixture: 18:00 IST on 10 January [REG-1]." if passages else
+    def complete(self, messages, tier, step, timeout, max_tokens):
+        if step == "small_verify":
+            return Completion('{"supported":true,"reason":"Fixture support","evidence_ids":["REG-1"]}', 10, 5)
+        return Completion("Fixture: 18:00 IST on 10 January [REG-1]." if step != "small_answer" else
                           "Fixture: identification.", 10, 5)
 
 
@@ -33,6 +35,9 @@ def client(tmp_path_factory):
     assert build_index(HANDBOOK, index, encoder) == 12
     retriever = Retriever(index, encoder)
     with TestClient(create_app(model, index, retriever, FixtureProvider())) as service:
+        from backend.app.accounting import Rate
+        for model_id in FixtureProvider.models.values():
+            service.app.state.settings.rates[model_id] = Rate(input=1, output=4)
         yield service
 
 
@@ -47,7 +52,7 @@ def test_execute_direct(client):
     assert body["status"] == "answered" and body["citations"] == []
     assert [s["component"] for s in body["trace"]] == ["classifier", "policy", "small_answer"]
     assert body["totals"]["provider_calls"] == 1
-    assert body["totals"]["cost_usd"] is None
+    assert body["totals"]["cost_usd"] == pytest.approx(.00003)
 
 
 def test_execute_lookup(client):
@@ -61,8 +66,8 @@ def test_execute_lookup(client):
 
 
 def test_synthesis_stays_planned(client):
-    body = client.post("/query?run=true", json={"question": "Can a guest join our team if the mentor approves?"}).json()
-    assert body["stop_reason"] == "synthesis_pending"
+    body = client.post("/query", json={"question": "Can a guest join our team if the mentor approves?"}).json()
+    assert body["stop_reason"] == "planning_complete"
     assert body["totals"]["provider_calls"] == 0
 
 
@@ -76,13 +81,13 @@ def test_provider_configuration(monkeypatch):
 
 
 def test_missing_citation_exposes_failure(client, monkeypatch):
-    monkeypatch.setattr(client.app.state.provider, "generate",
+    monkeypatch.setattr(client.app.state.provider, "complete",
                         lambda *args: Completion("Fixture with invalid citation [REG-999]", 10, 5))
     response = client.post("/query?run=true", json={"question": "What time does event registration close?"})
-    assert response.status_code == 503
+    assert response.status_code == 200
     body = response.json()
     assert body["answer"] is None and body["citations"] == []
-    assert body["trace"][-1]["status"] == "failed"
+    assert body["status"] == "abstained" and len(body["escalations"]) == 1
 
 
 def test_missing_key_makes_no_calls(client, monkeypatch):
@@ -95,16 +100,16 @@ def test_missing_key_makes_no_calls(client, monkeypatch):
 def test_provider_adapter(monkeypatch):
     import httpx
 
-    def mock_post(url, *, headers, json, timeout):
-        assert headers["Authorization"] == "Bearer fixture"
-        assert json["model"] == "example-small"
-        assert "[REG-1]" in json["messages"][1]["content"]
-        return httpx.Response(200, request=httpx.Request("POST", url), json={
+    async def mock_post(self, payload, timeout):
+        assert self.key == "fixture"
+        assert payload["model"] == "example-small"
+        assert "REG-1" in payload["messages"][1]["content"]
+        return {
             "choices": [{"message": {"content": "Fixture [REG-1]"}}],
-            "usage": {"prompt_tokens": 100, "completion_tokens": 10}})
+            "usage": {"prompt_tokens": 100, "completion_tokens": 10}}
 
     monkeypatch.setenv("GROQ_API_KEY", "fixture")
     monkeypatch.setenv("SMALL_MODEL", "example-small")
-    monkeypatch.setattr(httpx, "post", mock_post)
+    monkeypatch.setattr(GroqProvider, "_post", mock_post)
     response = GroqProvider().generate("When does registration close?", read_sections(HANDBOOK)[:1])
     assert response == Completion("Fixture [REG-1]", 100, 10)

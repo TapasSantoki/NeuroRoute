@@ -1,3 +1,5 @@
+import asyncio
+import json
 import os
 from dataclasses import dataclass
 
@@ -5,7 +7,7 @@ import httpx
 
 
 class ProviderError(Exception):
-    """Safe message for the UI. Never include request headers or server bodies."""
+    """Messages safe to include in a trace."""
 
 
 @dataclass
@@ -15,37 +17,61 @@ class Completion:
     output_tokens: int | None
 
 
+def messages_for(question, passages, step, draft="", feedback=""):
+    instruction = "Answer concisely. If key facts are missing reply INSUFFICIENT_EVIDENCE."
+    if passages:
+        instruction += (" Use only the provided handbook. Cite supporting sections as [REG-1] "
+                        "using their actual IDs. Give full dates, times and zones for deadlines.")
+    if step == "small_verify":
+        instruction = ("Check whether the draft fully answers the question and all material claims follow "
+                       "from the cited handbook passages. Reject unsupported claims, missing citations, "
+                       "and requests for clarification. Return only JSON with supported (boolean), "
+                       "reason (nonempty string) and evidence_ids (array of supporting section IDs).")
+    content = {"question": question}
+    if passages:
+        content["passages"] = {p.section_id: p.text for p in passages}
+    if draft:
+        content["draft"] = draft
+    if feedback:
+        content["revision_instruction"] = feedback
+    return [{"role": "system", "content": instruction},
+            {"role": "user", "content": json.dumps(content, ensure_ascii=False)}]
+
+
 class GroqProvider:
     def __init__(self):
         self.key = os.getenv("GROQ_API_KEY")
         self.models = {"small": os.getenv("SMALL_MODEL", "openai/gpt-oss-20b"),
                        "strong": os.getenv("STRONG_MODEL", "openai/gpt-oss-120b")}
 
-    def generate(self, question, passages, tier="small"):
+    def complete(self, messages, tier, step, timeout, max_tokens):
         if not self.key:
             raise ProviderError("Configure GROQ_API_KEY in the backend environment.")
-        instruction = "Answer the question concisely."
-        content = question
-        if passages:
-            instruction += (" Use only the supplied handbook sections. For deadlines, include the full "
-                            "date, time and timezone when available. Cite each supporting section "
-                            "as [REG-1] using its actual ID. If unsupported, reply exactly "
-                            "'The handbook does not provide this information.'")
-            content += "\n\nHandbook:\n" + "\n".join(f"[{p.section_id}] {p.text}" for p in passages)
+        payload = {"model": self.models[tier], "messages": messages, "max_completion_tokens": max_tokens}
+        if step == "small_verify":
+            payload["response_format"] = {"type": "json_object"}
         try:
-            response = httpx.post("https://api.groq.com/openai/v1/chat/completions",
-                                  headers={"Authorization": f"Bearer {self.key}"},
-                                  json={"model": self.models[tier], "max_completion_tokens": 768,
-                                        "messages": [{"role": "system", "content": instruction},
-                                                     {"role": "user", "content": content}]}, timeout=30)
-            response.raise_for_status()
-            body = response.json()
-            answer = body["choices"][0]["message"]["content"]
-            if not isinstance(answer, str) or not answer.strip():
-                raise ValueError("Empty answer")
+            body = asyncio.run(self._post(payload, timeout))
+            choice = body["choices"][0]
+            text = choice["message"].get("content") or ""
+            if choice.get("finish_reason") == "length":
+                text = ""
             usage = body.get("usage") or {}
-            return Completion(answer.strip(), usage.get("prompt_tokens"), usage.get("completion_tokens"))
+            return Completion(text.strip(), usage.get("prompt_tokens"), usage.get("completion_tokens"))
         except httpx.HTTPStatusError as exc:
             raise ProviderError(f"Groq returned HTTP {exc.response.status_code}. Check key, model and quota.") from exc
-        except (httpx.RequestError, ValueError, IndexError, KeyError, TypeError) as exc:
+        except (httpx.TimeoutException, TimeoutError) as exc:
+            raise TimeoutError("Provider deadline exceeded.") from exc
+        except (httpx.RequestError, ValueError, KeyError, IndexError, TypeError) as exc:
             raise ProviderError("Groq request failed or returned an unreadable answer.") from exc
+
+    async def _post(self, payload, timeout):
+        async with asyncio.timeout(timeout):
+            async with httpx.AsyncClient(timeout=timeout) as client:
+                response = await client.post("https://api.groq.com/openai/v1/chat/completions", json=payload,
+                                             headers={"Authorization": f"Bearer {self.key}"})
+                response.raise_for_status()
+                return response.json()
+
+    def generate(self, question, passages, tier="small"):
+        return self.complete(messages_for(question, passages, "answer"), tier, "answer", 30, 768)
