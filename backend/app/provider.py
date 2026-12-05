@@ -12,6 +12,23 @@ class ProviderError(Exception):
     """Messages safe to include in a trace."""
 
 
+def provider_error_message(response):
+    # Never expose arbitrary upstream error text, which can echo the prompt or credentials.
+    labels = {
+        "json_validate_failed": "structured output validation failed",
+        "context_length_exceeded": "context length exceeded",
+        "model_decommissioned": "model decommissioned",
+        "model_not_found": "model unavailable",
+    }
+    try:
+        body = response.json()
+        code = body["error"]["code"]
+    except (KeyError, TypeError, ValueError):
+        code = None
+    detail = labels.get(code) if isinstance(code, str) else None
+    return f"Groq returned HTTP {response.status_code}" + (f" ({detail})." if detail else ".")
+
+
 @dataclass
 class Completion:
     text: str
@@ -88,7 +105,7 @@ class GroqProvider:
                 delay = exc.response.headers.get("retry-after", "60")
                 seconds = float(delay) if delay.replace(".", "", 1).isdigit() else 60
                 raise ProviderError(f"Groq returned HTTP 429; retry after {seconds} seconds.") from exc
-            raise ProviderError(f"Groq returned HTTP {exc.response.status_code}. Check key, model and quota.") from exc
+            raise ProviderError(provider_error_message(exc.response)) from exc
         except (httpx.TimeoutException, TimeoutError) as exc:
             raise TimeoutError("Provider deadline exceeded.") from exc
         except (httpx.RequestError, ValueError, KeyError, IndexError, TypeError) as exc:

@@ -14,6 +14,16 @@ def passage():
                     text="The workshop opens on 15 March at 11:00.", similarity=.8)
 
 
+def test_provider_errors_keep_safe_diagnostics_only():
+    import httpx
+    from backend.app.provider import provider_error_message
+
+    safe = httpx.Response(400, json={"error": {"code": "json_validate_failed", "message": "private prompt"}})
+    assert provider_error_message(safe) == "Groq returned HTTP 400 (structured output validation failed)."
+    for upstream in ({"error": {"code": "private prompt"}}, {"error": "private prompt"}, []):
+        assert provider_error_message(httpx.Response(400, json=upstream)) == "Groq returned HTTP 400."
+
+
 def test_constrained_output_restricts_source_ids():
     for step in ["small_cited_answer", "strong_draft", "small_verify"]:
         messages = messages_for("When does it open?", [passage()], step)
@@ -51,6 +61,23 @@ def test_confirmed_absence_stops_without_speculative_revision(client, monkeypatc
     body = run(client, "Can a volunteer register late if the coordinator approves?")
     assert body["stop_reason"] == "insufficient_evidence" and body["answer"] is None
     assert body["totals"]["provider_calls"] == 2 and not body["escalations"]
+
+
+@pytest.mark.parametrize("invalid_verdict", [
+    "unreadable",
+    '{"supported":true,"reason":"","evidence_ids":["REG-1"]}',
+    '{"supported":true,"reason":"supported","evidence_ids":["UNKNOWN-99"]}',
+])
+def test_unusable_verdict_cannot_authorize_a_factual_answer(client, monkeypatch, invalid_verdict):
+    def replies(messages, tier, step, timeout, max_tokens):
+        section_id = next(iter(json.loads(messages[1]["content"])["passages"]))
+        content = invalid_verdict if step == "small_verify" else grounded("Fixture answer", section_id)
+        return Completion(content, 20, 4)
+    monkeypatch.setattr(client.app.state.provider, "complete", replies)
+    body = run(client, "Can a volunteer register late if the coordinator approves?")
+    assert body["answer"] is None and body["stop_reason"] == "confidence_insufficient"
+    assert body["signals"][:2] == ["verification_failed", "verification_failed"]
+    assert body["totals"]["provider_calls"] == 4
 
 
 @pytest.mark.parametrize("bad", ["this is not JSON", '{"status":"answered","answer":"x"}',
