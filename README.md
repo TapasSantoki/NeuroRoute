@@ -29,6 +29,7 @@ flowchart TD
 - **Generation and verification.** Groq GPT-OSS 20B handles direct answers, cited lookups and verification. GPT-OSS 120B drafts synthesis answers and revisions. The verifier checks the proposed answer against the passages and returns a verdict, a reason and supporting IDs. Confidence bands reflect available signals and can be wrong.
 - **Escalation and termination.** Low confidence can send a direct answer through retrieval and strong generation, or a lookup/synthesis draft through strong revision and verification. Inadequate evidence can prompt clarification. Unreliable final drafts are withheld. The default ceiling is one escalation, four calls, 25 seconds and an estimated USD 0.02 per request.
 - **Observability.** Monotonic timers, reported tokens and per-model prices feed the actual graph and request history. Missing usage remains unknown. SQLite stores each request and its steps transactionally. The benchmark dashboard reads only published completed evaluations and can replay archived traces without a key.
+- **Grounded answer format.** Generation returns a status, answer text and evidence IDs constrained to the retrieved passages. The verifier independently returns its verdict, reason and supporting IDs. The server validates both responses and retains the model's visible completions and validation reasons in the local execution trace. Configured replacement models must support Groq strict JSON schema output. When the draft and verifier both report missing support, execution can terminate before a revision.
 - **Stack.** Python 3.12, FastAPI, Scikit-learn, Sentence Transformers, FAISS, HTTPX, Groq and SQLite. The frontend uses Next.js, React and Tailwind CSS. Tests use pytest and Playwright with Chromium.
 
 ## Install and run
@@ -63,6 +64,7 @@ The grading packet shuffles answers and hides mode labels. Review each against t
 
 ```powershell
 # Recompute published metrics without making any API calls.
+.\.venv\Scripts\python -m scripts.report benchmarks/meridian-v2
 .\.venv\Scripts\python -m scripts.report benchmarks/meridian-v1
 
 # Collect a NEW live run with the existing local classifier and index.
@@ -70,6 +72,16 @@ The grading packet shuffles answers and hides mode labels. Review each against t
 ```
 
 For a new run, grade only `blind.json`, producing `grades.json` keyed by blind code with a boolean `pass` and a short `reason`. Run `scripts.report` on that directory. Each scored run needs 60 unique case/mode pairs. Publish a reviewed run under `benchmarks/` to make it available to the dashboard. Raw runs inside `artifacts/` are Git-ignored.
+
+## Live reliability checks
+
+The final 25-request demo matrix produced 19 supported answers, three clarifications, one appropriate abstention and two expected HTTP 422 responses. The six primary scenarios each ran three times. The registration deadline was supported by REG-1 on every repetition of either wording. The compound guest-access answer cited both REG-4 and VEN-1 in all three attempts. The sign-up paraphrase also succeeded. The review preserves all 72 API attempts across three cohorts, including pre-fix failures and the intermediate Groq error. [Trace investigation and scenario results](qa/REVIEW.md)
+
+To repeat the matrix with live Groq, use a new output filename. The harness records each response, including invalid input, and uses a separate local demo SQLite database.
+
+```powershell
+.\.venv\Scripts\python -m scripts.demo_qa artifacts/demo-attempts.jsonl
+```
 
 ## Verification
 
@@ -84,7 +96,28 @@ node frontend/check-benchmark.mjs
 
 The first browser script makes live calls. The second replays archived data. Both default to local Microsoft Edge. Set `EDGE_PATH` to another Chromium executable when needed. The full setup, scoring artifacts and measured results are intended for local review. See [progress](PROGRESS.md), [three-minute demo](DEMO.md) and [technical interview](INTERVIEW.md).
 
-## Final benchmark · 5 December 2026
+## Current benchmark · meridian-v2
+
+**Adaptive passed 26/30 frozen cases and met the quality and median-latency target.** Fixed baseline passed 15/30. Each question ran once per mode. A pass includes withholding an answer when the rubric requires it. [Raw requests and provider responses](benchmarks/meridian-v2/raw.jsonl) · [Blind grades](benchmarks/meridian-v2/grades.json) · [Manifest](benchmarks/meridian-v2/manifest.json) · [Recomputable summary](benchmarks/meridian-v2/summary.json)
+
+| Metric | Adaptive | Fixed baseline |
+|---|---:|---:|
+| Rubric passes | 26/30 (86.7%) | 15/30 (50.0%) |
+| Direct / Lookup / Synthesis passes | 8 / 9 / 9 | 0 / 9 / 6 |
+| Initial route matches label | 24/30 | 10/30 |
+| Provider calls | 37 | 56 |
+| Reported input / output tokens, partial | 11,766 / 3,930 | 20,676 / 5,542 |
+| Estimated USD on steps with usage, partial | $0.00460889 | $0.00791264 |
+| Requests with unknown full cost | 2 | 4 |
+| Median / p95 server latency | 1.099 s / 3.156 s | 2.408 s / 3.243 s |
+| Escalations / terminal abstentions / clarifications | 1 / 0 / 5 | 0 / 12 / 0 |
+| Upstream HTTP 400 errors | 2 | 4 |
+
+Within v2, adaptive gained 36.7 percentage points of quality, dispatched 33.9% fewer calls and reduced median latency by 54.4% and p95 by 2.7%. Six failed strong-draft calls lacked usage. Both total token counts and mean estimated cost are incomplete. Two answerable general questions also ended in adaptive clarification. The fixed baseline missed three partial policy answers despite verifier acceptance. The frozen classifier scored 26/30 with macro-F1 0.8623.
+
+Compared with the original run below, adaptive gained four passes and baseline gained six. Adaptive calls fell from 55 to 37, median latency fell 39.4%, and p95 fell 55.2%. These runs occurred at different times on a shared machine and provider. The change in elapsed time cannot be attributed entirely to the code. The [original dashboard](http://127.0.0.1:3000/benchmark?version=meridian-v1) and all original grades remain available.
+
+## Original benchmark · meridian-v1
 
 **The demo target was met on median latency and answer quality.** The complete estimated mean-cost comparison is unavailable. See the [raw responses and traces](benchmarks/meridian-v1/raw.jsonl), [blind grades](benchmarks/meridian-v1/grades.json), [configuration and hashes](benchmarks/meridian-v1/manifest.json) and [recomputable summary](benchmarks/meridian-v1/summary.json).
 
@@ -110,7 +143,7 @@ The MVP implements the challenge’s classifier, per-input graph, at least three
 
 Use localhost for the demo. The history API exposes local questions and answers without user isolation. Only train/load trusted local joblib artifacts and trusted pinned encoder weights. The frozen environment’s advisory scan flagged pip 24.0, sentence-transformers 5.1.2 and transformers 4.57.6. Upgrading and revalidating those packages is deployment work. The frontend lockfile audit reported zero advisories at verification time.
 
-This is one run on a shared machine with one blinded grading pass by the coding assistant. Groq output and latency vary. Similarity and verifier agreement do not guarantee entailment. Before deployment, repeat the evaluation with independent graders and broader queries, harden authentication and retention, review dependency updates, and measure the quality/latency trade-off under concurrency.
+Each release has one paired run on a shared machine and one blinded grading pass by the coding assistant. Groq output and latency vary. Similarity and verifier agreement do not guarantee entailment. Before deployment, repeat the evaluation with independent graders and broader queries, harden authentication and retention, review dependency updates, and measure the quality/latency trade-off under concurrency.
 
 ## Judging and submission
 

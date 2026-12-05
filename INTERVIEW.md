@@ -12,6 +12,8 @@
 
 **How is cost measured?** The backend multiplies each reported input and output token count by the configured per-million price. It sums all calls, including revisions. Missing usage produces an incomplete total. Monotonic timers measure server work and each executed step. SQLite commits each completed request and its trace together.
 
+**Why did the deadline query sometimes abstain?** Retrieval found the deadline, but the old code parsed citation punctuation from generated prose. The current grounded draft carries an answer, a status and a separate list of evidence IDs constrained to the retrieved sections. The backend checks those IDs, guards against unsupported calendar years and keeps visible completions and validation outcomes in the trace. A factual draft that fails verification can still be revised. An explicit missing-evidence draft corroborated by the verifier can stop immediately.
+
 **How was the baseline made comparable?** It uses the same executor, prompts for each operation, provider adapter, evidence, per-call output allowance and request limits. It always requests retrieval, strong drafting and a separate verifier with no adaptive revision. Both modes run the classifier for instrumentation. This deliberately grounded baseline can abstain on general-knowledge questions.
 
 **How did you prevent test leakage?** Paraphrase groups were assigned to one split. Training, validation and held-out counts are 45, 15 and 30. Routing and retrieval gates were frozen before evaluation. Both modes received every held-out query in alternating order. Grading used shuffled responses, a shared answer key and supporting citations. Per-response grades and evidence are published.
