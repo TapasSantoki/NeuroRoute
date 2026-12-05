@@ -5,8 +5,8 @@ from pydantic import ValidationError
 
 from .accounting import reserve_charge, summarize
 from .policy import budget_stop, confidence, next_steps
-from .provider import ProviderError, messages_for
-from .schemas import TraceStep, Verdict
+from .provider import ProviderError, messages_for, output_format
+from .schemas import GroundedDraft, TraceStep, Verdict
 
 
 def stop(result, reason, status="abstained", message=None):
@@ -19,12 +19,18 @@ def stop(result, reason, status="abstained", message=None):
 
 def execute(question, result, retriever, provider, settings, start):
     deadline = start + settings.seconds
-    if re.search(r"(?:attached|this|the uploaded) (?:audio|recording|image|screenshot|photo)", question, re.I):
+    media = r"(?:audio|recording|image|screenshot|photo(?![ -](?:ID|identification)\b))"
+    if re.search(r"\b(?:attached|this|my|the uploaded)\s+" + media + r"\b", question, re.I):
         stop(result, "text_required", "clarification", "Please provide a transcript or text description.")
+        return
+    if re.fullmatch(r"\s*(?:when|where|how much)\s+(?:is|was|will)\s+(?:it|that|this)(?:\s+(?:due|close|open|be))?\s*[?.!]*\s*", question, re.I):
+        stop(result, "missing_subject", "clarification", "Which event, item or deadline are you asking about?")
         return
 
     steps = result.plan.steps
     draft = feedback = ""
+    candidate = None
+    candidate_error = None
     spent = 0.0
     while steps:
         verdict = None
@@ -44,8 +50,9 @@ def execute(question, result, retriever, provider, settings, start):
                 if rate is None:
                     stop(result, "missing_model_price", "error", f"Configure MODEL_RATES_JSON for {model}.")
                     return
-                messages = messages_for(question, result.evidence, operation, draft, feedback)
-                reserve = reserve_charge(messages, rate, settings.max_output)
+                prior = candidate.model_dump() if candidate else draft
+                messages = messages_for(question, result.evidence, operation, prior, feedback)
+                reserve = reserve_charge(messages, rate, settings.max_output, output_format(messages, operation))
                 reason = budget_stop(result.totals.provider_calls, settings.max_calls,
                                      settings.max_usd - spent, reserve, remaining)
                 if reason:
@@ -62,6 +69,7 @@ def execute(question, result, retriever, provider, settings, start):
                 else:
                     result.totals.provider_calls += 1
                     reply = provider.complete(messages, tier, operation, remaining, settings.max_output)
+                    trace.completion = reply.text
                     trace.input_tokens, trace.output_tokens = reply.input_tokens, reply.output_tokens
                     if None not in (reply.input_tokens, reply.output_tokens):
                         trace.usage_source = "provider"
@@ -73,8 +81,20 @@ def execute(question, result, retriever, provider, settings, start):
                         except ValidationError:
                             verdict = Verdict(supported=False, reason="Malformed verification response", evidence_ids=[])
                         result.verification.append(verdict)
-                    else:
+                    elif operation == "small_answer":
                         draft = reply.text
+                    else:
+                        candidate = None
+                        candidate_error = None
+                        draft = reply.text
+                        try:
+                            candidate = GroundedDraft.model_validate_json(reply.text)
+                            draft = candidate.answer
+                            if candidate.status == "insufficient_evidence":
+                                candidate_error = "missing_answer"
+                        except ValidationError:
+                            candidate_error = "malformed_draft"
+                        trace.validation = candidate_error
             except TimeoutError:
                 trace.status = "failed"
                 stop(result, "deadline_exceeded")
@@ -94,10 +114,14 @@ def execute(question, result, retriever, provider, settings, start):
                 stop(result, "insufficient_evidence", "clarification", "Please provide a relevant handbook passage.")
                 return
 
-        band, reason, citations = confidence(draft, result.evidence, bool(result.evidence), verdict)
+        band, reason, citations = confidence(draft, result.evidence, bool(result.evidence), verdict,
+                                            candidate.evidence_ids if candidate else [], question)
+        if candidate_error:
+            band, reason, citations = "low", candidate_error, []
         if result.plan.route != "direct" and not adequate(result.evidence, settings):
             band, reason = "low", "insufficient_evidence"
         result.signals.append(reason)
+        result.trace[-1].validation = reason
         if band != "low":
             result.answer = draft
             result.citations = citations
@@ -109,7 +133,12 @@ def execute(question, result, retriever, provider, settings, start):
         if not steps:
             stop(result, "confidence_insufficient")
             return
-        feedback = verdict.reason if verdict and not verdict.supported else reason
+        feedback = reason
+        if verdict and not verdict.supported:
+            feedback += f". Verifier: {verdict.reason}"
+        if reason in ("unknown_citation_ids", "missing_citations", "malformed_draft"):
+            submitted = candidate.evidence_ids if candidate else []
+            feedback += f". Submitted {submitted}. Allowed IDs: {[p.section_id for p in result.evidence]}."
         result.escalations.append(f"{reason}: {' -> '.join(steps)}")
 
 

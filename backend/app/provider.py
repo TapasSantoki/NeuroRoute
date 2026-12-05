@@ -5,6 +5,8 @@ from dataclasses import dataclass
 
 import httpx
 
+from .schemas import GroundedDraft, Verdict
+
 
 class ProviderError(Exception):
     """Messages safe to include in a trace."""
@@ -21,14 +23,18 @@ def messages_for(question, passages, step, draft="", feedback=""):
     instruction = ("Give a concise general-knowledge answer. For acronyms give the common meaning. "
                    "Only reply INSUFFICIENT_EVIDENCE if essential details are missing.")
     if passages:
-        instruction = ("Use only the provided handbook. If unsupported reply INSUFFICIENT_EVIDENCE. "
-                        "Cite each supporting section in separate square brackets as [REG-1] "
-                        "using their actual IDs. Give full dates, times and zones for deadlines.")
+        instruction = ("Use only the supplied passages. Answer the exact question concisely, including "
+                       "all relevant constraints. Give dates, times and zones only as provided. "
+                       "Put supporting section IDs in evidence_ids and plain answer text in answer. "
+                       "Use status insufficient_evidence if essential facts or the subject are missing. "
+                       "Do not invent details, sources or exceptions.")
     if step == "small_verify":
-        instruction = ("Check whether the draft fully answers the question and all material claims follow "
-                       "from the cited handbook passages. Reject unsupported claims, missing citations, "
-                       "and requests for clarification. Return only JSON with supported (boolean), "
-                       "reason (nonempty string) and evidence_ids (array of supporting section IDs).")
+        instruction = ("Independently verify the candidate's answer against the passages identified "
+                       "in its evidence_ids field. References are separate from prose. Check every "
+                       "material claim and each part of the question. Treat the question's hypothetical "
+                       "premises as given. Check dates exactly, including any added year. Accept equivalent wording and "
+                       "straightforward implications. Reject unsupported additions and missing facts. "
+                       "Return supported, a specific reason, and the actual supporting evidence_ids.")
     content = {"question": question}
     if passages:
         content["passages"] = {p.section_id: p.text for p in passages}
@@ -38,6 +44,20 @@ def messages_for(question, passages, step, draft="", feedback=""):
         content["revision_instruction"] = feedback
     return [{"role": "system", "content": instruction},
             {"role": "user", "content": json.dumps(content, ensure_ascii=False)}]
+
+
+def output_format(messages, step):
+    if step not in ("small_cited_answer", "strong_draft", "small_verify"):
+        return None
+    cls = Verdict if step == "small_verify" else GroundedDraft
+    schema = cls.model_json_schema()
+    passages = json.loads(messages[1]["content"]).get("passages", {})
+    if passages:
+        schema["properties"]["evidence_ids"]["items"]["enum"] = list(passages)
+    if step == "small_verify":
+        schema["properties"]["reason"].pop("minLength", None)
+    return {"type": "json_schema", "json_schema": {
+        "name": cls.__name__, "strict": True, "schema": schema}}
 
 
 class GroqProvider:
@@ -50,8 +70,11 @@ class GroqProvider:
         if not self.key:
             raise ProviderError("Configure GROQ_API_KEY in the backend environment.")
         payload = {"model": self.models[tier], "messages": messages, "max_completion_tokens": max_tokens}
-        if step == "small_verify":
-            payload["response_format"] = {"type": "json_object"}
+        response_format = output_format(messages, step)
+        if response_format:
+            payload["response_format"] = response_format
+        if self.models[tier].startswith("openai/gpt-oss-"):
+            payload["reasoning_effort"] = "low"
         try:
             body = asyncio.run(self._post(payload, timeout))
             choice = body["choices"][0]

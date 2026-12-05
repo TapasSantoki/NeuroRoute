@@ -1,7 +1,7 @@
 from typing import Annotated, Literal
 from uuid import UUID
 
-from pydantic import BaseModel, Field, StringConstraints
+from pydantic import BaseModel, ConfigDict, Field, StringConstraints
 
 Route = Literal["direct", "lookup", "synthesis"]
 Probability = Annotated[float, Field(ge=0, le=1)]
@@ -28,6 +28,8 @@ class RoutePlan(BaseModel):
 
 
 class TraceStep(BaseModel):
+    completion: str | None = None
+    validation: str | None = None
     sequence: int
     component: str
     model: str | None = None
@@ -56,7 +58,15 @@ class Totals(BaseModel):
     cost_usd: float | None
 
 
+class GroundedDraft(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    status: Literal["answered", "insufficient_evidence"]
+    answer: str
+    evidence_ids: list[str]
+
+
 class Verdict(BaseModel):
+    model_config = ConfigDict(extra="forbid")
     supported: bool = Field(strict=True)
     reason: str = Field(min_length=1)
     evidence_ids: list[str]

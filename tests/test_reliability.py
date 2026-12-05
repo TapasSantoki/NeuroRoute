@@ -1,0 +1,69 @@
+import json
+
+import pytest
+
+from backend.app.policy import confidence
+from backend.app.provider import Completion, messages_for, output_format
+from backend.app.schemas import Citation, Verdict
+from test_day2 import client, grounded
+from test_day3 import run
+
+
+def passage():
+    return Citation(document="example.md", section_id="ABC-7", title="Workshop",
+                    text="The workshop opens on 15 March at 11:00.", similarity=.8)
+
+
+def test_constrained_output_restricts_source_ids():
+    for step in ["small_cited_answer", "strong_draft", "small_verify"]:
+        messages = messages_for("When does it open?", [passage()], step)
+        contract = output_format(messages, step)["json_schema"]
+        assert contract["strict"]
+        schema = contract["schema"]
+        assert set(schema["required"]) == set(schema["properties"])
+        assert schema["additionalProperties"] is False
+        assert schema["properties"]["evidence_ids"]["items"]["enum"] == ["ABC-7"]
+
+
+def test_sources_independent_of_citation_typography():
+    verdict = Verdict(supported=True, reason="Matches opening time", evidence_ids=["ABC-7"])
+    for text in ("15 March at 11:00.", "15 March at 11:00 【ABC-7】."):
+        band, _, cited = confidence(text, [passage()], True, verdict, ["ABC-7"])
+        assert band == "high" and cited == [passage()]
+    assert confidence("15 March", [passage()], True, verdict, [])[1] == "missing_citations"
+    assert confidence("15 March", [passage()], True, verdict, ["XXX-9"])[1] == "unknown_citation_ids"
+    assert confidence("15 March 2031", [passage()], True, verdict, ["ABC-7"])[1] == "unsupported_year"
+
+
+def test_no_keyword_rejection_for_supported_negative_answer():
+    assert confidence("The handbook does not provide an extension.", [passage()], True,
+                      evidence_ids=["ABC-7"])[0] == "medium"
+
+
+@pytest.mark.parametrize("bad", ["this is not JSON", '{"status":"answered","answer":"x"}',
+                                 grounded("Opens tomorrow", "XXX-9")])
+def test_draft_diagnostics_survive_sqlite_replay(client, monkeypatch, bad):
+    def respond(messages, tier, step, timeout, max_tokens):
+        return Completion('{"supported":true,"reason":"Fixture","evidence_ids":["REG-1"]}'
+                          if step == "small_verify" else bad, 10, 4)
+    monkeypatch.setattr(client.app.state.provider,"complete",respond)
+    body = run(client)
+    saved = client.get("/history/" + body["request_id"]).json()
+    assert saved["answer"] is None and saved["status"] == "abstained"
+    assert [s["completion"] for s in saved["trace"] if s["component"] in ("small_cited_answer","strong_draft")] == [bad,bad]
+    assert saved["signals"][0] in ("unknown_citation_ids","malformed_draft")
+
+
+@pytest.mark.parametrize("question,reason", [
+    ("Please transcribe my audio recording.", "text_required"),
+    ("Describe the attached image.", "text_required"),
+    ("Where is that?", "missing_subject"),
+])
+def test_clarification_without_provider(client, question, reason):
+    body = run(client, question)
+    assert body["status"] == "clarification" and body["stop_reason"] == reason
+    assert body["totals"]["provider_calls"] == 0
+
+
+def test_photo_id_question_is_text(client):
+    assert run(client, "Where do I show my photo ID?")["stop_reason"] != "text_required"

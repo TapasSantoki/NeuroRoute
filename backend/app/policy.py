@@ -24,21 +24,28 @@ def baseline_plan():
 EVIDENCE_THRESHOLD = 0.30
 
 
-def confidence(draft, evidence, grounded, verdict=None):
+def confidence(draft, evidence, grounded, verdict=None, evidence_ids=(), question=""):
     import re
 
     text = draft.strip().lower()
-    if not text or any(marker in text for marker in (
+    if not text or text == "insufficient_evidence" or (not grounded and (any(marker in text for marker in (
         "insufficient_evidence", "does not provide", "cannot determine", "not enough information",
         "could you clarify", "need more information", "i don't know"
-    )) or text.endswith("?"):
+    )) or text.endswith("?"))):
         return "low", "missing_answer", []
     if not grounded:
         return "medium", "substantive_direct_answer", []
-    ids = set(re.findall(r"\[([A-Z]+-\d+)\]", draft))
+    ids = set(evidence_ids)
     cited = [p for p in evidence if p.section_id in ids]
-    if not ids or len(cited) != len(ids):
-        return "low", "invalid_citations", []
+    if not ids:
+        return "low", "missing_citations", []
+    inline_ids = set(re.findall(r"\[([A-Z]+-\d+)\]", draft))
+    if len(cited) != len(ids) or not inline_ids <= ids:
+        return "low", "unknown_citation_ids", []
+    years = set(re.findall(r"\b(?:19|20)\d{2}\b", draft))
+    context = question + " " + " ".join(p.text for p in cited)
+    if years.difference(re.findall(r"\b(?:19|20)\d{2}\b", context)):
+        return "low", "unsupported_year", []
     if verdict is None:
         return "medium", "grounded_citations", cited
     if not verdict.supported or not verdict.evidence_ids or not set(verdict.evidence_ids) <= ids:

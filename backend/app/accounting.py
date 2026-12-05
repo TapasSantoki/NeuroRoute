@@ -25,7 +25,7 @@ class Settings(BaseModel):
     max_output: int = Field(default=1024, gt=0, le=4096)
     rates: dict[str, Rate]
     currency: str = "USD"
-    policy_version: str = "day3-v1"
+    policy_version: str = "grounded-v2"
     routing_threshold: float = ROUTING_THRESHOLD
     evidence_threshold: float = EVIDENCE_THRESHOLD
 
@@ -37,10 +37,12 @@ class Settings(BaseModel):
                    max_usd=os.getenv("MAX_REQUEST_USD", .02), seconds=os.getenv("REQUEST_TIMEOUT_SECONDS", 25))
 
 
-def reserve_charge(messages, rate, output_limit):
+def reserve_charge(messages, rate, output_limit, response_format=None):
     # A UTF-8 byte per input token is a conservative estimate for these byte-BPE models.
     # Include chat wrappers, then reserve the entire completion allowance.
     input_bound = 256 + sum(len(m["content"].encode("utf8")) + 32 for m in messages)
+    if response_format:
+        input_bound += len(json.dumps(response_format).encode("utf8"))
     return rate.charge(input_bound, output_limit)
 
 

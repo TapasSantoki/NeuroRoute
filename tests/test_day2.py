@@ -1,3 +1,4 @@
+import json
 import numpy as np
 import pytest
 from fastapi.testclient import TestClient
@@ -15,6 +16,10 @@ class FixtureEncoder:
                          for text in texts], dtype="float32")
 
 
+def grounded(text, *ids):
+    return json.dumps({"status": "answered", "answer": text, "evidence_ids": list(ids)})
+
+
 class FixtureProvider:
     key = "fixture"
     models = {"small": "test-double", "strong": "test-strong"}
@@ -22,7 +27,7 @@ class FixtureProvider:
     def complete(self, messages, tier, step, timeout, max_tokens):
         if step == "small_verify":
             return Completion('{"supported":true,"reason":"Fixture support","evidence_ids":["REG-1"]}', 10, 5)
-        return Completion("Fixture: 18:00 IST on 10 January [REG-1]." if step != "small_answer" else
+        return Completion(grounded("Fixture: 18:00 IST on 10 January.", "REG-1") if step != "small_answer" else
                           "Fixture: identification.", 10, 5)
 
 
@@ -82,7 +87,7 @@ def test_provider_configuration(monkeypatch):
 
 def test_missing_citation_exposes_failure(client, monkeypatch):
     monkeypatch.setattr(client.app.state.provider, "complete",
-                        lambda *args: Completion("Fixture with invalid citation [REG-999]", 10, 5))
+                        lambda *args: Completion(grounded("Fixture with invalid citation", "REG-999"), 10, 5))
     response = client.post("/query?run=true", json={"question": "What time does event registration close?"})
     assert response.status_code == 200
     body = response.json()

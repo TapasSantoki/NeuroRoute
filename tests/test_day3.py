@@ -3,7 +3,7 @@ import sqlite3
 import pytest
 
 from backend.app.provider import Completion
-from test_day2 import client
+from test_day2 import client, grounded
 
 LOOKUP = "What time does event registration close?"
 
@@ -14,13 +14,13 @@ def run(client, question=LOOKUP, mode="adaptive"):
 
 def test_escalate_verify_and_reconcile(client, monkeypatch):
     def replies(messages, tier, step, timeout, max_tokens):
-        content = {"small_cited_answer": "Wrong [REG-999]", "strong_draft": "10 January [REG-1]",
+        content = {"small_cited_answer": grounded("Wrong", "REG-999"), "strong_draft": grounded("10 January", "REG-1"),
                    "small_verify": '{"supported":true,"reason":"Deadline matches","evidence_ids":["REG-1"]}'}
         return Completion(content[step], 1000, 100)
     monkeypatch.setattr(client.app.state.provider, "complete", replies)
     body = run(client)
     assert body["answer_confidence"] == "high"
-    assert body["signals"] == ["invalid_citations", "verified_evidence"]
+    assert body["signals"] == ["unknown_citation_ids", "verified_evidence"]
     assert len(body["escalations"]) == 1
     with sqlite3.connect(client.app.state.store.path) as db:
         costs = db.execute("SELECT cost_usd FROM steps WHERE request_id=? AND model IN (?,?) ORDER BY sequence",
@@ -68,7 +68,7 @@ def test_empty_retrieval_and_audio(client, monkeypatch):
 def test_rejected_synthesis_stops_after_four(client, monkeypatch):
     def reply(messages, tier, step, timeout, max_tokens):
         text = ('{"supported":false,"reason":"Missing support","evidence_ids":[]}'
-                if step == "small_verify" else "Draft [REG-1]")
+                if step == "small_verify" else grounded("Draft", "REG-1"))
         if step == "strong_draft" and "revision_instruction" in messages[1]["content"]:
             assert "Missing support" in messages[1]["content"]
         return Completion(text, 12, 4)
@@ -88,7 +88,7 @@ def test_low_direct_escalates_to_retrieval_and_strong_answer(client, monkeypatch
         if step == "small_answer":
             return Completion("INSUFFICIENT_EVIDENCE", None, None)
         assert tier == "strong"
-        return Completion("An identification document [REG-1]", 20, 8)
+        return Completion(grounded("An identification document", "REG-1"), 20, 8)
     monkeypatch.setattr(client.app.state.provider, "complete", replies)
     body = run(client, "What does ID stand for?")
     assert body["answer_confidence"] == "medium" and len(body["escalations"]) == 1
