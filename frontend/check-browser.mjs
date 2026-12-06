@@ -42,7 +42,7 @@ try {
         assert.equal(body.answer_confidence, "high");
         assert.equal(body.verification.at(-1).supported, true);
       }
-      const db = new DatabaseSync("artifacts/runs.sqlite3", { readOnly: true });
+      const db = new DatabaseSync(process.env.QA_RUNS_DB || "artifacts/runs.sqlite3", { readOnly: true });
       try {
         const rows = db.prepare("SELECT cost_usd,input_tokens,output_tokens,elapsed_ms FROM steps WHERE request_id=? ORDER BY sequence").all(body.request_id);
         assert.equal(rows.length, body.trace.length);

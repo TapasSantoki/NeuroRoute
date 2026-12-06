@@ -216,3 +216,7 @@ Each release has one paired run on a shared machine and one blinded grading pass
 1. Start with the archived [benchmark comparison](http://127.0.0.1:3000/benchmark). The 60 answers, grades and traces are included in Git. The benchmark page needs the local API and startup artifacts, but replay requires no Groq credential.
 2. Follow [DEMO.md](DEMO.md) for the three-minute presentation. Use the inference dashboard for new questions when a Groq key is configured.
 3. Review the final commits with `git log --oneline -3`. To submit the private GitHub repository, push with `git push origin main` and grant the intended judges read access, or submit a source archive according to the organizer's instructions. Share only tracked files; the environment file, SQLite history, encoder weights and generated indexes belong on the local machine.
+
+## Current reliability release
+
+The active policy is `reliability-v5.1`. Rebuild the local handbook index with `python -m scripts.build_index --offline` to include document scope. The reliability report includes the frozen-policy Groq attempts, failure cases, browser checks and deployment limitations. A separate four-mode benchmark is pending. [Reliability review](qa/RELIABILITY.md)

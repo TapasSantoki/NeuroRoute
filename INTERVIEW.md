@@ -30,3 +30,7 @@
 **How are lexical and semantic matches combined?** FAISS ranks normalized MiniLM embeddings. BM25 scores term overlap with inverse document frequency and length normalization. Equal-weight reciprocal rank fusion adds 1/(60 + rank) for each participating ranked list. A passage that both methods rank highly can outrank a single-method match. The executor uses actual cosine for evidence sufficiency and validates cited IDs against the retrieved chunks.
 
 **What happens during document replacement or deletion?** Filename and content determine identity. A changed upload gets a new ID. A SQLite transaction stores all chunks and embeddings together, and each upload search reads a consistent snapshot. Removal affects subsequent searches, while saved traces preserve the evidence used at execution time. Evaluation always specifies the separate handbook corpus.
+
+## Why can a valid citation still support the wrong answer?
+
+An intermediate live run used a real Meridian section to answer a question about a different summit. The section ID existed and registration was topically relevant. The release carries document scope into generation, checks recognizable event names against retrieved and cited evidence, and applies the similarity gate to cited passages. The final named-event probes stopped before generation. Alias resolution and general entailment remain limitations. [Failure and follow-up traces](qa/RELIABILITY.md)

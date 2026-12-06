@@ -28,3 +28,7 @@ Open Documents and upload a TXT file containing “Aster Lantern event registrat
 ### Appearance and analytics
 
 Choose **Settings → Appearance → System**, then use the shell toggle to demonstrate the light and dark palettes. On a phone, open the navigation menu to switch pages. In **Analytics**, filter by execution mode and read the sample size before interpreting latency or cost. Open **Execution History** to inspect the requests behind that sample.
+
+## Reliability demonstration
+
+Ask “When does Zephyr Summit registration close?” with the event handbook selected. Inspect the retrieved Meridian passages, the `subject_absent` stop and zero provider calls. Then ask the same question about Meridian Build Weekend and inspect REG-1. The recorded release attempts are available for replay or discussion if the provider is unreachable. [Release traces](qa/reliability-v5.1.jsonl)

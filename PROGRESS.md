@@ -206,3 +206,7 @@ node frontend/check-documents.mjs
 ```
 
 The last three commands use the configured Groq account. Archive replay and the workspace matrix require only local services. Analytics describes up to the most recent 50 SQLite records. Aggregate benchmark claims remain tied to their published archive versions.
+
+## 6 December 2026 · Final reliability review
+
+The release retained the approved nine-page frontend and froze inference at `reliability-v5.1`. The full regression suite passed 117 tests. Eight release probes included one provider connection failure. Historical benchmark data and the held-out split were preserved. [Review and retained attempts](qa/RELIABILITY.md)
