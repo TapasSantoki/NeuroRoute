@@ -177,3 +177,32 @@ The original benchmark artifacts remain unchanged. Their manifests identify `day
 - First document-browser attempt timed out before sending the upload because the test selected the file before the control was enabled. The corrected check waits for library readiness. The live production browser then uploaded a separate two-section Markdown sample, selected the uploads corpus, received a cited answer, displayed rankings and removed the sample.
 - Real request e4d71204-ad31-44ad-8f1d-8e5bf345fe38 returned “16:45 UTC on 22 March” from the Aster Lantern registration section. The cited passage ranked first in FAISS and BM25, cosine 0.92637, BM25 2.78814 and RRF 0.032787. The catering section had no lexical match. One Groq call used 363 input and 80 output tokens, 1241.34 ms server time and estimated USD 0.00009051.
 - Existing handbook browser checks passed Direct, cited Lookup (REG-1), verified Synthesis (REG-2), history and SQLite usage reconciliation. The four-mode comparison browser passed with an adaptive calculator answer, both model-only answers and fixed-grounded abstention. Archive replay and mobile width checks passed. These are focused smoke observations. Historical benchmark artifacts, handbook and evaluation questions remain unchanged.
+
+## Live workspace verification
+
+On 6 December 2026 the approved Concept B design was integrated into the existing Next.js application. The nine routes share navigation, local fonts, CSS tokens and persisted appearance preferences. FastAPI exposes public runtime configuration and adds recorded pathway, confidence, call count and escalation count to the existing recent-history response. The AI/ML execution code and historical evaluation archives retain their prior versions.
+
+| Check | Observed result |
+|---|---|
+| Python regression suite | 106 passed, including the 104 existing tests and two new read-only API tests. One Starlette TestClient deprecation warning. |
+| Production build | Next.js generated all nine app routes. A sandboxed rebuild encountered a Windows directory permission error during prerendering. The final Windows production build completed successfully. |
+| Production browser matrix | 36 combinations passed across nine pages, two themes and 1440 px / 390 px widths. Checks covered System appearance changes, persistence, navigation, local fonts, real data, calculator execution and SQLite replay. No browser console errors in this matrix. |
+| Inference and accounting | The initial live browser run returned HTTP 200 and answered Direct, Lookup and Synthesis. Lookup cited REG-1. Synthesis cited REG-2 and the verifier accepted it. Timings, tokens and estimated cost reconciled with SQLite. |
+| Live repeat variability | On the final-build repeat, the Direct probe “What does ID stand for?” selected Direct again. The small model returned INSUFFICIENT_EVIDENCE. Retrieval followed and the executor requested clarification. The harness expected an answer and stopped at this assertion. The initial run had answered “Identification.” Both requests remain in SQLite. |
+| Four-mode comparison | Two live batches completed all four arms for “What is 12% of 250?”. In the final batch, adaptive produced 30 locally. Always-small and always-strong each answered in one call. Fixed grounded abstained after two calls. The rendered call counts matched the response, and all four request IDs replayed from SQLite. |
+| Uploaded evidence | The browser indexed a two-section Markdown document, retrieved and cited its deadline, displayed dense/BM25/RRF ranks, and confirmed removal. The deadline passage ranked first in both candidate lists and in the fused results. |
+| Historical replay | The latest archive displayed 30 paired rows and its published target. Direct, cited and escalated historical traces opened successfully, including a replay from the original archive. |
+
+The desktop Overview and dark mobile Analytics screenshots were captured from the production application and visually inspected. [Desktop](qa/workspace/overview-desktop.png) · [Mobile](qa/workspace/analytics-mobile-dark.png)
+
+Run the workspace checks from the repository root with the API and production frontend running. Set EDGE_PATH if Microsoft Edge is installed elsewhere.
+
+```powershell
+node frontend/check-workspace.mjs
+node frontend/check-benchmark.mjs
+node frontend/check-browser.mjs --day3
+node frontend/check-compare.mjs
+node frontend/check-documents.mjs
+```
+
+The last three commands use the configured Groq account. Archive replay and the workspace matrix require only local services. Analytics describes up to the most recent 50 SQLite records. Aggregate benchmark claims remain tied to their published archive versions.

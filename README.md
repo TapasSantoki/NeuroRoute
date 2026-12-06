@@ -2,6 +2,21 @@
 
 NeuroRoute is a four-day prototype for **SNH-AI-02, Self-Optimizing AI Inference Architecture**. The challenge asks how much computation an input needs. A fixed pipeline can overspend on simple questions and give complex ones too little evidence or verification. NeuroRoute answers general questions and questions about a fictional event, Meridian Build Weekend. Each response comes with the plan, the actual operations and the reason execution stopped. [Original challenge, pages 3–5](AI%20Track%20_%20SpectoV%20National%20Hackathon.pdf)
 
+## Live workspace
+
+Open [Overview](http://127.0.0.1:3000/) and choose **Open playground** to run a query. The pathway explorer opens saved adaptive executions. The performance strip identifies the published benchmark used for its metrics.
+
+| Screen | What it reads or changes |
+|---|---|
+| Inference Playground | Runs the selected corpus and retrieval strategy through FastAPI. Inspect the initial plan, executed steps, confidence, verification, citations and usage. |
+| Compare | Executes the same input in two to four modes, with side-by-side measurements and per-run traces. |
+| Documents | Shows the bundled handbook, indexes uploads and confirms removal from future searches. |
+| Analytics and Execution History | Read the latest 50 SQLite requests across all modes. Analytics filters that sample by mode. History opens the original saved response by request ID. |
+| Benchmarks | Replays graded questions from the published day3-v1 and grounded-v2 archives. Each archive carries its own policy label. |
+| System Architecture and Settings | Explain service boundaries, show the running configuration and store browser preferences for theme, corpus and retrieval strategy. |
+
+Light is the initial appearance. Choose Dark or System in Settings, or switch directly with the shell toggle. Manrope and JetBrains Mono load locally. [Desktop screenshot](qa/workspace/overview-desktop.png) · [Mobile screenshot](qa/workspace/analytics-mobile-dark.png)
+
 ## Document management and hybrid retrieval (hybrid-v4)
 
 Open **Documents** on the dashboard. Upload a text PDF, UTF-8 Markdown or TXT file. After indexing, select **Uploaded documents** on the inference or live comparison page. The default corpus is the frozen event handbook. The strategy selector switches between hybrid and dense-only retrieval. Selecting a corpus affects retrieval steps. Direct and calculator routes can still answer without searching it.
@@ -83,7 +98,9 @@ Run each command from the repository root in a separate terminal:
 npm.cmd --prefix frontend run dev -- --hostname 127.0.0.1 --port 3000
 ```
 
-Open [Inference](http://127.0.0.1:3000), [Benchmark comparison](http://127.0.0.1:3000/benchmark) or [API docs](http://127.0.0.1:8000/docs). Ask “What time does event registration close?” and expand REG-1. For synthesis try “Can a late volunteer register on January 11 if the coordinator approved in writing?” Plain `POST /query` plans without executing. Add `?run=true` to execute. Set the JSON field `mode` to `baseline` for the fixed path.
+For a production frontend, run `npm.cmd --prefix frontend run build`, then `npm.cmd --prefix frontend run start -- --hostname 127.0.0.1 --port 3000` in place of the development command.
+
+Open [Inference Playground](http://127.0.0.1:3000/playground), [Benchmarks](http://127.0.0.1:3000/benchmark) or [API docs](http://127.0.0.1:8000/docs). Ask “What time does event registration close?” and expand REG-1. For synthesis try “Can a late volunteer register on January 11 if the coordinator approved in writing?” Plain `POST /query` plans without executing. Add `?run=true` to execute. Set the JSON field `mode` to `baseline` for the fixed path.
 
 ## Live comparison
 

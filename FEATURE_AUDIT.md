@@ -14,6 +14,10 @@ C11 and E15 now have four-mode execution, collection, blind grading and reportin
 
 Under hybrid-v4, R01 now supports text PDF/Markdown/TXT uploads, R05–R07 implement BM25, dense/lexical fusion and RRF, and U10/A02/S11 have a working document manager and upload-to-cited-answer workflow. R09 and R10 now expose per-candidate ranking diagnostics, stable upload IDs and PDF page provenance. Dense-only remains selectable. Handbook and uploaded documents have separate storage and lookup paths. These gains describe implemented capability. Historical evaluation scores predate hybrid retrieval.
 
+### Live frontend implementation
+
+The nine-page Next.js workspace uses the approved Concept B palette, local typography and responsive navigation. The playground renders the server's initial decisions and recorded execution graph, including local tool results and verifier outcomes. Compare reads all attempted arms from the comparison response. Documents supports upload, indexing, ranked evidence and confirmed removal. Analytics and History use the most recent 50 SQLite records. The policy version on Benchmarks comes from the selected archive's manifest. The runtime configuration shown in Settings comes from the read-only system endpoint. [Verification record](PROGRESS.md#live-workspace-verification)
+
 ## Scope and counting
 
 Audited local commit `2ea774b`. Inspected the tracked implementation, typed contracts, dependencies and configuration example, handbook, CSV split manifest, test sources, both releases' evaluation artifacts and recorded QA responses. Read [AGENTS](AGENTS.md), [PLAN](PLAN.md), [README](README.md), [PROGRESS](PROGRESS.md), [DEMO](DEMO.md), [INTERVIEW](INTERVIEW.md), [the QA investigation](qa/REVIEW.md) and pages 3–5 of the [original challenge](AI%20Track%20_%20SpectoV%20National%20Hackathon.pdf). Test results below are historical. This audit used static inspection and existing records only.

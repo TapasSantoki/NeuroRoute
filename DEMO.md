@@ -1,11 +1,11 @@
 # Three-minute NeuroRoute demo
 
-Start the local API and Next.js using the README. Open the inference dashboard, the latest benchmark and the [original evaluation](http://127.0.0.1:3000/benchmark?version=meridian-v1) in separate tabs. Use the original for the first two archived trace replays below. Opening a grade uses no provider quota.
+Start the local API and Next.js using the README. Open [Overview](http://127.0.0.1:3000/), [Inference Playground](http://127.0.0.1:3000/playground), the latest benchmark and the [original evaluation](http://127.0.0.1:3000/benchmark?version=meridian-v1) in separate tabs. Use the original for the first two archived trace replays below. Opening a grade uses no provider quota.
 
 | Time | Action | Talking point |
 |---|---|---|
-| 0:00–0:25 | Show the inference dashboard. | The challenge is to decide how much work a question needs. The model chooses a class, and a policy selects operations and checks their results. |
-| 0:25–0:55 | In Benchmark comparison, open the adaptive grade for “What does RAM stand for?” | Follow the executed graph. The local classifier and policy selected one small-model call. Read the reported tokens and server latency. |
+| 0:00–0:25 | In Overview, select a recorded pathway and open its execution. | The challenge is to decide how much work a question needs. The model chooses a class, and a policy selects operations and checks their results. |
+| 0:25–0:55 | In Benchmarks, open the adaptive grade for “What does RAM stand for?” | Follow the executed graph. The local classifier and policy selected one small-model call. Read the reported tokens and server latency. |
 | 0:55–1:40 | Open the adaptive grade for “Which items must I show at badge pickup?” Expand the cited section. | The first lookup produced invalid citations. The strong model revised the draft, the separate small verifier accepted it and REG-3 supports both the confirmation email and photo ID. Compare class probability with answer confidence. |
 | 1:40–2:05 | Show Step usage and decisions. | Every attempted operation has its own duration. A request gets at most one escalation and four model calls. Unsupported or unverified answers can be withheld. |
 | 2:05–2:45 | Switch to the latest evaluation. Show the correct-answer counts, median, p95, cost completeness and target on screen. | Each mode saw the same 30 questions. The target requires at least 20% lower mean estimated cost or median latency with at most one fewer pass. Each release keeps its own grades, traces and timings. |
@@ -19,8 +19,12 @@ Replace the live Lookup segment with “Calculate 12% of 200”. Show the planne
 
 ### Single-query comparison variation
 
-Open **Live comparison** on the inference dashboard. Ask “What is 12% of 250?” and select Always-small, Always-strong and Fixed grounded. Click **Run comparison** once. Compare the local calculator node with the model-only calls. Expand the evidence and trace on the grounded card. A withheld answer or provider failure remains visible with its termination reason. When adaptive spends zero, the relative-cost cell shows a dash. Switch to **Archived benchmarks** to discuss aggregate results from the historical two-mode releases.
+Choose **Compare** in the sidebar. Ask “What is 12% of 250?” and select Always-small, Always-strong and Fixed grounded. Click **Run comparison** once. Compare the local calculator node with the model-only calls. Expand the evidence and trace on the grounded card. A withheld answer or provider failure remains visible with its termination reason. When adaptive spends zero, the relative-cost cell shows a dash. Switch to **Benchmarks** to discuss aggregate results from the historical two-mode releases.
 
 ### Uploaded-source variation
 
-Open Documents and upload a TXT file containing “Aster Lantern event registration closes at 16:45 UTC on 22 March.” On the inference dashboard choose Uploaded documents and Hybrid. Ask “When does Aster Lantern event registration close?” Expand the cited passage and retrieval rankings. Switch to Dense only to inspect semantic order on the same question. Remove the upload in Documents, then submit again with the uploads corpus selected. With an empty uploads corpus a grounded query should stop for insufficient evidence. Earlier runs remain accessible in history.
+Open Documents and upload a TXT file containing “Aster Lantern event registration closes at 16:45 UTC on 22 March.” In Inference Playground choose Uploaded documents and Hybrid. Ask “When does Aster Lantern event registration close?” Expand the cited passage and retrieval rankings. Switch to Dense only to inspect semantic order on the same question. Remove the upload in Documents, then submit again with the uploads corpus selected. With an empty uploads corpus a grounded query should stop for insufficient evidence. Earlier runs remain accessible in history.
+
+### Appearance and analytics
+
+Choose **Settings → Appearance → System**, then use the shell toggle to demonstrate the light and dark palettes. On a phone, open the navigation menu to switch pages. In **Analytics**, filter by execution mode and read the sample size before interpreting latency or cost. Open **Execution History** to inspect the requests behind that sample.
