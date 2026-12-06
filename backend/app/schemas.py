@@ -10,7 +10,12 @@ Probability = Annotated[float, Field(ge=0, le=1)]
 Operation = Literal["retrieve_top_3", "small_answer", "strong_answer", "small_cited_answer", "strong_draft", "small_verify", "calculator"]
 
 
-class QueryRequest(BaseModel):
+class CorpusSelection(BaseModel):
+    corpus: Literal["handbook", "uploads"] = "handbook"
+    retrieval: Literal["dense", "hybrid"] = "hybrid"
+
+
+class QueryRequest(CorpusSelection):
     mode: Mode = "adaptive"
     case_id: str | None = None
     question: Question
@@ -92,6 +97,7 @@ class Verdict(BaseModel):
 
 
 class QueryResponse(BaseModel):
+    retrieval_diagnostics: dict = Field(default_factory=dict)
     mode: Mode = "adaptive"
     evidence: list[Citation] = Field(default_factory=list)
     verification: list[Verdict] = Field(default_factory=list)
@@ -111,7 +117,7 @@ class QueryResponse(BaseModel):
     totals: Totals
 
 
-class ComparisonRequest(BaseModel):
+class ComparisonRequest(CorpusSelection):
     question: Question
     modes: list[Mode] = Field(min_length=2, max_length=4)
 

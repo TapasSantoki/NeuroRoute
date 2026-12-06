@@ -140,7 +140,7 @@ def execute(question, result, retriever, provider, settings, start):
                 stop(result, "deadline_exceeded")
                 return
             if local and result.mode == "adaptive" and not adequate(result.evidence, settings):
-                stop(result, "insufficient_evidence", "clarification", "Please provide a relevant handbook passage.")
+                stop(result, "insufficient_evidence", "clarification", "Please provide a relevant source passage.")
                 return
 
         band, reason, citations = confidence(draft, result.evidence, bool(result.evidence), verdict,
@@ -176,5 +176,4 @@ def execute(question, result, retriever, provider, settings, start):
 
 
 def adequate(evidence, settings):
-    return bool(evidence and evidence[0].similarity is not None and
-                evidence[0].similarity >= settings.evidence_threshold)
+    return any(p.similarity is not None and p.similarity >= settings.evidence_threshold for p in evidence)

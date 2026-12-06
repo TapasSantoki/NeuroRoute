@@ -42,7 +42,7 @@ def confidence(draft, evidence, grounded, verdict=None, evidence_ids=(), questio
     cited = [p for p in evidence if p.section_id in ids]
     if not ids:
         return "low", "missing_citations", []
-    inline_ids = set(re.findall(r"\[([A-Z]+-\d+)\]", draft))
+    inline_ids = set(re.findall(r"\[((?:[A-Z]+|D[0-9a-f]{16})-\d+)\]", draft))
     if len(cited) != len(ids) or not inline_ids <= ids:
         return "low", "unknown_citation_ids", []
     years = set(re.findall(r"\b(?:19|20)\d{2}\b", draft))

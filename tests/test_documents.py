@@ -60,3 +60,14 @@ def test_upload_remove_and_limit(client,monkeypatch):
     assert len(docs)==1 and docs[0]["chunk_count"]==1
     assert client.delete("/documents/"+docs[0]["document_id"]).status_code==200
     assert client.get("/documents").json()["documents"]==[]
+
+@pytest.mark.parametrize("encrypted", [True,False])
+def test_encrypted_or_blank_pdf_rejected(encrypted):
+    writer = PdfWriter()
+    writer.add_blank_page(200,200)
+    if encrypted:
+        writer.encrypt("example")
+    data = io.BytesIO()
+    writer.write(data)
+    with pytest.raises(ValueError):
+        extract("empty.pdf",data.getvalue())

@@ -59,11 +59,12 @@ def collect(out, pause):
         app.state.retriever.search("warmup")
         manifest = dict(started_utc=datetime.now(timezone.utc).isoformat(),
                         git=subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
-                        modes=EVALUATION_MODES, models=app.state.provider.models, encoder=ENCODER, revision=REVISION,
+                        modes=EVALUATION_MODES, corpus="handbook", retrieval="hybrid", models=app.state.provider.models, encoder=ENCODER, revision=REVISION,
                         settings=app.state.settings.model_dump(), pause_seconds=pause,
                         hashes={p.name: hashlib.sha256(p.read_bytes()).hexdigest()
                                 for p in (DATA_PATH, MODEL_PATH, INDEX, ROOT/"backend/app/provider.py",
-                                          ROOT/"backend/app/policy.py", ROOT/"backend/app/executor.py")})
+                                          ROOT/"backend/app/policy.py", ROOT/"backend/app/executor.py",
+                                          ROOT/"backend/app/retrieval.py", ROOT/"backend/app/ranking.py")})
         save(out/"manifest.json", manifest)
         rows = []
         with (out/"raw.jsonl").open("x", encoding="utf8", buffering=1) as raw:
@@ -72,7 +73,7 @@ def collect(out, pause):
                 order = EVALUATION_MODES[offset:] + EVALUATION_MODES[:offset]
                 for mode in order:
                     response = client.post("/query?run=true", json=dict(question=case["question"],
-                                           case_id=case["id"], mode=mode))
+                                           case_id=case["id"], mode=mode, corpus="handbook", retrieval="hybrid"))
                     body = response.json()
                     row = dict(case=case, result=body, http_status=response.status_code)
                     raw.write(json.dumps(row, ensure_ascii=False) + "\n")

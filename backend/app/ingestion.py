@@ -5,7 +5,7 @@ import re
 import textwrap
 from pathlib import Path
 
-from pypdf import PdfReader
+from pypdf import PdfReader, apply_configuration
 
 from .schemas import Citation
 
@@ -21,11 +21,14 @@ def extract(filename, data):
         if not data.startswith(b"%PDF-") or b"%%EOF" not in data[-4096:]:
             raise ValueError("Invalid PDF.")
         try:
-            reader = PdfReader(io.BytesIO(data), strict=True)
-            if reader.is_encrypted or len(reader.pages) > 100:
-                raise ValueError
-            pages = ((i, page.extract_text() or "") for i, page in enumerate(reader.pages, 1))
-            return doc_id, chunk_pages(filename, doc_id, pages, False)
+            with apply_configuration(jbig2dec_binary=None, zlib_maximum_output_length=8_000_000,
+                                     stream_decoding_work_maximum_length=16_000_000,
+                                     page_tree_maximum_entries=512):
+                reader = PdfReader(io.BytesIO(data), strict=True)
+                if reader.is_encrypted or len(reader.pages) > 100:
+                    raise ValueError
+                pages = ((i, page.extract_text() or "") for i, page in enumerate(reader.pages, 1))
+                return doc_id, chunk_pages(filename, doc_id, pages, False)
         except Exception as exc:
             raise ValueError("PDF must contain readable text within the page and chunk limits.") from exc
     try:

@@ -58,8 +58,14 @@ def create_app(model_path=MODEL_PATH, index_path=INDEX, retriever=None, provider
                                           provider_calls=0, cost_usd=0))
         if run:
             result.settings = service.state.settings.model_dump()
-            execute(request.question, result, service.state.retriever, service.state.provider,
+            result.settings.update(corpus=request.corpus, retrieval=request.retrieval)
+            retriever = service.state.retriever
+            if retriever is not None:
+                retriever = retriever.for_request(request.corpus, request.retrieval, service.state.library,
+                    service.state.settings.candidate_depth, service.state.settings.rrf_constant)
+            execute(request.question, result, retriever, service.state.provider,
                     service.state.settings, start)
+            result.retrieval_diagnostics = getattr(retriever, "diagnostics", {})
             result.totals.elapsed_ms = (perf_counter() - start) * 1000
             service.state.store.save(request, result)
         return result
@@ -75,7 +81,7 @@ def create_app(model_path=MODEL_PATH, index_path=INDEX, retriever=None, provider
     def compare(request: ComparisonRequest):
         runs = []
         for mode in request.modes:
-            result = run_query(QueryRequest(question=request.question, mode=mode), True)
+            result = run_query(QueryRequest(question=request.question, mode=mode, corpus=request.corpus, retrieval=request.retrieval), True)
             runs.append(result)
             if result.error and "Groq returned HTTP 429" in result.error:
                 break

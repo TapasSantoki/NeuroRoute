@@ -25,7 +25,10 @@ class Settings(BaseModel):
     max_output: int = Field(default=1024, gt=0, le=4096)
     rates: dict[str, Rate]
     currency: str = "USD"
-    policy_version: str = "calculator-v3"
+    policy_version: str = "hybrid-v4"
+    retrieval_version: str = "bm25-rrf-v1"
+    candidate_depth: int = Field(default=8, ge=3, le=50)
+    rrf_constant: int = Field(default=60, ge=1, le=1000)
     routing_threshold: float = ROUTING_THRESHOLD
     evidence_threshold: float = EVIDENCE_THRESHOLD
 
@@ -33,7 +36,8 @@ class Settings(BaseModel):
     def load(cls):
         pairs = DEFAULT_RATES | json.loads(os.getenv("MODEL_RATES_JSON", "{}"))
         rates = {model: Rate(input=a, output=b) for model, (a, b) in pairs.items()}
-        return cls(rates=rates, max_calls=os.getenv("MAX_MODEL_CALLS", 4),
+        return cls(rates=rates, candidate_depth=os.getenv("RETRIEVAL_CANDIDATES", 8),
+                   rrf_constant=os.getenv("RRF_CONSTANT", 60), max_calls=os.getenv("MAX_MODEL_CALLS", 4),
                    max_usd=os.getenv("MAX_REQUEST_USD", .02), seconds=os.getenv("REQUEST_TIMEOUT_SECONDS", 25))
 
 

@@ -2,6 +2,9 @@
 import hashlib
 import json
 import re
+from copy import copy
+
+from .ranking import bm25, fuse
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 
@@ -71,12 +74,55 @@ class Retriever:
         with np.load(path, allow_pickle=False) as saved:
             if str(saved["encoder"]) != ENCODER or str(saved["revision"]) != REVISION:
                 raise ValueError("Encoder version changed. Rebuild the index.")
+            self.version = str(saved["corpus_sha256"])
             self.index = faiss.deserialize_index(saved["index"])
             self.passages = [Citation(**row) for row in json.loads(str(saved["sections"]))]
         self.encoder = encoder
 
+    def for_request(self, corpus, strategy, library, depth, constant):
+        view = copy(self)
+        view.library = library if corpus == "uploads" else None
+        view.strategy = strategy
+        view.depth = depth
+        view.constant = constant
+        view.diagnostics = {}
+        return view
+
     def search(self, question):
+        index, passages = self.index, self.passages
+        version = self.version
+        library = getattr(self, "library", None)
+        if library is not None:
+            passages, vectors, version = library.snapshot()
+            if vectors:
+                index = faiss.IndexFlatIP(vectors[0].shape[1])
+                index.add(np.concatenate(vectors))
+
+        strategy = getattr(self, "strategy", "dense")
+        depth = getattr(self, "depth", 8)
+        constant = getattr(self, "constant", 60)
+        self.diagnostics = dict(strategy=strategy, corpus_version=version, candidate_depth=depth,
+                                rrf_constant=constant, candidates=[])
+        if not passages:
+            return []
         vector = self.encoder.encode([question], normalize_embeddings=True)
-        scores, ids = self.index.search(np.asarray(vector, dtype="float32"), min(3, self.index.ntotal))
-        return [self.passages[i].model_copy(update={"similarity": float(score)})
-                for i, score in zip(ids[0], scores[0])]
+        scores, ids = index.search(np.asarray(vector,dtype="float32"), len(passages))
+        cosine = {int(i): float(s) for i,s in zip(ids[0], scores[0])}
+        dense = list(cosine)[:depth]
+        lexical = []
+        keyword = {}
+        if strategy == "hybrid":
+            keyword = dict(enumerate(bm25(question, passages)))
+            lexical = sorted((i for i in keyword if keyword[i] > 0), key=keyword.get, reverse=True)[:depth]
+        fused = fuse(dense, lexical, constant) if strategy == "hybrid" else {}
+        ranked = sorted(fused, key=fused.get, reverse=True) if fused else dense
+        selected = []
+        for rank,i in enumerate(ranked,1):
+            p = passages[i]
+            self.diagnostics["candidates"].append(dict(section_id=p.section_id, cosine=cosine[i],
+                dense_rank=dense.index(i)+1 if i in dense else None, bm25=keyword.get(i),
+                bm25_rank=lexical.index(i)+1 if i in lexical else None, rrf=fused.get(i), rank=rank))
+            if rank <= 3:
+                selected.append(p.model_copy(update=dict(similarity=cosine[i], corpus_version=version,
+                    document_id=p.document_id or p.document)))
+        return selected
