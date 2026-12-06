@@ -18,7 +18,7 @@ try {
   const doc=await response.json(); id=doc.document_id;
   assert.equal(doc.chunk_count,2);
   await page.getByText(filename,{exact:true}).waitFor();
-  await page.goto(url);
+  await page.goto(url+"/playground");
   await page.getByLabel("Knowledge corpus").selectOption("uploads");
   await page.getByLabel("Ask a question").fill("When does Aster Lantern event registration close?");
   const pending=page.waitForResponse(r=>r.url().includes("/api/query?run=true"),{timeout:60000});
@@ -30,8 +30,8 @@ try {
   assert.ok(body.citations.some(c=>c.document_id===id));
   await page.getByRole("heading",{name:"Retrieval rankings"}).waitFor();
   await page.goto(url+"/documents");
-  page.once("dialog",d=>d.accept());
   await page.locator("article").filter({hasText:filename}).getByRole("button",{name:"Remove"}).click();
+  await page.getByRole("button",{name:"Confirm removal"}).click();
   await page.getByText("Removed "+filename,{exact:true}).waitFor();
   id=null;
 } finally {

@@ -12,7 +12,7 @@ try {
   const errors = [];
   page.on("pageerror", error => errors.push(error.message));
   page.on("console", msg => { if (msg.type() === "error") errors.push(msg.text()); });
-  await page.goto(process.env.UI_URL || "http://127.0.0.1:3000");
+  await page.goto((process.env.UI_URL || "http://127.0.0.1:3000")+"/playground");
   const examples = [
     ["direct", "What does ID stand for?"],
     ["lookup", "What time does event registration close?"],
@@ -59,7 +59,7 @@ try {
         await page.locator("section").filter({has:page.getByRole("heading",{name:"Response",exact:true})}).getByText(latency,{exact:true}).waitFor();
         await page.getByText(body.totals.input_tokens+" / "+body.totals.output_tokens,{exact:true}).first().waitFor();
         await page.getByText("$" + sum.toFixed(8), { exact: true }).first().waitFor();
-        await page.locator("aside button").filter({hasText: question}).first().click();
+        await page.locator(".recent-list button").filter({hasText: question}).first().click();
         await page.getByText(body.answer, {exact: true}).waitFor();
       } finally { db.close(); }
     }
@@ -70,7 +70,7 @@ try {
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth));
   await page.getByLabel("Ask a question").fill("   ");
   assert.ok(await page.getByRole("button",{name:"Submit question"}).isDisabled());
-  await page.locator("aside button").first().click();
+  await page.locator(".recent-list button").first().click();
   await page.getByRole("heading",{name:"Execution graph"}).waitFor();
   assert.deepEqual(errors, []);
 } finally {

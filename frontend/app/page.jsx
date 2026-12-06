@@ -1,63 +1,20 @@
 "use client";
-
-import { useEffect, useState } from "react";
-
-import RunDetails from "./RunDetails";
-import SourceOptions from "./SourceOptions";
+import {useState} from "react";
 import Link from "next/link";
-const time = value => (value / 1000).toFixed(2) + " s";
-
-export default function Home() {
-  const [source,setSource] = useState({corpus:"handbook",retrieval:"hybrid"});
-  const [question,setQuestion]=useState("");
-  const [run,setRun]=useState(null);
-  const [history,setHistory]=useState([]);
-  const [busy,setBusy]=useState(false);
-  const [error,setError]=useState("");
-  async function refresh() {
-    const response=await fetch("/api/history",{cache:"no-store"});
-    if (!response.ok) throw Error("Execution history is unavailable.");
-    setHistory(await response.json());
-  }
-  useEffect(()=>{refresh().catch(e=>setError(e.message));},[]);
-  async function submit(event) {
-    event.preventDefault();
-    setBusy(true); setError(""); setRun(null);
-    try {
-      const response=await fetch("/api/query?run=true",{method:"POST",headers:{"Content-Type":"application/json"},
-        body:JSON.stringify({...source,question})});
-      const data=await response.json();
-      if (!data.plan) throw Error("The API could not process this question.");
-      setRun(data); await refresh();
-    } catch (e) {setError(e.message);}
-    finally {setBusy(false);}
-  }
-  async function open(row) {
-    setBusy(true); setError("");
-    try {
-      const response=await fetch("/api/history/"+row.id);
-      if (!response.ok) throw Error("Cannot open this run.");
-      setRun(await response.json()); setQuestion(row.question);
-    } catch(e) {setError(e.message);}
-    finally {setBusy(false);}
-  }
-  return <main className="mx-auto max-w-7xl px-4 py-8 md:px-8">
-    <header className="mb-7 border-b border-slate-300 pb-5"><p className="font-semibold text-teal-700">NeuroRoute</p>
-      <h1 className="mt-1 text-3xl font-semibold tracking-tight">Inference dashboard</h1>
-      <div className="mt-2 flex flex-wrap items-center justify-between gap-3"><p className="muted">Meridian Build Weekend</p><Link className="font-semibold text-teal-800 underline" href="/documents">Documents</Link><Link className="font-semibold text-teal-800 underline" href="/compare">Live comparison</Link><Link className="font-semibold text-teal-800 underline" href="/benchmark">Benchmark comparison →</Link></div></header>
-    <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_18rem]">
-      <div className="min-w-0 space-y-5"><form onSubmit={submit} className="panel">
-        <label htmlFor="question" className="font-semibold">Ask a question</label>
-        <textarea id="question" required rows={3} maxLength={4000} value={question} onChange={e=>setQuestion(e.target.value)}
-          placeholder="What time does event registration close?" className="my-3 block w-full rounded-lg border border-slate-300 p-3"/>
-        <SourceOptions source={source} setSource={setSource}/><button disabled={busy || !question.trim()} className="rounded-lg bg-teal-800 px-4 py-2 font-semibold text-white disabled:opacity-50">
-          {busy ? "Loading…" : "Submit question"}</button></form>
-        {error && <p role="alert">{error}</p>}{run && <RunDetails run={run}/>}
-      </div>
-      <aside className="panel"><h2>Execution history</h2>{history.length===0 && <p className="muted mt-3">No executions recorded.</p>}
-        <ul className="mt-2 max-h-[68vh] overflow-auto">{history.map(row=><li key={row.id}>
-          <button disabled={busy} onClick={()=>open(row)} className="w-full border-t py-3 text-left hover:text-teal-800">
-            <span className="block text-sm font-medium">{row.question}</span><small>{row.status} · {time(row.elapsed_ms)} · {row.created} UTC</small>
-          </button></li>)}</ul></aside>
-    </div></main>;
+import RouteMap from "./ui/RouteMap";
+import {Metrics,Panel,Bars,duration} from "./ui/shared";
+import useResource from "./ui/useResource";
+export default function Overview(){
+ const history=useResource("/api/history"),benchmark=useResource("/api/evaluation/latest");
+ const [choice,setChoice]=useState("");
+ const rows=history.data||[], routes=["lookup","synthesis","direct","calculator"];
+ const adaptive=rows.filter(r=>r.mode==="adaptive"),examples=routes.map(route=>adaptive.find(r=>r.route===route)).filter(Boolean);
+ const run=examples.find(r=>r.route===choice)||examples[0],report=benchmark.data,summary=report?.modes.adaptive;
+ return <><section className="hero"><div className="hero-copy"><p className="eyebrow">Pathway explorer</p><h2>{run?.question||(history.error?"Execution history unavailable":history.data?"No adaptive executions yet":"Loading executions…")}</h2>
+ <div className="chips">{routes.map(path=><button className="chip" key={path} aria-pressed={run?.route===path} disabled={!examples.some(r=>r.route===path)} onClick={()=>setChoice(path)}>{path}</button>)}</div>
+ {run&&<><small>Recorded execution · {run.created} UTC</small><Link className="inline-link" href={"/history?id="+run.id}>Inspect execution →</Link></>}</div><RouteMap route={run?.route} status={run?.status}/></section>
+ <header className="section-head"><h2>Adaptive performance</h2><Link href="/benchmark">View benchmarks →</Link></header>
+ {summary?<Metrics rows={[["Rubric passes",summary.correct+" / "+summary.n,report.run+" archive"],["Median latency",duration(summary.median_ms),"Archived adaptive runs"],["Provider calls",summary.calls,"All attempts included"],["Routing accuracy",(100*summary.route_accuracy).toFixed(1)+"%","Against held-out labels"]]}/>:<p>{benchmark.error||"Loading published evaluation…"}</p>}
+ <div className="two"><section><div className="section-head"><h2>Recorded pathways</h2></div><Panel title="Recent adaptive runs">{adaptive.length?<Bars rows={Object.entries(adaptive.reduce((counts,r)=>{const k=r.route||"Unknown";counts[k]=(counts[k]||0)+1;return counts},{}))}/>:<p>{history.error||"No recorded runs available."}</p>}</Panel></section>
+ <section><div className="section-head"><h2>Recent executions</h2><Link href="/history">Open history →</Link></div><div className="table-box"><table><thead><tr><th>Question</th><th>Calls</th></tr></thead><tbody>{rows.slice(0,5).map(r=><tr key={r.id}><td><Link href={"/history?id="+r.id}>{r.question}</Link></td><td>{r.provider_calls??"Unknown"}</td></tr>)}</tbody></table>{!rows.length&&<p className="empty">{history.error||"No recorded executions."}</p>}</div></section></div></>;
 }

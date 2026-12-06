@@ -15,6 +15,11 @@ try {
   const batch = await (await response).json();
   assert.deepEqual(batch.skipped_modes,[]);
   assert.equal(batch.runs.length,4);
+  const measurements=page.getByRole("region",{name:"Single-query measurements"});
+  const calls=measurements.getByRole("row").filter({has:page.getByRole("rowheader",{name:"Provider calls",exact:true})});
+  await calls.waitFor();
+  const measuredCalls=await calls.locator("td").allTextContents();
+  assert.deepEqual(measuredCalls.map(text=>Number(text.split("Δ")[0])),batch.runs.map(run=>run.totals.provider_calls));
   for (const [i,run] of batch.runs.entries()) {
     const card = page.locator("article").nth(i);
     await card.getByText(run.status,{exact:true}).waitFor();

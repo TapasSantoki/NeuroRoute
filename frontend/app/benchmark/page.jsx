@@ -1,5 +1,5 @@
 "use client";
-import Link from "next/link";
+
 import { useEffect, useRef, useState } from "react";
 import RunDetails from "../RunDetails";
 
@@ -26,9 +26,9 @@ function Chart({ report, metric, label, unit }) {
   return <section className="panel min-w-0"><h2>{label}</h2>
     {Object.keys(report.modes).map((mode, i) => <div key={mode} className="mt-4">
       <div className="flex justify-between gap-2 text-sm"><span className="capitalize">{mode}</span>
-        <b>{format(values[i], unit)}</b></div><div className="mt-1 h-2.5 rounded bg-slate-100">
-        {values[i] != null && <div className={"h-full rounded " + (i ? "bg-slate-500" : "bg-teal-700")}
-          style={{width: (100 * values[i] / scale) + "%"}}/>}</div></div>)}
+        <b>{format(values[i], unit)}</b></div><div className="mt-1 h-2.5 rounded track">
+        {values[i] != null && <div className={"h-full"}
+          style={{background:i?"var(--olive)":"var(--accent)",width: (100 * values[i] / scale) + "%"}}/>}</div></div>)}
   </section>;
 }
 
@@ -59,9 +59,7 @@ export default function Benchmark() {
   function replay(pair) {
     setError(""); setDetail(null); setSelected(pair);
   }
-  return <main className="mx-auto max-w-6xl space-y-5 px-4 py-8 md:px-8">
-    <header className="border-b pb-5"><Link href="/" className="text-sm font-semibold text-teal-800">← Inference dashboard</Link>
-      <h1 className="mt-4 text-3xl font-semibold tracking-tight">Benchmark comparison</h1>
+  return <div className="stack"><header>
       {report && <p className="muted mt-1">{report.modes.adaptive.n} paired handbook questions · {report.run} · {report.policyVersion || "See run manifest"} ·{" "}
         <a className="underline" href={report.run === "meridian-v1" ? "/benchmark" : "/benchmark?version=meridian-v1"}>
           {report.run === "meridian-v1" ? "Latest evaluation" : "Original evaluation"}</a></p>}</header>
@@ -73,7 +71,7 @@ export default function Benchmark() {
           const change = report.change_pct[key];
           return (i ? "Median latency " : "Mean cost ") + (change == null ? "incomplete" : (change>0?"+":"")+change.toFixed(1)+"%");
         }).join(" · ")}</p></section>
-      <div className="grid gap-4 md:grid-cols-3">
+      <div className="grid gap-4 xl:grid-cols-3">
         <Chart report={report} label="Answer accuracy" metric="accuracy" unit="%"/>
         <Chart report={report} label="Mean estimated cost" metric="mean_usd" unit="USD"/>
         <Chart report={report} label="Median latency" metric="median_ms" unit="ms"/>
@@ -91,12 +89,12 @@ export default function Benchmark() {
         <table><thead><tr><th>Question</th>{Object.keys(report.modes).map(m=><th key={m}>{m==="baseline"?"Fixed grounded":m.replaceAll("_"," ")}</th>)}</tr></thead><tbody>
         {report.pairs.filter(p=>p.mode==="adaptive").map(a=><tr key={a.id}><td>{a.question}</td>
           {Object.keys(report.modes).map(mode=>report.pairs.find(b=>b.id===a.id && b.mode===mode)).map(p=><td key={p.mode}>
-            <button className="font-semibold text-teal-800 underline" onClick={()=>replay(p)}>{p.grade.pass?"Pass":"Miss"}</button></td>)}</tr>)}</tbody></table></section>
+            <button className="linklike" onClick={()=>replay(p)}>{p.grade.pass?"Pass":"Miss"}</button></td>)}</tr>)}</tbody></table></section>
     </>}
-    {selected && <dialog ref={dialog} onClose={()=>{setSelected(null);setDetail(null);}} className="fixed inset-0 z-10 m-auto max-h-[90dvh] w-[min(94vw,56rem)] overflow-auto rounded-xl border p-5 shadow-2xl backdrop:bg-slate-900/40" aria-label="Recorded run">
-      <button autoFocus className="float-right rounded border px-3 py-1" onClick={()=>dialog.current.close()}>Close</button>
+    {selected && <dialog ref={dialog} onClose={()=>{setSelected(null);setDetail(null);}} className="replay-dialog" aria-label="Recorded run">
+      <button autoFocus className="outline float-right" onClick={()=>dialog.current.close()}>Close</button>
       <h2>{selected.id} · {selected.mode}</h2><p className="my-3">{selected.question}</p>
       <p className="mb-4 text-sm">Grade: {selected.grade.pass?"Pass":"Miss"} · {selected.grade.reason}</p>
       {detail ? <RunDetails run={detail}/> : <p>{error || "Loading trace…"}</p>}</dialog>}
-  </main>;
+  </div>;
 }
