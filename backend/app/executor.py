@@ -6,8 +6,9 @@ from pydantic import ValidationError
 
 from .calculator import calculate
 from .accounting import reserve_charge, summarize
-from .policy import adequate, budget_stop, confidence, missing_named_subject, next_steps
-from .provider import RateLimitError, StructuredOutputError, ProviderError, messages_for, output_format
+from .policy import adequate, budget_stop, confidence, next_steps
+from .grounding import scoped_passages
+from .provider import RateLimitError, StructuredOutputError, ProviderError, ProviderTimeout, messages_for, output_format
 from .schemas import GroundedDraft, TraceStep, Verdict
 
 
@@ -60,6 +61,8 @@ def execute(question, result, retriever, provider, settings, start):
     draft = feedback = ""
     candidate = None
     candidate_error = None
+    usable = []
+    scope_issue = None
     spent = 0.0
     format_retry_used = False
     while steps:
@@ -85,7 +88,7 @@ def execute(question, result, retriever, provider, settings, start):
                     stop(result, "missing_model_price", "error", f"Configure MODEL_RATES_JSON for {model}.")
                     return
                 prior = candidate.model_dump() if candidate else draft
-                messages = messages_for(question, result.evidence, operation, prior, feedback)
+                messages = messages_for(question, usable, operation, prior, feedback)
                 response_format = output_format(messages, operation)
                 if retry:
                     schema = response_format["json_schema"]["schema"]
@@ -105,6 +108,7 @@ def execute(question, result, retriever, provider, settings, start):
             try:
                 if local:
                     result.evidence = retriever.search(question)
+                    usable, scope_issue = scoped_passages(question, result.evidence)
                 else:
                     result.totals.provider_calls += 1
                     options = {"json_object": True} if retry else {}
@@ -153,9 +157,10 @@ def execute(question, result, retriever, provider, settings, start):
                 result.retry_after_seconds = exc.seconds
                 stop(result, "rate_limited", "error", str(exc))
                 return
-            except TimeoutError:
+            except TimeoutError as exc:
                 trace.status = "failed"
-                stop(result, "deadline_exceeded", message="The provider did not respond within the request deadline.")
+                stop(result, "deadline_exceeded", message=str(exc) if isinstance(exc, ProviderTimeout)
+                     else "The provider did not respond within the request deadline.")
                 return
             except Exception as exc:
                 trace.status = "failed"
@@ -171,15 +176,15 @@ def execute(question, result, retriever, provider, settings, start):
             if local and result.mode == "adaptive" and not adequate(result.evidence, settings.evidence_threshold):
                 stop(result, "insufficient_evidence", "clarification", "Please provide a relevant source passage.")
                 return
-            if local and result.mode == "adaptive" and missing_named_subject(question, result.evidence):
-                stop(result, "subject_absent", message="The retrieved sources do not identify the named subject.")
+            if local and result.mode == "adaptive" and scope_issue:
+                stop(result, scope_issue, message="The retrieved sources do not support that fact for the named subject.")
                 return
 
-        band, reason, citations = confidence(draft, result.evidence, bool(result.evidence), verdict,
+        band, reason, citations = confidence(draft, usable, bool(result.evidence), verdict,
                                             candidate.evidence_ids if candidate else [], question, settings.evidence_threshold)
         if candidate_error:
             band, reason, citations = "low", candidate_error, []
-        if result.plan.route != "direct" and not adequate(result.evidence, settings.evidence_threshold):
+        if result.plan.route != "direct" and not adequate(usable, settings.evidence_threshold):
             band, reason = "low", "insufficient_evidence"
         result.signals.append(reason)
         result.trace[-1].validation = reason

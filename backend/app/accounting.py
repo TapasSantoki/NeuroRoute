@@ -25,7 +25,7 @@ class Settings(BaseModel):
     max_output: int = Field(default=1024, gt=0, le=4096)
     rates: dict[str, Rate]
     currency: str = "USD"
-    policy_version: str = "reliability-v5.1"
+    policy_version: str = "scoped-evidence-v6"
     retrieval_version: str = "bm25-rrf-v1"
     candidate_depth: int = Field(default=8, ge=3, le=50)
     rrf_constant: int = Field(default=60, ge=1, le=1000)

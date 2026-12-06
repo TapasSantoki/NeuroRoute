@@ -64,7 +64,8 @@ def collect(out, pause):
                         hashes={p.name: hashlib.sha256(p.read_bytes()).hexdigest()
                                 for p in (DATA_PATH, MODEL_PATH, INDEX, ROOT/"backend/app/provider.py",
                                           ROOT/"backend/app/policy.py", ROOT/"backend/app/executor.py",
-                                          ROOT/"backend/app/retrieval.py", ROOT/"backend/app/ranking.py")})
+                                          ROOT/"backend/app/retrieval.py", ROOT/"backend/app/ranking.py",
+                                          ROOT/"backend/app/grounding.py")})
         save(out/"manifest.json", manifest)
         rows = []
         with (out/"raw.jsonl").open("x", encoding="utf8", buffering=1) as raw:

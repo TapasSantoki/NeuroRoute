@@ -15,6 +15,22 @@ class ProviderError(Exception):
     """Messages safe to include in a trace."""
 
 
+class ProviderTimeout(TimeoutError):
+    """Timeout with sanitized transport diagnostics."""
+
+
+def transport_chain(exc):
+    parts = []
+    while exc is not None and len(parts) < 6:
+        label = type(exc).__name__
+        code = getattr(exc, "winerror", None) or getattr(exc, "errno", None)
+        if isinstance(code, int):
+            label += f"({code})"
+        parts.append(label)
+        exc = exc.__cause__ or exc.__context__
+    return " / ".join(parts)
+
+
 class StructuredOutputError(ProviderError):
     """Upstream rejected a schema-constrained generation."""
 
@@ -135,9 +151,9 @@ class GroqProvider:
                 raise StructuredOutputError(message) from exc
             raise ProviderError(message) from exc
         except (httpx.TimeoutException, TimeoutError) as exc:
-            raise TimeoutError("Provider deadline exceeded.") from exc
+            raise ProviderTimeout(f"Groq request timed out. {transport_chain(exc)}.") from exc
         except httpx.RequestError as exc:
-            raise ProviderError("Could not reach Groq. Check the backend connection and try again.") from exc
+            raise ProviderError(f"Groq transport failed. {transport_chain(exc)}. Check the backend connection.") from exc
         except (httpx.RequestError, ValueError, KeyError, IndexError, TypeError) as exc:
             raise ProviderError("Groq request failed or returned an unreadable answer.") from exc
 

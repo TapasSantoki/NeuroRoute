@@ -1,6 +1,7 @@
 import re
 
 from .calculator import requested
+from .grounding import calendar_days, named_subjects
 from .schemas import PlannerDecisions, Operation, Prediction, Route, RoutePlan
 
 ROUTING_THRESHOLD = 0.65
@@ -48,8 +49,8 @@ def confidence(draft, evidence, grounded, verdict=None, evidence_ids=(), questio
         return "low", "unknown_citation_ids", []
     if not adequate(cited, threshold):
         return "low", "weak_cited_evidence", []
-    if missing_named_subject(question, cited):
-        return "low", "subject_absent", []
+    if named_subjects(question) and calendar_days(draft) - calendar_days(" ".join(p.text for p in cited)):
+        return "low", "unsupported_date", []
     years = set(re.findall(r"\b(?:19|20)\d{2}\b", draft))
     context = question + " " + " ".join(p.text for p in cited)
     if years.difference(re.findall(r"\b(?:19|20)\d{2}\b", context)):
@@ -63,35 +64,6 @@ def confidence(draft, evidence, grounded, verdict=None, evidence_ids=(), questio
 
 def adequate(evidence, threshold):
     return any(p.similarity is not None and p.similarity >= threshold for p in evidence)
-
-
-def missing_named_subject(question, evidence):
-    # Explicitly named events require an identifying source, even when the
-    # requested attribute (e.g. registration) matches several documents.
-    names = re.findall(
-        r"\b((?:[A-Z][\w'-]*\s+){1,5}(?:Summit|Festival|Conference|Weekend|Workshop|Expo))\b",
-        question,
-    )
-    names.extend(re.findall(
-        r"\b((?:[A-Z][\w'-]* ){1,4}[A-Z][\w'-]*) (?=(?:event |company )?(?:registration|admission|tickets|fees|deadline)\b)",
-        question,
-    ))
-    # A lower-case event name can still be identified by its grammatical role.
-    names.extend(re.findall(
-        r"\b(?:when (?:does|did|is)|deadline for) (?:the )?([\w'-]+(?: [\w'-]+){0,3} "
-        r"(?:summit|festival|conference|weekend|workshop|expo)) (?=registration|admission|tickets)",
-        question, re.I,
-    ))
-    context = " ".join(f"{p.source_scope or ''} {p.document} {p.title} {p.text}" for p in evidence)
-    words = re.findall(r"[^\W_]+", context.casefold())
-    searchable = " " + " ".join(words) + " "
-    for name in names:
-        name = re.sub(r"^(?:The|At|For|Does|Is|Can|When|Will)\s+", "", name)
-        if " " not in name:
-            continue
-        if " " + " ".join(re.findall(r"[^\W_]+", name.casefold())) + " " not in searchable:
-            return True
-    return False
 
 
 def next_steps(route, mode, escalated):
@@ -111,15 +83,22 @@ def budget_stop(calls, limit, available_usd, reserve, remaining_seconds):
         return "cost_limit"
     return None
 
-# Closed public-fact forms outside the event classifier's training distribution.
-# Keep scoped, conditional and compound requests on the learned routing path.
+# Identify the requested relationship independently of a particular WH prefix.
+SOURCE = re.compile(
+    r"\b(?:handbooks?|documents?|uploads?|uploaded|manual|passage|brochure|itinerary|syllabus|guidebook|"
+    r"according to|in the (?:file|text|guide)|"
+    r"registration|participants?|venue|badge|event|policy|story|fictional|our|my|this|that)\b", re.I)
+PUBLIC_RELATION = re.compile(
+    r"\b(?:capital (?:city )?of|(?:national|administrative) capital|capital city|"
+    r"chemical symbol|atomic number|si unit|author of|inventor of|"
+    r"who (?:first )?(?:wrote|painted|composed|invented)|(?:was|is) .+ (?:written|composed|painted) by)\b", re.I)
+
+
 def public_fact(question):
-    if re.search(r"\b(?:event|handbook|document|uploaded|policy|according|if|and|our|my|this|that)\b", question, re.I):
+    if SOURCE.search(question) or named_subjects(question) or re.search(r"\b(?:if|and)\b", question, re.I):
         return False
-    return bool(re.fullmatch(
-        r"(?:what is (?:the )?(?:capital(?: city)?|chemical symbol|atomic number|SI unit) (?:of|for)|"
-        r"name the (?:capital(?: city)?|author|inventor) of|who (?:wrote|painted|composed)|"
-        r"define) [\w '-]+[.?!]?", question.strip(), re.I))
+    return bool(PUBLIC_RELATION.search(question) or re.match(r"^define\s+\w", question, re.I)
+                or re.search(r"['’]s (?:national )?capital\b", question, re.I))
 
 
 def plan_query(question, prediction, mode, settings, corpus="handbook"):
@@ -137,18 +116,15 @@ def plan_query(question, prediction, mode, settings, corpus="handbook"):
     elif mode == "adaptive" and requested(question):
         plan = RoutePlan(route="calculator", steps=["calculator"], model_call_budget=0, reason="arithmetic_requested")
 
-    elif mode == "adaptive" and plan.route == "direct" and re.search(
-        r"\b(?:according to|in|from) (?:my |our |the )?(?:uploaded )?(?:documents?|handbook|file|manual)\b",
-        question, re.I
-    ):
+    elif mode == "adaptive" and plan.route == "direct" and (SOURCE.search(question) or named_subjects(question)):
         plan = RoutePlan(route="lookup", steps=PATHS["lookup"][0], model_call_budget=1, reason="source_requested")
-    elif mode == "adaptive" and corpus == "handbook" and plan.reason == "uncertain_prediction" and public_fact(question):
+    elif mode == "adaptive" and corpus == "handbook" and plan.route != "direct" and public_fact(question):
         plan = RoutePlan(route="direct", steps=["small_answer"], model_call_budget=1, reason="public_fact")
 
     local = plan.route in ("calculator", "clarification")
     complexity = {"direct": "low", "lookup": "moderate", "synthesis": "high"}[prediction.label]
     plan.decisions = PlannerDecisions(
-        complexity="low" if plan.route == "calculator" else complexity,
+        complexity="low" if plan.route in ("calculator", "direct") else complexity,
         needs_retrieval="retrieve_top_3" in plan.steps, needs_tool=plan.route == "calculator",
         modality=modality, needs_verification="small_verify" in plan.steps,
         max_provider_calls=0 if local else settings.max_calls, max_cost_usd=0 if local else settings.max_usd,
