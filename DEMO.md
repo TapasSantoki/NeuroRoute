@@ -20,3 +20,7 @@ Replace the live Lookup segment with “Calculate 12% of 200”. Show the planne
 ### Single-query comparison variation
 
 Open **Live comparison** on the inference dashboard. Ask “What is 12% of 250?” and select Always-small, Always-strong and Fixed grounded. Click **Run comparison** once. Compare the local calculator node with the model-only calls. Expand the evidence and trace on the grounded card. A withheld answer or provider failure remains visible with its termination reason. When adaptive spends zero, the relative-cost cell shows a dash. Switch to **Archived benchmarks** to discuss aggregate results from the historical two-mode releases.
+
+### Uploaded-source variation
+
+Open Documents and upload a TXT file containing “Aster Lantern event registration closes at 16:45 UTC on 22 March.” On the inference dashboard choose Uploaded documents and Hybrid. Ask “When does Aster Lantern event registration close?” Expand the cited passage and retrieval rankings. Switch to Dense only to inspect semantic order on the same question. Remove the upload in Documents, then submit again with the uploads corpus selected. With an empty uploads corpus a grounded query should stop for insufficient evidence. Earlier runs remain accessible in history.

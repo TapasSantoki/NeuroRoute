@@ -48,11 +48,16 @@ export default function RunDetails({ run }) {
         <h3 className="mt-4 font-semibold">Escalations · {run.escalations.length}</h3>
         {run.escalations.map(e=><p key={e} className="text-sm">{words(e)}</p>)}</section>
     </div>
+    {run.retrieval_diagnostics?.strategy && <section className="panel overflow-x-auto"><h2>Retrieval rankings</h2>
+      <p>{run.settings.corpus} · {run.retrieval_diagnostics.strategy} · first three passages selected</p>
+      <small className="break-all">Corpus version · {run.retrieval_diagnostics.corpus_version}</small>
+      <table><thead><tr>{["Chunk","Rank","Dense rank","Cosine","BM25 rank","BM25","RRF"].map(h=><th key={h}>{h}</th>)}</tr></thead>
+      <tbody>{run.retrieval_diagnostics.candidates.map(c=><tr key={c.section_id}><td>{c.section_id}</td><td>{c.rank}</td><td>{c.dense_rank ?? "—"}</td><td>{c.cosine.toFixed(3)}</td><td>{c.bm25_rank ?? "—"}</td><td>{c.bm25?.toFixed(3) ?? "—"}</td><td>{c.rrf?.toFixed(5) ?? "—"}</td></tr>)}</tbody></table></section>}
     {!!run.evidence.length && <section className="panel"><h2>Retrieved passages</h2>
       {run.evidence.map(c=><details key={c.section_id} className="mt-3 border-t pt-3">
         <summary>{c.section_id} · {c.title} {run.citations.some(s=>s.section_id===c.section_id) && "· Cited"}</summary>
         <blockquote className="my-3 border-l-2 border-teal-500 pl-3">{c.text}</blockquote>
-        <small>{c.document} · cosine {c.similarity?.toFixed(3)}</small></details>)}</section>}
+        <small>{c.document}{c.page && " · page "+c.page} · cosine {c.similarity?.toFixed(3)}</small></details>)}</section>}
   </div>;
 }
 

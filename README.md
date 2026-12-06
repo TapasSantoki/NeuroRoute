@@ -2,7 +2,26 @@
 
 NeuroRoute is a four-day prototype for **SNH-AI-02, Self-Optimizing AI Inference Architecture**. The challenge asks how much computation an input needs. A fixed pipeline can overspend on simple questions and give complex ones too little evidence or verification. NeuroRoute answers general questions and questions about a fictional event, Meridian Build Weekend. Each response comes with the plan, the actual operations and the reason execution stopped. [Original challenge, pages 3–5](AI%20Track%20_%20SpectoV%20National%20Hackathon.pdf)
 
-## Current planner and calculator (calculator-v3)
+## Document management and hybrid retrieval (hybrid-v4)
+
+Open **Documents** on the dashboard. Upload a text PDF, UTF-8 Markdown or TXT file. After indexing, select **Uploaded documents** on the inference or live comparison page. The default corpus is the frozen event handbook. The strategy selector switches between hybrid and dense-only retrieval. Selecting a corpus affects retrieval steps. Direct and calculator routes can still answer without searching it.
+
+| Endpoint | Contract |
+|---|---|
+| `POST /documents?filename=guide.md` | Raw file bytes with `Content-Type: application/octet-stream`. Returns HTTP 201 and indexed metadata after embedding succeeds. |
+| `GET /documents` | Indexed uploads with filename, ID, byte size, chunk count, status and the configured per-file limit. |
+| `DELETE /documents/{document_id}` | Remove the upload and its vectors. Missing ID returns 404. |
+| `POST /query?run=true` and `POST /compare` | Optional JSON fields `corpus` (handbook/uploads) and `retrieval` (hybrid/dense). Results include corpus choice, version and retrieval diagnostics when search ran. |
+
+Set `UPLOAD_MAX_BYTES` in the backend environment (default 2 MiB). PDF extraction uses pypdf 7.2.0 with parser limits, up to 100 pages and no OCR. Extraction rejects encrypted, empty and malformed PDFs, unsupported formats, unsafe filenames and binary text. Per extracted page/text unit limit is 250,000 characters. Heading/paragraph boundaries and 800-character wrapping define up to 200 chunks per document and 2,000 across the uploaded collection.
+
+IDs derive from the filename and file bytes, then the chunk ordinal. Re-uploading identical bytes under the same name is idempotent. Changed bytes or a new filename create a separate document. Metadata and normalized embeddings are committed together to local SQLite. An upload search takes a consistent snapshot and builds an in-memory FAISS index from persisted vectors. Later searches exclude deleted documents. In-flight requests and historical traces can retain the old snapshot. Uploaded files never enter the handbook index or benchmark collector. This small synchronous library is shared by local users and has no tenant isolation. Retrieved passages can be sent to the configured LLM provider.
+
+**Retrieval version bm25-rrf-v1.** FAISS ranks normalized embeddings by cosine. BM25 independently scores case-folded word tokens in section titles and text (k1=1.2, b=0.75, positive IDF). Only positive lexical matches enter fusion. Each candidate receives a contribution of 1/(k + one-based rank) from each list in which it appears. Equal fused scores follow the insertion order of the dense candidates first. `RETRIEVAL_CANDIDATES` defaults to 8 per list (range 3–50), and `RRF_CONSTANT` defaults to 60 (1–1000). Both modes send at most three passages. The evidence gate requires at least one selected passage with actual cosine ≥0.30. RRF ranks candidates and has no probabilistic interpretation. Dense-only uses FAISS order with the same evidence gate. The trace shows the constituent ranks, scores and chosen sources.
+
+Source passages are untrusted data in both generation and verification prompts. Valid citation IDs must belong to the retrieved set. These checks reduce risk but cannot guarantee model adherence or factual entailment. The 0.30 cutoff was validated on the handbook and has no calibration guarantee for arbitrary uploads. Hybrid settings are initial defaults. This release has no new held-out performance estimate.
+
+## Planner and calculator (introduced in calculator-v3)
 
 `POST /query` returns the classifier prediction and an initial plan. The plan includes the selected route, reasons, initial call count and decisions for complexity, retrieval, calculator use, input modality, verification and resource ceilings. These requirements describe the initial path. The execution graph records later escalation. Complexity is a work estimate derived from the existing classifier, with a low-complexity override for recognized arithmetic. Recognized media-dependent questions plan text clarification.
 

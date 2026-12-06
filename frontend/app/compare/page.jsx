@@ -1,5 +1,6 @@
 "use client";
 
+import SourceOptions from "../SourceOptions";
 import Link from "next/link";
 import {useState} from "react";
 import RunDetails from "../RunDetails";
@@ -20,6 +21,7 @@ function relative(value, reference) {
 }
 
 export default function Compare() {
+  const [source,setSource] = useState({corpus:"handbook",retrieval:"hybrid"});
   const [question,setQuestion] = useState("");
   const [selected,setSelected] = useState(["always_small"]);
   const [batch,setBatch] = useState(null);
@@ -30,7 +32,7 @@ export default function Compare() {
     setBusy(true); setBatch(null); setError("");
     try {
       const response = await fetch("/api/compare",{method:"POST",headers:{"Content-Type":"application/json"},
-        body:JSON.stringify({question,modes:["adaptive",...selected]})});
+        body:JSON.stringify({...source,question,modes:["adaptive",...selected]})});
       if (!response.ok) throw Error("Comparison unavailable (HTTP " + response.status + ").");
       setBatch(await response.json());
     } catch (e) {setError(e.message);} finally {setBusy(false);}
@@ -41,7 +43,7 @@ export default function Compare() {
     <header><h1 className="text-3xl font-semibold">Live pipeline comparison</h1><p className="muted">One question, executed sequentially. Each selected pipeline has its own request budget.</p></header>
     <form className="panel space-y-4" onSubmit={submit}>
       <label className="block font-semibold">Comparison question<textarea className="mt-2 block w-full rounded border p-3" rows={2} maxLength={4000} value={question} onChange={e=>setQuestion(e.target.value)} required /></label>
-      <fieldset disabled={busy}><legend className="mb-2 font-semibold">Compare adaptive NeuroRoute with</legend><div className="flex flex-wrap gap-4">
+      <SourceOptions source={source} setSource={setSource}/><fieldset disabled={busy}><legend className="mb-2 font-semibold">Compare adaptive NeuroRoute with</legend><div className="flex flex-wrap gap-4">
         {Object.keys(labels).filter(m=>m!=="adaptive").map(m=><label key={m}><input type="checkbox" checked={selected.includes(m)} onChange={e=>setSelected(e.target.checked ? [...selected,m] : selected.filter(s=>s!==m))}/> {labels[m]}</label>)}</div></fieldset>
       <button className="rounded bg-teal-800 px-4 py-2 text-white disabled:opacity-50" disabled={busy || !selected.length || !question.trim()}>{busy?"Running comparison…":"Run comparison"}</button>
     </form>
