@@ -34,7 +34,12 @@ class Store:
         with closing(sqlite3.connect(self.path)) as db:
             db.row_factory = sqlite3.Row
             return [dict(row) for row in db.execute(
-                "SELECT id,created,question,mode,status,elapsed_ms,cost_usd FROM requests ORDER BY rowid DESC LIMIT 50")]
+                """SELECT id, created, question, mode, status, elapsed_ms, cost_usd,
+                   json_extract(result, '$.plan.route') AS route,
+                   json_extract(result, '$.totals.provider_calls') AS provider_calls,
+                   json_extract(result, '$.answer_confidence') AS confidence,
+                   json_array_length(result, '$.escalations') AS escalations
+                   FROM requests ORDER BY rowid DESC LIMIT 50""")]
 
     def get(self, key):
         with closing(sqlite3.connect(self.path)) as db:

@@ -92,6 +92,16 @@ def create_app(model_path=MODEL_PATH, index_path=INDEX, retriever=None, provider
     def history():
         return service.state.store.recent()
 
+    @service.get("/system")
+    def system_info():
+        state = service.state
+        return {
+            "classifier_loaded": state.classifier is not None,
+            "index_loaded": state.retriever is not None,
+            "models": getattr(state.provider, "models", {}),
+            "settings": state.settings.model_dump(exclude={"rates"}),
+        }
+
     @service.get("/history/{key}", response_model=QueryResponse)
     def history_detail(key: UUID):
         item = service.state.store.get(key)
