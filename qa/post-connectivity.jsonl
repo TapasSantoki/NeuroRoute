@@ -1,0 +1,2 @@
+{"chain": [["ConnectTimeout", null], ["ConnectTimeout", null], ["TimeoutError", null]], "attempt": 1, "elapsed_ms": 8281}
+{"chain": [["ConnectTimeout", null], ["ConnectTimeout", null], ["TimeoutError", null]], "attempt": 2, "elapsed_ms": 8172}

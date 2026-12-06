@@ -210,3 +210,7 @@ The last three commands use the configured Groq account. Archive replay and the 
 ## 6 December 2026 · Final reliability review
 
 The release retained the approved nine-page frontend and froze inference at `reliability-v5.1`. The full regression suite passed 117 tests. Eight release probes included one provider connection failure. Historical benchmark data and the held-out split were preserved. [Review and retained attempts](qa/RELIABILITY.md)
+
+## 7 December 2026 · Targeted manual regressions
+
+SQLite confirmed both manual regressions under v5.1 with handbook/hybrid selected. Commit `d55bb5d` introduces `scoped-evidence-v6`. All 137 tests passed. The real Playground selected Direct for the Australia paraphrase, rejected the unrelated event before generation and preserved the Meridian deadline. A provider connection reset prevented the final Australia submission from returning an answer. The earlier successful browser submission and every failed live submission remain in the review. The full benchmark is on hold pending deployment of the new backend and stable provider connectivity. [Investigation and evidence](qa/RELIABILITY.md)

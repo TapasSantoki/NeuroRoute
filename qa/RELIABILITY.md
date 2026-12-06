@@ -1,5 +1,52 @@
 # Reliability review, 6 December 2026
 
+## Release decision, 7 December 2026
+
+**Hold the final 120-run benchmark pending a stable provider connection and a restart of the operator's backend on the current checkout.** Commit `d55bb5d` changes the policy from `reliability-v5.1` to `scoped-evidence-v6`. The targeted manual routing and entity failures passed on the new code. Model availability remained intermittent. The historical decision and traces below describe the prior release.
+
+### Incident reconstruction
+
+The frontend on port 3000 and the API on port 8000 both reported v5.1 before changes. The built Next.js rewrite points at loopback port 8000. OS process inspection identified frontend PID 16756 in the frontend directory and backend PID 29348 in the repository root. The latter was launched by the project's venv Python (PID 21428) as `-m uvicorn backend.app.main:app --port 8000`. Windows ran the child with its Python 3.12 base executable. A fresh import from this venv and working directory resolved main and policy to this checkout's `backend/app/`. The temporary server logged those module paths, the provider path and its executable at startup. The original interpreter does not expose its in-memory module table over HTTP.
+
+- Two saved handbook/hybrid Australia attempts, including `e56b3cb2-4b2c-49b9-ae15-f6d0a67bd7a4`, predicted Direct 0.2953, Lookup 0.2637 and Synthesis 0.4410. Neither the learned prediction nor the prefix-specific public-fact exception selected Direct. No selected passage approached the 0.30 evidence threshold. Prior geography probes tested only two recognized formulations.
+- Orion request `db707181-a7d5-43b7-b76a-fa1fc97f5bbb` retrieved REG-1 first in dense and BM25 rankings. The passage gave the right date for Meridian Build Weekend. The entity extractor missed a trailing name ending in “Hackathon”. The verifier confirmed the date, local validation accepted the citation and the unsupported attribution earned high confidence. Two preceding handbook attempts failed at the provider in approximately 16.7 s. Earlier upload-corpus attempts are distinguishable in SQLite. They do not explain the handbook failure.
+- Meridian request `51475314-44d5-4160-9889-8b74e12be7bb` also cited REG-1. All three handbook files identify Meridian Build Weekend. The user's Meridian Hackathon wording is a short event-name variant. The previous tests covered named summits and conferences, without the failing suffix, word order, paraphrase or positive alias control.
+
+### Corrections
+
+The planner recognizes the public relationship requested across question prefixes, preserves the classifier output, records `public_fact` and reports Direct complexity as low. Source-scoped language takes precedence. The trained classifier, 0.65 routing threshold and 0.30 evidence threshold are unchanged.
+
+Named-entity matching now runs against each passage. It considers the requested name before or after an attribute, source metadata, explicit names in sentences and the short “Hackathon” form of a scoped Build Weekend. The distinctive name must match. For registration deadlines it selects statements linking registration with a cutoff. Competing events and unrelated deadlines are excluded before drafting. The model and verifier receive the eligible excerpts. Local checks use eligible citation IDs and compare named calendar dates against the cited text. The trace retains the full retrieval results as well as the accepted citation excerpts. The benchmark collector now hashes the new grounding module.
+
+These English rules have limited vocabulary. Unrecognized relationships, complex negation, implicit antecedents and ambiguous aliases remain limitations. Neither the local checks nor the model verifier prove general entailment.
+
+### Verification
+
+| Submission | First API | First Playground | Final Playground |
+|---|---|---|---|
+| Australia paraphrase | Direct, 503 connection reset | Direct, low complexity, Canberra, 1 call | Direct, low complexity, 503 connection reset, 1 attempted call |
+| Orion Hackathon deadline | Abstained before generation | Same, 0 calls | Same, 0 calls |
+| Meridian Hackathon deadline | 18:00 IST on 10 January, REG-1 | Same, high confidence, 2 calls | Same, high confidence, 2 calls |
+| 12% of 250 | 30, 0 calls | Same | Same |
+
+All runs used Adaptive, Event handbook and hybrid retrieval. The browser explicitly selected both dropdowns, submitted via the real Playground, checked rendered output and compared the full API object with the SQLite row. The first matrix preceded two final guards for a single brand before “registration” and an unrelated submission date under a registration heading. The final browser pass tested the committed implementation. Every submitted result is retained. [API and first browser matrix](post-release.jsonl) · [Final browser matrix](post-browser-final.jsonl)
+
+Uploading a two-event Markdown file returned 201. Real hybrid search returned its chunk for the uploaded event. The live draft encountered a transport reset. The same query in the handbook stopped with zero provider calls. Removal succeeded. A deterministic API test additionally checked that only the matching deadline reached the provider and that the correct upload ID was cited. A real four-mode comparison returned and persisted all four unsupported-modality stops. Automated comparisons separately exercise generation, distinct control paths, usage and partial failures. [Integration records](post-integration.jsonl)
+
+The full suite passed **137 tests**, with one existing Starlette TestClient warning. An intermediate run had 134 passes and two failures. The positive alias case exposed inconsistent normalization of the canonical heading, and Windows supplied a more specific socket exception subclass than the test expected. Both were fixed. An initial browser selector timed out before submitting a query. The isolated production build initially failed because the staging directory lacked the Documents page's relative handbook path. Providing the normal directory layout and running from the frontend directory completed the build.
+
+### Transport diagnosis and process handoff
+
+IPv4 DNS resolved from the venv. Direct verified TLS and unauthenticated HTTPS controls timed out during connection setup. Two authenticated model-list probes at an eight-second timeout recorded HTTPX ConnectTimeout, httpcore ConnectTimeout and TimeoutError, with no HTTP response. Python reported no active proxy schemes, no proxy or CA environment overrides, certificate verification required and hostname checking enabled. Later successful model answers demonstrate functional authenticated HTTPS on some requests. [Bounded connectivity probes](post-connectivity.jsonl)
+
+Live generation failures exposed HTTPX ConnectError, an inner ConnectError, BrokenResourceError and Windows ConnectionResetError/OSError code 64. Recorded failures took 15.8–18.7 seconds. The original v5.1 traces discarded their underlying exception chains, so their precise cause is unrecoverable. These observations locate fresh failures in connection setup/transport; attribution to the provider, local network or an intermediary remains unproven.
+
+The adapter uses HTTPX directly. Each generation creates an async client, uses the remaining request deadline for HTTPX phase timeouts and wraps the complete exchange in an asyncio timeout. The configured request budget was 25 seconds. There is no Groq SDK or automatic application retry for transport/authentication errors. The single budgeted schema-validation retry and 429 Retry-After behavior are retained. Unknown usage and cost remain null on failed attempts. The change records exception classes and numeric OS codes without recording headers or upstream exception messages.
+
+Original processes on ports 3000 and 8000 remained running on v5.1. The temporary UI and API on ports 3198 and 8197 were stopped. Restart the operator-managed FastAPI process from the checkout before using the default Playground for v6. Confirm `/api/system` reports `scoped-evidence-v6`. The benchmark archive, grading data, UI, themes, models, dependencies and pre-existing untracked design directory were preserved.
+
+## Historical review of v5.1
+
 **Release decision.** Policy `reliability-v5.1` at commit `6360fa3` is ready for a separate, supervised four-mode benchmark. Public multi-user deployment remains blocked by shared unauthenticated data, resource isolation and unresolved package advisories. The 120-run collector was not invoked. Both historical benchmark directories and the evaluation dataset are unchanged. The classifier, thresholds, model IDs and price configuration were retained. No quality, savings or latency estimate from an earlier benchmark applies to this policy.
 
 ## Failures and changes

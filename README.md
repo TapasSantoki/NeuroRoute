@@ -219,4 +219,4 @@ Each release has one paired run on a shared machine and one blinded grading pass
 
 ## Current reliability release
 
-The active policy is `reliability-v5.1`. Rebuild the local handbook index with `python -m scripts.build_index --offline` to include document scope. The reliability report includes the frozen-policy Groq attempts, failure cases, browser checks and deployment limitations. A separate four-mode benchmark is pending. [Reliability review](qa/RELIABILITY.md)
+The checkout uses `scoped-evidence-v6`. Restart FastAPI after updating and check the policy version at `/api/system` through the Playground host. The release corrects the Australia paraphrase and wrong-event deadline, and records sanitized provider transport failures. All 137 automated tests passed. Intermittent live connection resets remain a reason to defer the 120-run benchmark. [Investigation and exact browser results](qa/RELIABILITY.md)
