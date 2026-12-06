@@ -25,13 +25,14 @@ def read_sections(directory: Path) -> list[Citation]:
     seen = set()
     for path in sorted(directory.glob("*.md")):
         parts = re.split(r"^## ", path.read_text(encoding="utf-8"), flags=re.MULTILINE)
+        scope = next((line[2:].strip() for line in parts[0].splitlines() if line.startswith("# ")), None)
         for section in parts[1:]:
             heading, _, body = section.partition("\n")
             section_id, _, title = heading.partition(" ")
             if not title or not body.strip() or section_id in seen:
                 raise ValueError(f"Empty or duplicate section in {path.name}: {heading}")
             seen.add(section_id)
-            passages.append(Citation(document=path.name, section_id=section_id, title=title, text=body.strip()))
+            passages.append(Citation(document=path.name, source_scope=scope, section_id=section_id, title=title, text=body.strip()))
     if not passages:
         raise ValueError("No handbook sections found")
     return passages
@@ -77,6 +78,14 @@ class Retriever:
             self.version = str(saved["corpus_sha256"])
             self.index = faiss.deserialize_index(saved["index"])
             self.passages = [Citation(**row) for row in json.loads(str(saved["sections"]))]
+        if path == INDEX and any(p.source_scope is None for p in self.passages):
+            # Earlier handbook indexes predate document scope. Enrich only an
+            # exact match to the on-disk sections and version the resulting view.
+            current = read_sections(HANDBOOK)
+            if [p.model_copy(update={"source_scope": None}) for p in current] == self.passages:
+                self.passages = current
+                sections = json.dumps([p.model_dump() for p in current], ensure_ascii=False)
+                self.version = hashlib.sha256(sections.encode()).hexdigest()
         self.encoder = encoder
 
     def for_request(self, corpus, strategy, library, depth, constant):

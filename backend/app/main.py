@@ -43,7 +43,7 @@ def create_app(model_path=MODEL_PATH, index_path=INDEX, retriever=None, provider
         start = perf_counter()
         prediction = classify(service.state.classifier, request.question)
         classified = perf_counter()
-        plan = plan_query(request.question, prediction, request.mode, service.state.settings)
+        plan = plan_query(request.question, prediction, request.mode, service.state.settings, request.corpus)
         planned = perf_counter()
         trace = [
             TraceStep(sequence=1, component="classifier", model="tfidf-logreg-v1",
@@ -73,7 +73,10 @@ def create_app(model_path=MODEL_PATH, index_path=INDEX, retriever=None, provider
     @service.post("/query", response_model=QueryResponse)
     def query(request: QueryRequest, response: Response, run: bool = False):
         result = run_query(request, run)
-        if result.status == "error":
+        if result.retry_after_seconds is not None:
+            response.status_code = 429
+            response.headers["Retry-After"] = str(result.retry_after_seconds)
+        elif result.status == "error":
             response.status_code = 503
         return result
 

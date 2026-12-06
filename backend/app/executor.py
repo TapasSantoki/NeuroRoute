@@ -1,11 +1,13 @@
+import json
+from collections import deque
 from time import perf_counter
 
 from pydantic import ValidationError
 
 from .calculator import calculate
 from .accounting import reserve_charge, summarize
-from .policy import budget_stop, confidence, next_steps
-from .provider import ProviderError, messages_for, output_format
+from .policy import adequate, budget_stop, confidence, missing_named_subject, next_steps
+from .provider import RateLimitError, StructuredOutputError, ProviderError, messages_for, output_format
 from .schemas import GroundedDraft, TraceStep, Verdict
 
 
@@ -59,10 +61,14 @@ def execute(question, result, retriever, provider, settings, start):
     candidate = None
     candidate_error = None
     spent = 0.0
+    format_retry_used = False
     while steps:
         verdict = None
         valid_verdict = False
-        for operation in steps:
+        queue = deque(steps)
+        retry = False
+        while queue:
+            operation = queue.popleft()
             remaining = deadline - perf_counter()
             if remaining <= 0:
                 stop(result, "deadline_exceeded")
@@ -80,7 +86,12 @@ def execute(question, result, retriever, provider, settings, start):
                     return
                 prior = candidate.model_dump() if candidate else draft
                 messages = messages_for(question, result.evidence, operation, prior, feedback)
-                reserve = reserve_charge(messages, rate, settings.max_output, output_format(messages, operation))
+                response_format = output_format(messages, operation)
+                if retry:
+                    schema = response_format["json_schema"]["schema"]
+                    messages[0]["content"] += " Return a JSON object matching this schema: " + json.dumps(schema)
+                    response_format = {"type": "json_object"}
+                reserve = reserve_charge(messages, rate, settings.max_output, response_format)
                 reason = budget_stop(result.totals.provider_calls, settings.max_calls,
                                      settings.max_usd - spent, reserve, remaining)
                 if reason:
@@ -96,7 +107,9 @@ def execute(question, result, retriever, provider, settings, start):
                     result.evidence = retriever.search(question)
                 else:
                     result.totals.provider_calls += 1
-                    reply = provider.complete(messages, tier, operation, remaining, settings.max_output)
+                    options = {"json_object": True} if retry else {}
+                    reply = provider.complete(messages, tier, operation, remaining, settings.max_output, **options)
+                    retry = False
                     trace.completion = reply.text
                     trace.input_tokens, trace.output_tokens = reply.input_tokens, reply.output_tokens
                     if None not in (reply.input_tokens, reply.output_tokens):
@@ -124,9 +137,25 @@ def execute(question, result, retriever, provider, settings, start):
                         except ValidationError:
                             candidate_error = "malformed_draft"
                         trace.validation = candidate_error
+            except StructuredOutputError as exc:
+                trace.status = "failed"
+                trace.validation = "structured_output_rejected"
+                spent += reserve
+                if format_retry_used or not response_format:
+                    stop(result, "execution_failed", "error", str(exc))
+                    return
+                format_retry_used = retry = True
+                queue.appendleft(operation)
+                result.signals.append("retry_structured_output")
+                continue
+            except RateLimitError as exc:
+                trace.status = "failed"
+                result.retry_after_seconds = exc.seconds
+                stop(result, "rate_limited", "error", str(exc))
+                return
             except TimeoutError:
                 trace.status = "failed"
-                stop(result, "deadline_exceeded")
+                stop(result, "deadline_exceeded", message="The provider did not respond within the request deadline.")
                 return
             except Exception as exc:
                 trace.status = "failed"
@@ -139,18 +168,25 @@ def execute(question, result, retriever, provider, settings, start):
             if perf_counter() >= deadline:
                 stop(result, "deadline_exceeded")
                 return
-            if local and result.mode == "adaptive" and not adequate(result.evidence, settings):
+            if local and result.mode == "adaptive" and not adequate(result.evidence, settings.evidence_threshold):
                 stop(result, "insufficient_evidence", "clarification", "Please provide a relevant source passage.")
+                return
+            if local and result.mode == "adaptive" and missing_named_subject(question, result.evidence):
+                stop(result, "subject_absent", message="The retrieved sources do not identify the named subject.")
                 return
 
         band, reason, citations = confidence(draft, result.evidence, bool(result.evidence), verdict,
-                                            candidate.evidence_ids if candidate else [], question)
+                                            candidate.evidence_ids if candidate else [], question, settings.evidence_threshold)
         if candidate_error:
             band, reason, citations = "low", candidate_error, []
-        if result.plan.route != "direct" and not adequate(result.evidence, settings):
+        if result.plan.route != "direct" and not adequate(result.evidence, settings.evidence_threshold):
             band, reason = "low", "insufficient_evidence"
         result.signals.append(reason)
         result.trace[-1].validation = reason
+        if (operation == "small_cited_answer" and candidate and candidate.status == "insufficient_evidence"
+                and not candidate.evidence_ids and not candidate.answer.strip()):
+            stop(result, "insufficient_evidence")
+            return
         if (candidate and candidate.status == "insufficient_evidence" and not candidate.evidence_ids
                 and valid_verdict and not verdict.supported and not verdict.evidence_ids):
             stop(result, "insufficient_evidence")
@@ -173,7 +209,3 @@ def execute(question, result, retriever, provider, settings, start):
             submitted = candidate.evidence_ids if candidate else []
             feedback += f". Submitted {submitted}. Allowed IDs: {[p.section_id for p in result.evidence]}."
         result.escalations.append(f"{reason}: {' -> '.join(steps)}")
-
-
-def adequate(evidence, settings):
-    return any(p.similarity is not None and p.similarity >= settings.evidence_threshold for p in evidence)

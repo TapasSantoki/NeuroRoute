@@ -107,3 +107,86 @@ def test_clarification_without_provider(client, question, reason):
 
 def test_photo_id_question_is_text(client):
     assert run(client, "Where do I show my photo ID?")["stop_reason"] != "text_required"
+
+
+@pytest.mark.parametrize("question", ["What is the capital of Peru?", "Name the capital city of Peru."])
+def test_uncertain_public_fact_skips_handbook(client, question):
+    body = run(client, question)
+    assert body["plan"]["reason"] == "public_fact"
+    assert body["prediction"]["probability"] < .65
+    assert body["totals"]["provider_calls"] == 1 and not body["evidence"]
+
+
+@pytest.mark.parametrize("name", ["Juniper Conference", "juniper conference"])
+def test_wrong_event_with_high_similarity_stops_before_generation(client, name):
+    body = run(client, f"When does {name} registration close?")
+    assert body["evidence"] and body["stop_reason"] == "subject_absent"
+    assert body["totals"]["provider_calls"] == 0 and not body["answer"]
+
+
+def test_direct_negation_and_followup_do_not_erase_an_answer():
+    assert confidence("An insulator does not provide a conductive path.", [], False)[0] == "medium"
+    assert confidence("Could you clarify the date?", [], False)[0] == "low"
+
+
+def test_uncited_neighbour_cannot_supply_confidence():
+    weak = passage().model_copy(update={"section_id": "ABC-8", "similarity": .01})
+    assert confidence("March", [passage(), weak], True, evidence_ids=["ABC-8"])[1] == "weak_cited_evidence"
+    assert confidence("March 【ABC-8】", [passage()], True, evidence_ids=["ABC-7"])[1] == "unknown_citation_ids"
+
+
+@pytest.mark.parametrize("allowance,expected", [(1, "call_limit"), (2, "answer_complete")])
+def test_structured_recovery_uses_same_budget(client, monkeypatch, allowance, expected):
+    from backend.app.provider import StructuredOutputError
+    def reply(messages, tier, step, timeout, max_tokens, *, json_object=False):
+        if not json_object:
+            raise StructuredOutputError("Rejected")
+        assert "JSON object matching this schema" in messages[0]["content"]
+        return Completion(grounded("10 January", "REG-1"), 20, 4)
+    monkeypatch.setattr(client.app.state.provider, "complete", reply)
+    monkeypatch.setattr(client.app.state.settings, "max_calls", allowance)
+    body = run(client)
+    assert body["stop_reason"] == expected
+    assert body["totals"]["provider_calls"] == allowance
+    assert body["totals"]["cost_usd"] is None
+    assert body["trace"][3]["validation"] == "structured_output_rejected"
+
+
+def test_rate_limit_reaches_http_and_history(client, monkeypatch):
+    from backend.app.provider import RateLimitError
+    def throttled(*args):
+        raise RateLimitError("1.7")
+    monkeypatch.setattr(client.app.state.provider, "complete", throttled)
+    response = client.post("/query?run=true", json={"question": "Define sodium."})
+    assert response.status_code == 429 and response.headers["Retry-After"] == "2"
+    body = response.json()
+    assert body["stop_reason"] == "rate_limited"
+    assert client.get("/history/" + body["request_id"]).json() == body
+
+
+def test_schema_rejection_from_http_preserves_local_validation(client, monkeypatch):
+    import httpx
+    from backend.app.provider import GroqProvider
+    provider = GroqProvider()
+    provider.key = "fixture"
+    provider.models = client.app.state.provider.models
+    seen = []
+    async def post(payload, timeout):
+        seen.append(payload["response_format"]["type"])
+        if len(seen) == 1:
+            httpx.Response(400, json={"error": {"code": "json_validate_failed"}},
+                           request=httpx.Request("POST", "https://example.invalid")).raise_for_status()
+        return {"choices": [{"message": {"content": grounded("Fixture", "UNKNOWN-8")}}]}
+    monkeypatch.setattr(provider, "_post", post)
+    monkeypatch.setattr(client.app.state.provider, "complete", provider.complete)
+    monkeypatch.setattr(client.app.state.settings, "max_calls", 2)
+    body = run(client)
+    assert seen == ["json_schema", "json_object"]
+    assert body["answer"] is None and "unknown_citation_ids" in body["signals"]
+
+
+def test_document_scoped_acronym_uses_selected_corpus(client):
+    question = "What does ID stand for in the uploaded document?"
+    body = client.post("/query?run=true", json={"question": question, "corpus": "uploads"}).json()
+    assert body["plan"]["decisions"]["needs_retrieval"]
+    assert body["answer"] is None and not body["evidence"]

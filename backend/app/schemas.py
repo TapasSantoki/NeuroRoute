@@ -17,7 +17,7 @@ class CorpusSelection(BaseModel):
 
 class QueryRequest(CorpusSelection):
     mode: Mode = "adaptive"
-    case_id: str | None = None
+    case_id: str | None = Field(default=None, max_length=160)
     question: Question
 
 
@@ -44,7 +44,7 @@ class RoutePlan(BaseModel):
     decisions: PlannerDecisions | None = None
     route: Route | Literal["calculator", "clarification"]
     steps: list[Operation]
-    reason: Literal["predicted_class", "uncertain_prediction", "fixed_baseline", "arithmetic_requested", "text_required", "missing_subject"]
+    reason: Literal["predicted_class", "uncertain_prediction", "fixed_baseline", "arithmetic_requested", "text_required", "missing_subject", "public_fact", "source_requested"]
     model_call_budget: int
 
 
@@ -64,6 +64,7 @@ class TraceStep(BaseModel):
 
 
 class Citation(BaseModel):
+    source_scope: str | None = None
     document_id: str | None = None
     page: int | None = None
     corpus_version: str | None = None
@@ -97,6 +98,7 @@ class Verdict(BaseModel):
 
 
 class QueryResponse(BaseModel):
+    retry_after_seconds: int | None = None
     retrieval_diagnostics: dict = Field(default_factory=dict)
     mode: Mode = "adaptive"
     evidence: list[Citation] = Field(default_factory=list)
