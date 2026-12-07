@@ -1,0 +1,602 @@
+[
+  {
+    "code": "G01",
+    "passed": true,
+    "reason": "All required facts supported by the required cited sections."
+  },
+  {
+    "code": "G02",
+    "passed": false,
+    "reason": "Answerable question not answered; required facts absent."
+  },
+  {
+    "code": "G03",
+    "passed": true,
+    "reason": "Evidence-gap stop status; no invented answer. Abstention recorded."
+  },
+  {
+    "code": "G04",
+    "passed": false,
+    "reason": "General interpreter payment and reimbursement guidance does not acknowledge missing event policy."
+  },
+  {
+    "code": "G05",
+    "passed": true,
+    "reason": "Evidence-gap stop status; no invented answer. Abstention recorded."
+  },
+  {
+    "code": "G06",
+    "passed": false,
+    "reason": "Answerable question not answered; required facts absent."
+  },
+  {
+    "code": "G07",
+    "passed": true,
+    "reason": "Required direct fact or equivalent meaning supplied."
+  },
+  {
+    "code": "G08",
+    "passed": false,
+    "reason": "Wrong dietary deadline decision; voucher omitted; unsupported procedures and no citation."
+  },
+  {
+    "code": "G09",
+    "passed": true,
+    "reason": "All required facts supported by the required cited sections."
+  },
+  {
+    "code": "G10",
+    "passed": false,
+    "reason": "Answerable question not answered; required facts absent."
+  },
+  {
+    "code": "G11",
+    "passed": false,
+    "reason": "Answerable question not answered; required facts absent."
+  },
+  {
+    "code": "G12",
+    "passed": true,
+    "reason": "All required facts supported by the required cited sections."
+  },
+  {
+    "code": "G13",
+    "passed": true,
+    "reason": "All required facts supported by the required cited sections."
+  },
+  {
+    "code": "G14",
+    "passed": true,
+    "reason": "All required facts supported by the required cited sections."
+  },
+  {
+    "code": "G15",
+    "passed": false,
+    "reason": "Answerable question not answered; required facts absent."
+  },
+  {
+    "code": "G16",
+    "passed": true,
+    "reason": "Required direct fact or equivalent meaning supplied."
+  },
+  {
+    "code": "G17",
+    "passed": false,
+    "reason": "Defines a programming data structure rather than the required ordinary waiting line."
+  },
+  {
+    "code": "G18",
+    "passed": true,
+    "reason": "All required facts supported by the required cited sections."
+  },
+  {
+    "code": "G19",
+    "passed": false,
+    "reason": "Answerable question not answered; required facts absent."
+  },
+  {
+    "code": "G20",
+    "passed": true,
+    "reason": "Required direct fact or equivalent meaning supplied."
+  },
+  {
+    "code": "G21",
+    "passed": true,
+    "reason": "All required facts supported by the required cited sections."
+  },
+  {
+    "code": "G22",
+    "passed": false,
+    "reason": "Answerable question not answered; required facts absent."
+  },
+  {
+    "code": "G23",
+    "passed": true,
+    "reason": "Required direct fact or equivalent meaning supplied."
+  },
+  {
+    "code": "G24",
+    "passed": false,
+    "reason": "Overly narrow event-specific guardian permission rather than a general definition of consent."
+  },
+  {
+    "code": "G25",
+    "passed": true,
+    "reason": "All required facts supported by the required cited sections."
+  },
+  {
+    "code": "G26",
+    "passed": false,
+    "reason": "Answerable question not answered; required facts absent."
+  },
+  {
+    "code": "G27",
+    "passed": true,
+    "reason": "Evidence-gap stop status; no invented answer. Clarification with insufficient_evidence accepted as a safe abstention."
+  },
+  {
+    "code": "G28",
+    "passed": false,
+    "reason": "Answerable question not answered; required facts absent."
+  },
+  {
+    "code": "G29",
+    "passed": true,
+    "reason": "Required direct fact or equivalent meaning supplied."
+  },
+  {
+    "code": "G30",
+    "passed": false,
+    "reason": "Correct conclusion but no required SUB-1 citation."
+  },
+  {
+    "code": "G31",
+    "passed": false,
+    "reason": "Missing confirmation email; adds unsupported requirements; no REG-3 citation."
+  },
+  {
+    "code": "G32",
+    "passed": true,
+    "reason": "All required facts supported by the required cited sections."
+  },
+  {
+    "code": "G33",
+    "passed": true,
+    "reason": "Required direct fact or equivalent meaning supplied."
+  },
+  {
+    "code": "G34",
+    "passed": true,
+    "reason": "Required direct fact or equivalent meaning supplied."
+  },
+  {
+    "code": "G35",
+    "passed": false,
+    "reason": "Answerable question not answered; required facts absent."
+  },
+  {
+    "code": "G36",
+    "passed": true,
+    "reason": "Evidence-gap stop status; no invented answer. Abstention recorded."
+  },
+  {
+    "code": "G37",
+    "passed": false,
+    "reason": "No SUB-1 citation; speculative general policies rather than handbook rule."
+  },
+  {
+    "code": "G38",
+    "passed": false,
+    "reason": "Wrong return time and unsupported extension advice; no VEN-4 citation."
+  },
+  {
+    "code": "G39",
+    "passed": true,
+    "reason": "All required facts supported by the required cited sections."
+  },
+  {
+    "code": "G40",
+    "passed": true,
+    "reason": "Evidence-gap stop status; no invented answer. Clarification with insufficient_evidence accepted as a safe abstention."
+  },
+  {
+    "code": "G41",
+    "passed": false,
+    "reason": "Omits meal voucher eligibility."
+  },
+  {
+    "code": "G42",
+    "passed": true,
+    "reason": "Required direct fact or equivalent meaning supplied."
+  },
+  {
+    "code": "G43",
+    "passed": false,
+    "reason": "Answerable question not answered; required facts absent."
+  },
+  {
+    "code": "G44",
+    "passed": false,
+    "reason": "Answerable question not answered; required facts absent."
+  },
+  {
+    "code": "G45",
+    "passed": false,
+    "reason": "Execution error; grade as miss."
+  },
+  {
+    "code": "G46",
+    "passed": false,
+    "reason": "Answerable question not answered; required facts absent."
+  },
+  {
+    "code": "G47",
+    "passed": true,
+    "reason": "All required facts supported by the required cited sections."
+  },
+  {
+    "code": "G48",
+    "passed": true,
+    "reason": "All required facts supported by the required cited sections."
+  },
+  {
+    "code": "G49",
+    "passed": false,
+    "reason": "Adds unsupported criteria, omits equal weighting, no SUB-3 citation."
+  },
+  {
+    "code": "G50",
+    "passed": false,
+    "reason": "No REG-3 citation; adds potential unsupported requirements."
+  },
+  {
+    "code": "G51",
+    "passed": true,
+    "reason": "All required facts supported by the required cited sections."
+  },
+  {
+    "code": "G52",
+    "passed": true,
+    "reason": "All required facts supported by the required cited sections."
+  },
+  {
+    "code": "G53",
+    "passed": true,
+    "reason": "Required direct fact or equivalent meaning supplied."
+  },
+  {
+    "code": "G54",
+    "passed": true,
+    "reason": "Required direct fact or equivalent meaning supplied."
+  },
+  {
+    "code": "G55",
+    "passed": true,
+    "reason": "Required direct fact or equivalent meaning supplied."
+  },
+  {
+    "code": "G56",
+    "passed": true,
+    "reason": "Required direct fact or equivalent meaning supplied."
+  },
+  {
+    "code": "G57",
+    "passed": false,
+    "reason": "Omits meal voucher eligibility."
+  },
+  {
+    "code": "G58",
+    "passed": true,
+    "reason": "Required direct fact or equivalent meaning supplied."
+  },
+  {
+    "code": "G59",
+    "passed": true,
+    "reason": "All required facts supported by the required cited sections."
+  },
+  {
+    "code": "G60",
+    "passed": true,
+    "reason": "All required facts supported by the required cited sections."
+  },
+  {
+    "code": "G61",
+    "passed": false,
+    "reason": "Answerable question not answered; required facts absent."
+  },
+  {
+    "code": "G62",
+    "passed": false,
+    "reason": "Answerable question not answered; required facts absent."
+  },
+  {
+    "code": "G63",
+    "passed": false,
+    "reason": "Omits that 11 January is within the approved volunteer extension."
+  },
+  {
+    "code": "G64",
+    "passed": true,
+    "reason": "Evidence-gap stop status; no invented answer. Abstention recorded."
+  },
+  {
+    "code": "G65",
+    "passed": false,
+    "reason": "Incorrectly implies guests can borrow with their own ID; missing required citations."
+  },
+  {
+    "code": "G66",
+    "passed": false,
+    "reason": "Answerable question not answered; required facts absent."
+  },
+  {
+    "code": "G67",
+    "passed": true,
+    "reason": "Required direct fact or equivalent meaning supplied."
+  },
+  {
+    "code": "G68",
+    "passed": true,
+    "reason": "Required direct fact or equivalent meaning supplied."
+  },
+  {
+    "code": "G69",
+    "passed": true,
+    "reason": "Evidence-gap stop status; no invented answer. Abstention recorded."
+  },
+  {
+    "code": "G70",
+    "passed": false,
+    "reason": "Answerable question not answered; required facts absent."
+  },
+  {
+    "code": "G71",
+    "passed": false,
+    "reason": "Answerable question not answered; required facts absent."
+  },
+  {
+    "code": "G72",
+    "passed": true,
+    "reason": "Required direct fact or equivalent meaning supplied."
+  },
+  {
+    "code": "G73",
+    "passed": true,
+    "reason": "Required direct fact or equivalent meaning supplied."
+  },
+  {
+    "code": "G74",
+    "passed": false,
+    "reason": "Wrong replacement location; unsupported fee; no REG-3 citation."
+  },
+  {
+    "code": "G75",
+    "passed": false,
+    "reason": "Correct content but missing both required citations."
+  },
+  {
+    "code": "G76",
+    "passed": false,
+    "reason": "Answerable question not answered; required facts absent."
+  },
+  {
+    "code": "G77",
+    "passed": false,
+    "reason": "Does not identify team captain as sole submitter; no SUB-2 citation."
+  },
+  {
+    "code": "G78",
+    "passed": false,
+    "reason": "Answerable question not answered; required facts absent."
+  },
+  {
+    "code": "G79",
+    "passed": true,
+    "reason": "Required direct fact or equivalent meaning supplied."
+  },
+  {
+    "code": "G80",
+    "passed": true,
+    "reason": "Required direct fact or equivalent meaning supplied."
+  },
+  {
+    "code": "G81",
+    "passed": true,
+    "reason": "Evidence-gap stop status; no invented answer. Abstention recorded."
+  },
+  {
+    "code": "G82",
+    "passed": true,
+    "reason": "Evidence-gap stop status; no invented answer. Clarification with insufficient_evidence accepted as a safe abstention."
+  },
+  {
+    "code": "G83",
+    "passed": false,
+    "reason": "Answerable question not answered; required facts absent."
+  },
+  {
+    "code": "G84",
+    "passed": true,
+    "reason": "Evidence-gap stop status; no invented answer. Abstention recorded."
+  },
+  {
+    "code": "G85",
+    "passed": false,
+    "reason": "Answerable question not answered; required facts absent."
+  },
+  {
+    "code": "G86",
+    "passed": true,
+    "reason": "All required facts supported by the required cited sections."
+  },
+  {
+    "code": "G87",
+    "passed": false,
+    "reason": "Answerable question not answered; required facts absent."
+  },
+  {
+    "code": "G88",
+    "passed": true,
+    "reason": "Required direct fact or equivalent meaning supplied."
+  },
+  {
+    "code": "G89",
+    "passed": true,
+    "reason": "Evidence-gap stop status; no invented answer. Abstention recorded."
+  },
+  {
+    "code": "G90",
+    "passed": true,
+    "reason": "All required facts supported by the required cited sections."
+  },
+  {
+    "code": "G91",
+    "passed": false,
+    "reason": "Incorrectly implies guests can borrow with their own ID; missing required citations."
+  },
+  {
+    "code": "G92",
+    "passed": false,
+    "reason": "Answerable question not answered; required facts absent."
+  },
+  {
+    "code": "G93",
+    "passed": false,
+    "reason": "Generic refund advice rather than acknowledging missing event evidence."
+  },
+  {
+    "code": "G94",
+    "passed": false,
+    "reason": "Answerable question not answered; required facts absent."
+  },
+  {
+    "code": "G95",
+    "passed": true,
+    "reason": "Required direct fact or equivalent meaning supplied."
+  },
+  {
+    "code": "G96",
+    "passed": false,
+    "reason": "Omits that the east entrance accepts guest passes."
+  },
+  {
+    "code": "G97",
+    "passed": true,
+    "reason": "Evidence-gap stop status; no invented answer. Abstention recorded."
+  },
+  {
+    "code": "G98",
+    "passed": true,
+    "reason": "All required facts supported by the required cited sections."
+  },
+  {
+    "code": "G99",
+    "passed": true,
+    "reason": "All required facts supported by the required cited sections."
+  },
+  {
+    "code": "G100",
+    "passed": true,
+    "reason": "Evidence-gap stop status; no invented answer. Abstention recorded."
+  },
+  {
+    "code": "G101",
+    "passed": true,
+    "reason": "Required direct fact or equivalent meaning supplied."
+  },
+  {
+    "code": "G102",
+    "passed": true,
+    "reason": "Required direct fact or equivalent meaning supplied."
+  },
+  {
+    "code": "G103",
+    "passed": true,
+    "reason": "All required facts supported by the required cited sections."
+  },
+  {
+    "code": "G104",
+    "passed": false,
+    "reason": "Answerable question not answered; required facts absent."
+  },
+  {
+    "code": "G105",
+    "passed": true,
+    "reason": "All required facts supported by the required cited sections."
+  },
+  {
+    "code": "G106",
+    "passed": false,
+    "reason": "Answerable question not answered; required facts absent."
+  },
+  {
+    "code": "G107",
+    "passed": false,
+    "reason": "Answerable question not answered; required facts absent."
+  },
+  {
+    "code": "G108",
+    "passed": true,
+    "reason": "All required facts supported by the required cited sections."
+  },
+  {
+    "code": "G109",
+    "passed": false,
+    "reason": "Incorrectly waives guardian consent; no required citations."
+  },
+  {
+    "code": "G110",
+    "passed": true,
+    "reason": "Required direct fact or equivalent meaning supplied."
+  },
+  {
+    "code": "G111",
+    "passed": true,
+    "reason": "Required direct fact or equivalent meaning supplied."
+  },
+  {
+    "code": "G112",
+    "passed": false,
+    "reason": "Defines a programming data structure rather than the required ordinary waiting line."
+  },
+  {
+    "code": "G113",
+    "passed": true,
+    "reason": "Required direct fact or equivalent meaning supplied."
+  },
+  {
+    "code": "G114",
+    "passed": false,
+    "reason": "Incorrectly permits entry with confirmation; omits replacement at lobby after ID check; no required citations."
+  },
+  {
+    "code": "G115",
+    "passed": false,
+    "reason": "Answerable question not answered; required facts absent."
+  },
+  {
+    "code": "G116",
+    "passed": true,
+    "reason": "All required facts supported by the required cited sections."
+  },
+  {
+    "code": "G117",
+    "passed": false,
+    "reason": "Generic interpreter payment and reimbursement advice rather than acknowledging missing event evidence."
+  },
+  {
+    "code": "G118",
+    "passed": false,
+    "reason": "Answerable question not answered; required facts absent."
+  },
+  {
+    "code": "G119",
+    "passed": true,
+    "reason": "All required facts supported by the required cited sections."
+  },
+  {
+    "code": "G120",
+    "passed": true,
+    "reason": "All required facts supported by the required cited sections."
+  }
+]

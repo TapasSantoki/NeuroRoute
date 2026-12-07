@@ -2,7 +2,7 @@
 
 ## Release decision, 7 December 2026
 
-**The collector reliability correction is implemented and verified. Do not start the final 120-run benchmark until separately approved by the operator.** The operator restarted the backend on the current checkout, and six sequential authenticated provider probes succeeded. These short probes do not rule out intermittent connectivity. Commit `d55bb5d` changes the policy from `reliability-v5.1` to `scoped-evidence-v6`. The historical decision and traces below describe the prior release.
+**The collector reliability correction is implemented and verified.** At this preflight stage, the final 120-run benchmark awaited separate operator approval. The operator restarted the backend on the current checkout, and six sequential authenticated provider probes succeeded. These short probes do not rule out intermittent connectivity. The operator later approved and completed the benchmark once; the results are recorded below. Commit `d55bb5d` changes the policy from `reliability-v5.1` to `scoped-evidence-v6`. The historical decision and traces below describe the prior release.
 
 ## Final benchmark readiness preflight · 7 December 2026
 
@@ -35,6 +35,23 @@ The collector creates its requested output directory with `exist_ok=False`, so i
 The approved correction adds `execution-ledger.json`, with one unique entry per planned case/mode pair and status, timestamps, HTTP status, request ID, raw-recorded flag and sanitized diagnostic. The ledger is atomically persisted before dispatch and after every arm. Valid provider-error responses retain the existing raw-row format and are marked failed; unexpected application exceptions and malformed or invalid responses are recorded without exposing exception messages, and collection continues. Those invalid responses have no raw row, so the run is marked incomplete and blind/key files are not generated. KeyboardInterrupt marks the active arm interrupted and leaves later arms unattempted. An abrupt stop leaves the last persisted state, which may contain an in-progress arm; the report will not treat that run as complete. No automatic resume is attempted.
 
 The report generator now requires a complete, internally consistent ledger for new ledger-backed runs, in addition to the existing 120-pair, blind-grade and key checks. Historical reports without a ledger retain their existing contract. The collector still requires a new positional output directory; the bare `python -m scripts.evaluate` command does not start collection. Its four-second default pause and existing HTTP 429 Retry-After delay are unchanged. The live benchmark was not run and historical archives were not modified.
+
+### Final four-mode benchmark · scoped-evidence-v6
+
+The approved command ran once over the 30 frozen held-out cases. The ledger records 120 planned and attempted executions: 119 completed, one failed, zero interrupted and zero unattempted. All four modes attempted 30 cases. One adaptive synthesis execution failed after an upstream Groq HTTP 400; the raw response and failure category were retained, and blind grade G45 scored it as a miss.
+
+The independent blind grade file and audit agree on all 120 unique response codes in the blind packet: 65 rubric passes and 55 misses. The reporting step used `key.json` only to map already-assigned grades to case/mode pairs. It did not alter grades. The report separated execution status from rubric outcomes and included results by Direct general knowledge, Lookup, Synthesis, answerable handbook and unanswerable categories.
+
+| Mode | Completed / attempted | Passes | Mean / median / p95 latency | Calls | Tokens in / out | Full-run cost |
+|---|---:|---:|---:|---:|---:|---:|
+| Adaptive | 29 / 30 | 23/30 | 1.753 / 1.417 / 3.119 s | 37 | Unknown (15,938 / 3,566 known) | Unknown ($0.00543009 known subtotal) |
+| Always-small | 30 / 30 | 12/30 | 1.279 / 1.262 / 1.783 s | 30 | 3,589 / 1,629 | $0.00119657 |
+| Always-strong | 30 / 30 | 12/30 | 1.292 / 1.217 / 1.875 s | 30 | 3,589 / 2,420 | $0.00290257 |
+| Fixed grounded | 30 / 30 | 18/30 | 2.817 / 2.689 / 3.858 s | 61 | Unknown (33,066 / 6,116 known) | Unknown ($0.01137423 known subtotal) |
+
+Three executions have unknown input/output usage and complete cost: two adaptive and one fixed-grounded. Adaptive gained 11 passes over either model-only control and five over fixed grounded. Its median latency was 47.3% lower than fixed grounded but higher than either model-only mode; it used 24 fewer calls than fixed grounded and seven more than either model-only mode. Matched comparisons over 28 pairs with complete usage found adaptive cost +336.8% versus always-small, +82.9% versus always-strong and −52.7% versus fixed grounded. These are not full-run cost totals or general savings claims. The target was met on median latency against fixed grounded with the quality condition; full-run adaptive cost is unknown. A single run over 30 cases does not establish run-to-run variance or broader generalization.
+
+The generated archive is `benchmarks/scoped-evidence-v6-final/`, containing the manifest, ledger, raw responses, blind packet, key, supplied grades and audit, normalized grades and summary. The historical `meridian-v1` and `meridian-v2` archives were preserved. The Benchmarks page shows actual results for all four modes, explicit incomplete usage, separate completion and rubric quality, matched cost comparisons and question-category outcomes. Production browser checks verified light and dark themes, all 30 paired rows, trace replay, historical `meridian-v1` replay and 390-pixel width without horizontal overflow. No new provider requests were made during report generation or UI verification.
 
 ### Incident reconstruction
 

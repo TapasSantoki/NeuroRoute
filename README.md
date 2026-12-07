@@ -12,7 +12,7 @@ Open [Overview](http://127.0.0.1:3000/) and choose **Open playground** to run a 
 | Compare | Executes the same input in two to four modes, with side-by-side measurements and per-run traces. |
 | Documents | Shows the bundled handbook, indexes uploads and confirms removal from future searches. |
 | Analytics and Execution History | Read the latest 50 SQLite requests across all modes. Analytics filters that sample by mode. History opens the original saved response by request ID. |
-| Benchmarks | Replays graded questions from the published day3-v1 and grounded-v2 archives. Each archive carries its own policy label. |
+| Benchmarks | Shows the final scoped-evidence-v6 four-mode evaluation and replays its graded traces; the historical day3-v1 and grounded-v2 archives remain available. |
 | System Architecture and Settings | Explain service boundaries, show the running configuration and store browser preferences for theme, corpus and retrieval strategy. |
 
 Light is the initial appearance. Choose Dark or System in Settings, or switch directly with the shell toggle. Manrope and JetBrains Mono load locally. [Desktop screenshot](qa/workspace/overview-desktop.png) · [Mobile screenshot](qa/workspace/analytics-mobile-dark.png)
@@ -126,7 +126,7 @@ Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8000/compare -ContentType a
 
 Every held-out question runs once per mode. A single warmed service rotates the four-mode order by question, pauses between sequential requests and preserves failures. The baseline always requests retrieval, strong drafting and small verification before accepting or abstaining. All modes use identical prices, ceilings and prompts for shared operations. The grounded paths use the same corpus. The baseline’s grounding requirement disadvantages it on general-knowledge questions.
 
-The grading packet shuffles answers and hides mode labels. Review each against the frozen expected facts, passage IDs and expected abstentions. Accept equivalent wording. Count missing facts, insufficient citations, incorrect answers, erroneous abstentions and service errors as misses. The reviewed grades and mapping back to recorded requests are shareable. The benchmark’s relative change is (adaptive − baseline) / baseline. Latency is server inference before SQLite commit and HTTP serialization. p95 uses linear interpolation. Cost is estimated from provider-reported tokens and configured prices.
+The grading packet shuffles answers and hides mode labels. Review each against the frozen expected facts, passage IDs and expected abstentions. Accept equivalent wording. Count missing facts, insufficient citations, incorrect answers, erroneous abstentions and service errors as misses. The benchmark’s relative change is (adaptive − baseline) / baseline. Latency is server inference before SQLite commit and HTTP serialization. p95 uses linear interpolation. Cost is estimated from provider-reported tokens and configured prices.
 
 ```powershell
 # Recompute published metrics without making any API calls.
@@ -139,7 +139,7 @@ The grading packet shuffles answers and hides mode labels. Review each against t
 
 For a new run, grade only `blind.json`, producing `grades.json` keyed by blind code with a boolean `pass` and a short `reason`. Run `scripts.report` on that directory. New runs need 120 distinct rows (30 questions × four modes). The manifest declares the mode order. Historical two-mode runs retain their 60-row contract. New reports include adaptive percentage changes against each control. The original success target still refers to fixed grounded. Publish a reviewed run under `benchmarks/` to make it available to the dashboard. Raw runs inside `artifacts/` are Git-ignored.
 
-The collector also writes `execution-ledger.json` before dispatching requests and atomically updates it as each case/mode pair moves through `unattempted`, `in_progress`, `completed`, `failed` or `interrupted`. Valid provider-error responses remain in `raw.jsonl` and must be graded as misses. Unexpected application exceptions and malformed or invalid responses are recorded with sanitized diagnostics; collection continues, but these missing raw pairs make the run incomplete. KeyboardInterrupt records the current arm as interrupted and leaves later arms unattempted. An abrupt process stop leaves the last atomic ledger state (possibly `in_progress`) and never claims completion. No automatic resume is attempted. The collector creates a new output directory only; the four-second default pause remains in effect, and an HTTP 429 still extends the pause according to Retry-After. `scripts.report` refuses ledger-backed runs unless all planned pairs, raw responses, blind grades and key mappings match. It does not publish aggregate comparisons for incomplete runs.
+The collector also writes `execution-ledger.json` before dispatching requests and atomically updates it as each case/mode pair moves through `unattempted`, `in_progress`, `completed`, `failed` or `interrupted`. Valid provider-error responses remain in `raw.jsonl` and must be graded as misses. Unexpected application exceptions and malformed or invalid responses are recorded with sanitized diagnostics; collection continues, but these missing raw pairs make the run incomplete. KeyboardInterrupt records the current arm as interrupted and leaves later arms unattempted. An abrupt process stop leaves the last atomic ledger state (possibly `in_progress`) and never claims completion. No automatic resume is attempted. The collector creates a new output directory only; the four-second default pause remains in effect, and an HTTP 429 still extends the pause according to Retry-After. `scripts.report` refuses ledger-backed runs unless all planned pairs, raw responses, blind grades and key mappings match. Four-mode reports include execution completion separately from rubric quality, question-category results and matched complete-usage cost comparisons. Incomplete runs cannot produce aggregate comparisons.
 
 ## Live reliability checks
 
@@ -164,7 +164,36 @@ node frontend/check-benchmark.mjs
 
 The first browser script makes live calls. The second replays archived data. Both default to local Microsoft Edge. Set `EDGE_PATH` to another Chromium executable when needed. The full setup, scoring artifacts and measured results are intended for local review. See [progress](PROGRESS.md), [three-minute demo](DEMO.md) and [technical interview](INTERVIEW.md).
 
-## Current benchmark · meridian-v2
+## Final benchmark · scoped-evidence-v6
+
+The final four-mode run covers the frozen 30-case held-out split: 120 planned and attempted executions, with 119 completed and one failed. Independent blind grading used the frozen rubric without access to `key.json` or `raw.jsonl`. The supplied grades and audit contain the same 120 unique codes and decisions: **65 passes and 55 misses**. The failed adaptive synthesis execution, upstream Groq HTTP 400, was graded as a miss. See the [recomputable summary](benchmarks/scoped-evidence-v6-final/summary.json), [manifest](benchmarks/scoped-evidence-v6-final/manifest.json), [execution ledger](benchmarks/scoped-evidence-v6-final/execution-ledger.json), [blind packet](benchmarks/scoped-evidence-v6-final/blind.json), [grades](benchmarks/scoped-evidence-v6-final/grades.json), [grading audit](benchmarks/scoped-evidence-v6-final/blind_grading_audit.json), and [raw responses](benchmarks/scoped-evidence-v6-final/raw.jsonl).
+
+| Metric | Adaptive | Always small | Always strong | Fixed grounded |
+|---|---:|---:|---:|---:|
+| Execution completion | 29/30 (1 failed) | 30/30 | 30/30 | 30/30 |
+| Rubric passes | 23/30 (76.7%) | 12/30 (40.0%) | 12/30 (40.0%) | 18/30 (60.0%) |
+| Mean / median / p95 latency | 1.753 / 1.417 / 3.119 s | 1.279 / 1.262 / 1.783 s | 1.292 / 1.217 / 1.875 s | 2.817 / 2.689 / 3.858 s |
+| Provider calls | 37 | 30 | 30 | 61 |
+| Input / output tokens | Incomplete (15,938 / 3,566 known) | 3,589 / 1,629 | 3,589 / 2,420 | Incomplete (33,066 / 6,116 known) |
+| Estimated provider cost | Incomplete ($0.00543009 known subtotal) | $0.00119657 | $0.00290257 | Incomplete ($0.01137423 known subtotal) |
+| Provider failures | 1 | 0 | 0 | 0 |
+| Executions with unknown usage | 2 | 0 | 0 | 1 |
+| Correct unanswerable abstentions | 4/4 | 3/4 | 2/4 | 4/4 |
+| Incorrect answerable abstentions | 0 | 9 | 9 | 10 |
+
+| Quality category | Adaptive | Always small | Always strong | Fixed grounded |
+|---|---:|---:|---:|---:|
+| Direct general knowledge | 7/10 | 9/10 | 10/10 | 0/10 |
+| Lookup | 10/10 | 2/10 | 2/10 | 10/10 |
+| Synthesis | 6/10 | 1/10 | 0/10 | 8/10 |
+| Answerable handbook | 12/16 | 0/16 | 0/16 | 14/16 |
+| Unanswerable | 4/4 | 3/4 | 2/4 | 4/4 |
+
+Adaptive gained 11 passes (+36.7 percentage points) over each model-only control and five (+16.7 points) over fixed grounded. It was slower than both model-only controls (mean latency +37.0% versus always-small and +35.6% versus always-strong), but faster than fixed grounded (mean −37.8%, median −47.3%, p95 −19.1%) and used 24 fewer calls than fixed grounded. On 28 paired questions with complete usage, adaptive's measured cost was 336.8% above always-small and 82.9% above always-strong, but 52.7% below fixed grounded. These are matched-subset results, not full-run totals.
+
+Three executions have unknown input/output usage and complete cost: two adaptive and one fixed-grounded. The known cost subtotals above are not complete-run costs. The target was met against fixed grounded on the measured median-latency criterion and quality condition; this does not establish a cost saving. Each mode is represented by one run over 30 cases, so the results do not estimate run-to-run variance or broader generalization. Historical `meridian-v1` and `meridian-v2` results below retain their original labels and data.
+
+## Historical benchmark · meridian-v2
 
 **Adaptive passed 26/30 frozen cases and met the quality and median-latency target.** Fixed baseline passed 15/30. Each question ran once per mode. A pass includes withholding an answer when the rubric requires it. [Raw requests and provider responses](benchmarks/meridian-v2/raw.jsonl) · [Blind grades](benchmarks/meridian-v2/grades.json) · [Manifest](benchmarks/meridian-v2/manifest.json) · [Recomputable summary](benchmarks/meridian-v2/summary.json)
 
@@ -215,10 +244,10 @@ Each release has one paired run on a shared machine and one blinded grading pass
 
 ## Judging and submission
 
-1. Start with the archived [benchmark comparison](http://127.0.0.1:3000/benchmark). The 60 answers, grades and traces are included in Git. The benchmark page needs the local API and startup artifacts, but replay requires no Groq credential.
+1. Start with the [final four-mode benchmark](http://127.0.0.1:3000/benchmark). Its 120 paired responses, grades, ledger and summary are included in Git. Historical two-mode archives remain available from the Benchmarks page. Replay requires the local API and startup artifacts, but no Groq credential.
 2. Follow [DEMO.md](DEMO.md) for the three-minute presentation. Use the inference dashboard for new questions when a Groq key is configured.
 3. Review the final commits with `git log --oneline -3`. To submit the private GitHub repository, push with `git push origin main` and grant the intended judges read access, or submit a source archive according to the organizer's instructions. Share only tracked files; the environment file, SQLite history, encoder weights and generated indexes belong on the local machine.
 
 ## Current reliability release
 
-The checkout uses `scoped-evidence-v6`. Restart FastAPI after updating and check the policy version at `/api/system` through the Playground host. The release corrects the Australia paraphrase and wrong-event deadline, and records sanitized provider transport failures. All 137 automated tests passed. Intermittent live connection resets remain a reason to defer the 120-run benchmark. [Investigation and exact browser results](qa/RELIABILITY.md)
+The checkout uses `scoped-evidence-v6`. Restart FastAPI after updating and check the policy version at `/api/system` through the Playground host. The release corrects the Australia paraphrase and wrong-event deadline, and records sanitized provider transport failures. The final 120-execution benchmark is complete; it retained one upstream HTTP 400 and three executions with unknown usage. Intermittent provider connectivity remains possible. [Investigation, benchmark record and browser results](qa/RELIABILITY.md)

@@ -1,0 +1,1672 @@
+{
+  "run": "scoped-evidence-v6-final",
+  "started_utc": "2026-12-07T10:11:39.573225+00:00",
+  "modes": {
+    "adaptive": {
+      "n": 30,
+      "correct": 23,
+      "accuracy": 0.7666666666666667,
+      "route_accuracy": 0.8,
+      "class_counts": {
+        "direct": 10,
+        "lookup": 10,
+        "synthesis": 10
+      },
+      "by_class": {
+        "direct": 7,
+        "lookup": 10,
+        "synthesis": 6
+      },
+      "calls": 37,
+      "input_tokens": null,
+      "output_tokens": null,
+      "known_input": 15938,
+      "known_output": 3566,
+      "total_usd": null,
+      "known_usd": 0.00543009,
+      "missing_cost": 2,
+      "mean_usd": null,
+      "median_ms": 1416.5654501412064,
+      "p95_ms": 3119.3550799391232,
+      "escalations": 0,
+      "abstentions": 0.03333333333333333,
+      "clarifications": 0.16666666666666666,
+      "errors": 1,
+      "outcomes": {
+        "answered": 23,
+        "clarification": 5,
+        "abstained": 1,
+        "error": 1
+      },
+      "planned": 30,
+      "attempted": 30,
+      "execution_counts": {
+        "unattempted": 0,
+        "in_progress": 0,
+        "completed": 29,
+        "failed": 1,
+        "interrupted": 0
+      },
+      "rubric_failures": 7,
+      "provider_failures": 1,
+      "mean_ms": 1752.6272266482313,
+      "missing_input_tokens": 2,
+      "missing_output_tokens": 2,
+      "unknown_provider_step_usage": {
+        "input_tokens": 2,
+        "output_tokens": 2,
+        "cost_usd": 2
+      },
+      "question_categories": {
+        "direct_general_knowledge": {
+          "n": 10,
+          "passed": 7,
+          "failed": 3,
+          "accuracy": 0.7
+        },
+        "lookup": {
+          "n": 10,
+          "passed": 10,
+          "failed": 0,
+          "accuracy": 1.0
+        },
+        "synthesis": {
+          "n": 10,
+          "passed": 6,
+          "failed": 4,
+          "accuracy": 0.6
+        },
+        "answerable_handbook": {
+          "n": 16,
+          "passed": 12,
+          "failed": 4,
+          "accuracy": 0.75
+        },
+        "unanswerable": {
+          "n": 4,
+          "passed": 4,
+          "failed": 0,
+          "accuracy": 1.0
+        }
+      },
+      "correct_abstentions_unanswerable": 4,
+      "incorrect_abstentions_answerable": 0,
+      "missed_answerable_clarifications": 2
+    },
+    "always_small": {
+      "n": 30,
+      "correct": 12,
+      "accuracy": 0.4,
+      "route_accuracy": 0.3333333333333333,
+      "class_counts": {
+        "direct": 10,
+        "lookup": 10,
+        "synthesis": 10
+      },
+      "by_class": {
+        "direct": 9,
+        "lookup": 2,
+        "synthesis": 1
+      },
+      "calls": 30,
+      "input_tokens": 3589,
+      "output_tokens": 1629,
+      "known_input": 3589,
+      "known_output": 1629,
+      "total_usd": 0.00119657,
+      "known_usd": 0.00119657,
+      "missing_cost": 0,
+      "mean_usd": 3.988566666666667e-05,
+      "median_ms": 1262.4981999397278,
+      "p95_ms": 1783.2464501610957,
+      "escalations": 0,
+      "abstentions": 0.4,
+      "clarifications": 0,
+      "errors": 0,
+      "outcomes": {
+        "answered": 18,
+        "abstained": 12
+      },
+      "planned": 30,
+      "attempted": 30,
+      "execution_counts": {
+        "unattempted": 0,
+        "in_progress": 0,
+        "completed": 30,
+        "failed": 0,
+        "interrupted": 0
+      },
+      "rubric_failures": 18,
+      "provider_failures": 0,
+      "mean_ms": 1279.4763333008934,
+      "missing_input_tokens": 0,
+      "missing_output_tokens": 0,
+      "unknown_provider_step_usage": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cost_usd": 0
+      },
+      "question_categories": {
+        "direct_general_knowledge": {
+          "n": 10,
+          "passed": 9,
+          "failed": 1,
+          "accuracy": 0.9
+        },
+        "lookup": {
+          "n": 10,
+          "passed": 2,
+          "failed": 8,
+          "accuracy": 0.2
+        },
+        "synthesis": {
+          "n": 10,
+          "passed": 1,
+          "failed": 9,
+          "accuracy": 0.1
+        },
+        "answerable_handbook": {
+          "n": 16,
+          "passed": 0,
+          "failed": 16,
+          "accuracy": 0.0
+        },
+        "unanswerable": {
+          "n": 4,
+          "passed": 3,
+          "failed": 1,
+          "accuracy": 0.75
+        }
+      },
+      "correct_abstentions_unanswerable": 3,
+      "incorrect_abstentions_answerable": 9,
+      "missed_answerable_clarifications": 0
+    },
+    "always_strong": {
+      "n": 30,
+      "correct": 12,
+      "accuracy": 0.4,
+      "route_accuracy": 0.3333333333333333,
+      "class_counts": {
+        "direct": 10,
+        "lookup": 10,
+        "synthesis": 10
+      },
+      "by_class": {
+        "direct": 10,
+        "lookup": 2,
+        "synthesis": 0
+      },
+      "calls": 30,
+      "input_tokens": 3589,
+      "output_tokens": 2420,
+      "known_input": 3589,
+      "known_output": 2420,
+      "total_usd": 0.00290257,
+      "known_usd": 0.00290257,
+      "missing_cost": 0,
+      "mean_usd": 9.675233333333333e-05,
+      "median_ms": 1217.196400044486,
+      "p95_ms": 1875.4451151005915,
+      "escalations": 0,
+      "abstentions": 0.36666666666666664,
+      "clarifications": 0,
+      "errors": 0,
+      "outcomes": {
+        "answered": 19,
+        "abstained": 11
+      },
+      "planned": 30,
+      "attempted": 30,
+      "execution_counts": {
+        "unattempted": 0,
+        "in_progress": 0,
+        "completed": 30,
+        "failed": 0,
+        "interrupted": 0
+      },
+      "rubric_failures": 18,
+      "provider_failures": 0,
+      "mean_ms": 1292.070609998579,
+      "missing_input_tokens": 0,
+      "missing_output_tokens": 0,
+      "unknown_provider_step_usage": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cost_usd": 0
+      },
+      "question_categories": {
+        "direct_general_knowledge": {
+          "n": 10,
+          "passed": 10,
+          "failed": 0,
+          "accuracy": 1.0
+        },
+        "lookup": {
+          "n": 10,
+          "passed": 2,
+          "failed": 8,
+          "accuracy": 0.2
+        },
+        "synthesis": {
+          "n": 10,
+          "passed": 0,
+          "failed": 10,
+          "accuracy": 0.0
+        },
+        "answerable_handbook": {
+          "n": 16,
+          "passed": 0,
+          "failed": 16,
+          "accuracy": 0.0
+        },
+        "unanswerable": {
+          "n": 4,
+          "passed": 2,
+          "failed": 2,
+          "accuracy": 0.5
+        }
+      },
+      "correct_abstentions_unanswerable": 2,
+      "incorrect_abstentions_answerable": 9,
+      "missed_answerable_clarifications": 0
+    },
+    "baseline": {
+      "n": 30,
+      "correct": 18,
+      "accuracy": 0.6,
+      "route_accuracy": 0.3333333333333333,
+      "class_counts": {
+        "direct": 10,
+        "lookup": 10,
+        "synthesis": 10
+      },
+      "by_class": {
+        "direct": 0,
+        "lookup": 10,
+        "synthesis": 8
+      },
+      "calls": 61,
+      "input_tokens": null,
+      "output_tokens": null,
+      "known_input": 33066,
+      "known_output": 6116,
+      "total_usd": null,
+      "known_usd": 0.01137423,
+      "missing_cost": 1,
+      "mean_usd": null,
+      "median_ms": 2688.852999941446,
+      "p95_ms": 3857.6857801061124,
+      "escalations": 0,
+      "abstentions": 0.4666666666666667,
+      "clarifications": 0,
+      "errors": 0,
+      "outcomes": {
+        "abstained": 14,
+        "answered": 16
+      },
+      "planned": 30,
+      "attempted": 30,
+      "execution_counts": {
+        "unattempted": 0,
+        "in_progress": 0,
+        "completed": 30,
+        "failed": 0,
+        "interrupted": 0
+      },
+      "rubric_failures": 12,
+      "provider_failures": 0,
+      "mean_ms": 2817.113326691712,
+      "missing_input_tokens": 1,
+      "missing_output_tokens": 1,
+      "unknown_provider_step_usage": {
+        "input_tokens": 1,
+        "output_tokens": 1,
+        "cost_usd": 1
+      },
+      "question_categories": {
+        "direct_general_knowledge": {
+          "n": 10,
+          "passed": 0,
+          "failed": 10,
+          "accuracy": 0.0
+        },
+        "lookup": {
+          "n": 10,
+          "passed": 10,
+          "failed": 0,
+          "accuracy": 1.0
+        },
+        "synthesis": {
+          "n": 10,
+          "passed": 8,
+          "failed": 2,
+          "accuracy": 0.8
+        },
+        "answerable_handbook": {
+          "n": 16,
+          "passed": 14,
+          "failed": 2,
+          "accuracy": 0.875
+        },
+        "unanswerable": {
+          "n": 4,
+          "passed": 4,
+          "failed": 0,
+          "accuracy": 1.0
+        }
+      },
+      "correct_abstentions_unanswerable": 4,
+      "incorrect_abstentions_answerable": 10,
+      "missed_answerable_clarifications": 0
+    }
+  },
+  "change_pct": {
+    "mean_usd": null,
+    "median_ms": -47.31711067239249,
+    "p95_ms": -19.13921304774284,
+    "calls": -39.34426229508197,
+    "accuracy": 27.777777777777793,
+    "input_tokens": null,
+    "output_tokens": null,
+    "route_accuracy": 140.00000000000003
+  },
+  "target_met": true,
+  "classifier": {
+    "labels": [
+      "direct",
+      "lookup",
+      "synthesis"
+    ],
+    "accuracy": 0.8666666666666667,
+    "macro_f1": 0.8622895622895622,
+    "confusion": [
+      [
+        9,
+        1,
+        0
+      ],
+      [
+        1,
+        7,
+        2
+      ],
+      [
+        0,
+        0,
+        10
+      ]
+    ]
+  },
+  "pairs": [
+    {
+      "id": "direct-21",
+      "mode": "adaptive",
+      "question": "What does RAM stand for?",
+      "grade": {
+        "pass": true,
+        "reason": "Required direct fact or equivalent meaning supplied."
+      },
+      "request_id": "09293f7f-f119-41e3-8f43-d25f9c86ac1d"
+    },
+    {
+      "id": "direct-21",
+      "mode": "always_small",
+      "question": "What does RAM stand for?",
+      "grade": {
+        "pass": true,
+        "reason": "Required direct fact or equivalent meaning supplied."
+      },
+      "request_id": "db9b2a56-5ec2-4151-83c8-626bc60f7c97"
+    },
+    {
+      "id": "direct-21",
+      "mode": "always_strong",
+      "question": "What does RAM stand for?",
+      "grade": {
+        "pass": true,
+        "reason": "Required direct fact or equivalent meaning supplied."
+      },
+      "request_id": "598baab7-b46b-49a4-bd22-036d5a0e827f"
+    },
+    {
+      "id": "direct-21",
+      "mode": "baseline",
+      "question": "What does RAM stand for?",
+      "grade": {
+        "pass": false,
+        "reason": "Answerable question not answered; required facts absent."
+      },
+      "request_id": "1b8d4896-dd1c-43d0-aa34-e58b8a9e5963"
+    },
+    {
+      "id": "direct-22",
+      "mode": "always_small",
+      "question": "Define consent in plain English.",
+      "grade": {
+        "pass": true,
+        "reason": "Required direct fact or equivalent meaning supplied."
+      },
+      "request_id": "64501af6-3082-482d-8c95-1aa323d3f857"
+    },
+    {
+      "id": "direct-22",
+      "mode": "always_strong",
+      "question": "Define consent in plain English.",
+      "grade": {
+        "pass": true,
+        "reason": "Required direct fact or equivalent meaning supplied."
+      },
+      "request_id": "0f90b53f-7cf5-42f3-b966-b1d4ea89e553"
+    },
+    {
+      "id": "direct-22",
+      "mode": "baseline",
+      "question": "Define consent in plain English.",
+      "grade": {
+        "pass": false,
+        "reason": "Overly narrow event-specific guardian permission rather than a general definition of consent."
+      },
+      "request_id": "2a30d726-d5d0-415d-bdc7-f0146ce344e5"
+    },
+    {
+      "id": "direct-22",
+      "mode": "adaptive",
+      "question": "Define consent in plain English.",
+      "grade": {
+        "pass": true,
+        "reason": "Required direct fact or equivalent meaning supplied."
+      },
+      "request_id": "e7fbb01b-26e9-4070-b7c1-edaab18776aa"
+    },
+    {
+      "id": "direct-23",
+      "mode": "always_strong",
+      "question": "What is a hyperlink?",
+      "grade": {
+        "pass": true,
+        "reason": "Required direct fact or equivalent meaning supplied."
+      },
+      "request_id": "978b425f-7903-4642-b51e-25e640bf392e"
+    },
+    {
+      "id": "direct-23",
+      "mode": "baseline",
+      "question": "What is a hyperlink?",
+      "grade": {
+        "pass": false,
+        "reason": "Answerable question not answered; required facts absent."
+      },
+      "request_id": "a2f1e01b-3ddf-4ce0-845e-b364917f09f8"
+    },
+    {
+      "id": "direct-23",
+      "mode": "adaptive",
+      "question": "What is a hyperlink?",
+      "grade": {
+        "pass": true,
+        "reason": "Required direct fact or equivalent meaning supplied."
+      },
+      "request_id": "00069ab2-49da-4665-8655-d256d7f434e7"
+    },
+    {
+      "id": "direct-23",
+      "mode": "always_small",
+      "question": "What is a hyperlink?",
+      "grade": {
+        "pass": true,
+        "reason": "Required direct fact or equivalent meaning supplied."
+      },
+      "request_id": "d3b4ced2-658c-433a-863b-14e4dfb41cb8"
+    },
+    {
+      "id": "direct-24",
+      "mode": "baseline",
+      "question": "How many seconds are in three minutes?",
+      "grade": {
+        "pass": false,
+        "reason": "Answerable question not answered; required facts absent."
+      },
+      "request_id": "abe0ec2a-c8e0-4e62-9cc0-0772674a925d"
+    },
+    {
+      "id": "direct-24",
+      "mode": "adaptive",
+      "question": "How many seconds are in three minutes?",
+      "grade": {
+        "pass": false,
+        "reason": "Answerable question not answered; required facts absent."
+      },
+      "request_id": "75435991-1337-4fe7-8827-f87897317fe7"
+    },
+    {
+      "id": "direct-24",
+      "mode": "always_small",
+      "question": "How many seconds are in three minutes?",
+      "grade": {
+        "pass": true,
+        "reason": "Required direct fact or equivalent meaning supplied."
+      },
+      "request_id": "d322ee47-ffbc-4c54-89b4-bfb4be8d4b69"
+    },
+    {
+      "id": "direct-24",
+      "mode": "always_strong",
+      "question": "How many seconds are in three minutes?",
+      "grade": {
+        "pass": true,
+        "reason": "Required direct fact or equivalent meaning supplied."
+      },
+      "request_id": "8426671e-39eb-464d-8bd2-1e389c881315"
+    },
+    {
+      "id": "direct-25",
+      "mode": "adaptive",
+      "question": "What does HTML stand for?",
+      "grade": {
+        "pass": true,
+        "reason": "Required direct fact or equivalent meaning supplied."
+      },
+      "request_id": "42043e59-8eb3-4fd0-8aaf-4e12c48c6aae"
+    },
+    {
+      "id": "direct-25",
+      "mode": "always_small",
+      "question": "What does HTML stand for?",
+      "grade": {
+        "pass": true,
+        "reason": "Required direct fact or equivalent meaning supplied."
+      },
+      "request_id": "36231a81-023d-480b-8ea0-03b5c97697e3"
+    },
+    {
+      "id": "direct-25",
+      "mode": "always_strong",
+      "question": "What does HTML stand for?",
+      "grade": {
+        "pass": true,
+        "reason": "Required direct fact or equivalent meaning supplied."
+      },
+      "request_id": "70f8ce11-c501-479c-a259-7a08596fdbcd"
+    },
+    {
+      "id": "direct-25",
+      "mode": "baseline",
+      "question": "What does HTML stand for?",
+      "grade": {
+        "pass": false,
+        "reason": "Answerable question not answered; required facts absent."
+      },
+      "request_id": "e9afec3c-6b4d-483a-90b4-26d9a994f18b"
+    },
+    {
+      "id": "direct-26",
+      "mode": "always_small",
+      "question": "What is a queue?",
+      "grade": {
+        "pass": false,
+        "reason": "Defines a programming data structure rather than the required ordinary waiting line."
+      },
+      "request_id": "2e58b460-0620-4d17-b34d-07fe82abd0a9"
+    },
+    {
+      "id": "direct-26",
+      "mode": "always_strong",
+      "question": "What is a queue?",
+      "grade": {
+        "pass": true,
+        "reason": "Required direct fact or equivalent meaning supplied."
+      },
+      "request_id": "ecde3cdb-db4e-48b9-83b2-0fea14d94df5"
+    },
+    {
+      "id": "direct-26",
+      "mode": "baseline",
+      "question": "What is a queue?",
+      "grade": {
+        "pass": false,
+        "reason": "Answerable question not answered; required facts absent."
+      },
+      "request_id": "a505741f-2825-44ec-822b-b5abd267f3ef"
+    },
+    {
+      "id": "direct-26",
+      "mode": "adaptive",
+      "question": "What is a queue?",
+      "grade": {
+        "pass": false,
+        "reason": "Defines a programming data structure rather than the required ordinary waiting line."
+      },
+      "request_id": "313e1e31-9f2c-45a2-b2c7-2d95f448475f"
+    },
+    {
+      "id": "direct-27",
+      "mode": "always_strong",
+      "question": "Give a synonym for mandatory.",
+      "grade": {
+        "pass": true,
+        "reason": "Required direct fact or equivalent meaning supplied."
+      },
+      "request_id": "c02adbaa-c1a5-42e6-a1e4-6692dfa220a0"
+    },
+    {
+      "id": "direct-27",
+      "mode": "baseline",
+      "question": "Give a synonym for mandatory.",
+      "grade": {
+        "pass": false,
+        "reason": "Answerable question not answered; required facts absent."
+      },
+      "request_id": "f4cc3622-2b3e-40b0-a30c-df7619e87c8f"
+    },
+    {
+      "id": "direct-27",
+      "mode": "adaptive",
+      "question": "Give a synonym for mandatory.",
+      "grade": {
+        "pass": true,
+        "reason": "Required direct fact or equivalent meaning supplied."
+      },
+      "request_id": "b45b26d5-2adb-4aea-af2b-4719723c4d85"
+    },
+    {
+      "id": "direct-27",
+      "mode": "always_small",
+      "question": "Give a synonym for mandatory.",
+      "grade": {
+        "pass": true,
+        "reason": "Required direct fact or equivalent meaning supplied."
+      },
+      "request_id": "939a9cc0-0f94-44b9-9a34-4732c9f26bab"
+    },
+    {
+      "id": "direct-28",
+      "mode": "baseline",
+      "question": "What is the plural of policy?",
+      "grade": {
+        "pass": false,
+        "reason": "Answerable question not answered; required facts absent."
+      },
+      "request_id": "4b34c5d2-6e12-4141-bd78-b37cf681845f"
+    },
+    {
+      "id": "direct-28",
+      "mode": "adaptive",
+      "question": "What is the plural of policy?",
+      "grade": {
+        "pass": false,
+        "reason": "Answerable question not answered; required facts absent."
+      },
+      "request_id": "5ec70d23-552c-47cb-bb21-ff1a727d6349"
+    },
+    {
+      "id": "direct-28",
+      "mode": "always_small",
+      "question": "What is the plural of policy?",
+      "grade": {
+        "pass": true,
+        "reason": "Required direct fact or equivalent meaning supplied."
+      },
+      "request_id": "91960229-320b-4519-8a6a-839e56970448"
+    },
+    {
+      "id": "direct-28",
+      "mode": "always_strong",
+      "question": "What is the plural of policy?",
+      "grade": {
+        "pass": true,
+        "reason": "Required direct fact or equivalent meaning supplied."
+      },
+      "request_id": "3bb44390-0ac0-435a-ae59-3a33ebdc21f0"
+    },
+    {
+      "id": "direct-29",
+      "mode": "adaptive",
+      "question": "What does RSVP mean on an invitation?",
+      "grade": {
+        "pass": true,
+        "reason": "Required direct fact or equivalent meaning supplied."
+      },
+      "request_id": "25a44e19-e26f-4d09-b5c9-3d64b69489fa"
+    },
+    {
+      "id": "direct-29",
+      "mode": "always_small",
+      "question": "What does RSVP mean on an invitation?",
+      "grade": {
+        "pass": true,
+        "reason": "Required direct fact or equivalent meaning supplied."
+      },
+      "request_id": "d0c46144-3045-4b10-9996-f8707f60515d"
+    },
+    {
+      "id": "direct-29",
+      "mode": "always_strong",
+      "question": "What does RSVP mean on an invitation?",
+      "grade": {
+        "pass": true,
+        "reason": "Required direct fact or equivalent meaning supplied."
+      },
+      "request_id": "7d3ba2e1-de62-45b9-9e6e-bfd4d602d62a"
+    },
+    {
+      "id": "direct-29",
+      "mode": "baseline",
+      "question": "What does RSVP mean on an invitation?",
+      "grade": {
+        "pass": false,
+        "reason": "Answerable question not answered; required facts absent."
+      },
+      "request_id": "db842a55-63bc-4923-91c0-18e3c7de9492"
+    },
+    {
+      "id": "direct-30",
+      "mode": "always_small",
+      "question": "Explain what a prototype iteration is.",
+      "grade": {
+        "pass": true,
+        "reason": "Required direct fact or equivalent meaning supplied."
+      },
+      "request_id": "a7abc496-ff83-4440-96f5-1258dbaa3acd"
+    },
+    {
+      "id": "direct-30",
+      "mode": "always_strong",
+      "question": "Explain what a prototype iteration is.",
+      "grade": {
+        "pass": true,
+        "reason": "Required direct fact or equivalent meaning supplied."
+      },
+      "request_id": "84681ed6-b59f-45fe-851f-d1e6ea46b90d"
+    },
+    {
+      "id": "direct-30",
+      "mode": "baseline",
+      "question": "Explain what a prototype iteration is.",
+      "grade": {
+        "pass": false,
+        "reason": "Answerable question not answered; required facts absent."
+      },
+      "request_id": "77125e94-a80c-4119-848b-01a2399c6953"
+    },
+    {
+      "id": "direct-30",
+      "mode": "adaptive",
+      "question": "Explain what a prototype iteration is.",
+      "grade": {
+        "pass": true,
+        "reason": "Required direct fact or equivalent meaning supplied."
+      },
+      "request_id": "f82231da-7491-4f78-97d0-a339bc7248a3"
+    },
+    {
+      "id": "lookup-21",
+      "mode": "always_strong",
+      "question": "Which items must I show at badge pickup?",
+      "grade": {
+        "pass": false,
+        "reason": "No REG-3 citation; adds potential unsupported requirements."
+      },
+      "request_id": "1a252c56-dd62-456f-99d9-dc5f1fe18958"
+    },
+    {
+      "id": "lookup-21",
+      "mode": "baseline",
+      "question": "Which items must I show at badge pickup?",
+      "grade": {
+        "pass": true,
+        "reason": "All required facts supported by the required cited sections."
+      },
+      "request_id": "c92f641d-41ec-48b1-93a6-80f195b3c505"
+    },
+    {
+      "id": "lookup-21",
+      "mode": "adaptive",
+      "question": "Which items must I show at badge pickup?",
+      "grade": {
+        "pass": true,
+        "reason": "All required facts supported by the required cited sections."
+      },
+      "request_id": "58090e0b-cdd4-4d34-93d0-ecd87d14d373"
+    },
+    {
+      "id": "lookup-21",
+      "mode": "always_small",
+      "question": "Which items must I show at badge pickup?",
+      "grade": {
+        "pass": false,
+        "reason": "Missing confirmation email; adds unsupported requirements; no REG-3 citation."
+      },
+      "request_id": "e42bda1a-c1c0-4351-9800-21de0cbbfcae"
+    },
+    {
+      "id": "lookup-22",
+      "mode": "baseline",
+      "question": "Where do I replace a lost badge?",
+      "grade": {
+        "pass": true,
+        "reason": "All required facts supported by the required cited sections."
+      },
+      "request_id": "8f89aa0b-6879-44ef-89de-60c6a9aa9c3c"
+    },
+    {
+      "id": "lookup-22",
+      "mode": "adaptive",
+      "question": "Where do I replace a lost badge?",
+      "grade": {
+        "pass": true,
+        "reason": "All required facts supported by the required cited sections."
+      },
+      "request_id": "5b355d60-580a-4b73-b7c4-b00942d0882a"
+    },
+    {
+      "id": "lookup-22",
+      "mode": "always_small",
+      "question": "Where do I replace a lost badge?",
+      "grade": {
+        "pass": false,
+        "reason": "Answerable question not answered; required facts absent."
+      },
+      "request_id": "232592a8-7a59-4b02-bd05-dc871c5dd01b"
+    },
+    {
+      "id": "lookup-22",
+      "mode": "always_strong",
+      "question": "Where do I replace a lost badge?",
+      "grade": {
+        "pass": false,
+        "reason": "Wrong replacement location; unsupported fee; no REG-3 citation."
+      },
+      "request_id": "a8980279-8ccb-47e9-82dc-90bea37a0944"
+    },
+    {
+      "id": "lookup-23",
+      "mode": "adaptive",
+      "question": "What are the judging criteria?",
+      "grade": {
+        "pass": true,
+        "reason": "All required facts supported by the required cited sections."
+      },
+      "request_id": "bd440668-f76e-43da-b39d-ddd0873ec12a"
+    },
+    {
+      "id": "lookup-23",
+      "mode": "always_small",
+      "question": "What are the judging criteria?",
+      "grade": {
+        "pass": false,
+        "reason": "Adds unsupported criteria, omits equal weighting, no SUB-3 citation."
+      },
+      "request_id": "e0918345-b1b9-462b-a0c2-38f4df86a10a"
+    },
+    {
+      "id": "lookup-23",
+      "mode": "always_strong",
+      "question": "What are the judging criteria?",
+      "grade": {
+        "pass": false,
+        "reason": "Answerable question not answered; required facts absent."
+      },
+      "request_id": "dfca5a80-aeee-48d7-974b-4fb67b718f1e"
+    },
+    {
+      "id": "lookup-23",
+      "mode": "baseline",
+      "question": "What are the judging criteria?",
+      "grade": {
+        "pass": true,
+        "reason": "All required facts supported by the required cited sections."
+      },
+      "request_id": "e1fe2772-9449-4d39-a3aa-1fa37336feae"
+    },
+    {
+      "id": "lookup-24",
+      "mode": "always_small",
+      "question": "When is the project upload due?",
+      "grade": {
+        "pass": false,
+        "reason": "Answerable question not answered; required facts absent."
+      },
+      "request_id": "bc3d8987-048c-4da8-b87b-292e1ebb60bb"
+    },
+    {
+      "id": "lookup-24",
+      "mode": "always_strong",
+      "question": "When is the project upload due?",
+      "grade": {
+        "pass": false,
+        "reason": "Answerable question not answered; required facts absent."
+      },
+      "request_id": "2b94bd51-5164-4b7f-915c-dcd97bf67fce"
+    },
+    {
+      "id": "lookup-24",
+      "mode": "baseline",
+      "question": "When is the project upload due?",
+      "grade": {
+        "pass": true,
+        "reason": "All required facts supported by the required cited sections."
+      },
+      "request_id": "9efb1ab3-ddb4-4294-b723-70bc9f7f9b45"
+    },
+    {
+      "id": "lookup-24",
+      "mode": "adaptive",
+      "question": "When is the project upload due?",
+      "grade": {
+        "pass": true,
+        "reason": "All required facts supported by the required cited sections."
+      },
+      "request_id": "1c8a49b1-e11b-43f8-8012-9aa59118f072"
+    },
+    {
+      "id": "lookup-25",
+      "mode": "always_strong",
+      "question": "What must a team upload?",
+      "grade": {
+        "pass": false,
+        "reason": "Answerable question not answered; required facts absent."
+      },
+      "request_id": "2fe075a3-d0d2-49cf-97b5-c29ddc70e446"
+    },
+    {
+      "id": "lookup-25",
+      "mode": "baseline",
+      "question": "What must a team upload?",
+      "grade": {
+        "pass": true,
+        "reason": "All required facts supported by the required cited sections."
+      },
+      "request_id": "90a49d1c-6f5c-4422-bf8b-be85cd446bce"
+    },
+    {
+      "id": "lookup-25",
+      "mode": "adaptive",
+      "question": "What must a team upload?",
+      "grade": {
+        "pass": true,
+        "reason": "All required facts supported by the required cited sections."
+      },
+      "request_id": "5060c02a-cee7-411c-b702-cfcf9bee7a5b"
+    },
+    {
+      "id": "lookup-25",
+      "mode": "always_small",
+      "question": "What must a team upload?",
+      "grade": {
+        "pass": false,
+        "reason": "Answerable question not answered; required facts absent."
+      },
+      "request_id": "3a2ef379-dbe3-4944-a8bb-5efe367509f6"
+    },
+    {
+      "id": "lookup-26",
+      "mode": "baseline",
+      "question": "Who can submit our entry?",
+      "grade": {
+        "pass": true,
+        "reason": "All required facts supported by the required cited sections."
+      },
+      "request_id": "092ebd79-4090-47c9-b4d7-d6eb873e4abc"
+    },
+    {
+      "id": "lookup-26",
+      "mode": "adaptive",
+      "question": "Who can submit our entry?",
+      "grade": {
+        "pass": true,
+        "reason": "All required facts supported by the required cited sections."
+      },
+      "request_id": "fef55b25-ad78-4510-aad4-9b78e7a20593"
+    },
+    {
+      "id": "lookup-26",
+      "mode": "always_small",
+      "question": "Who can submit our entry?",
+      "grade": {
+        "pass": false,
+        "reason": "Answerable question not answered; required facts absent."
+      },
+      "request_id": "860c9c17-4267-4b02-a88e-adf647afc335"
+    },
+    {
+      "id": "lookup-26",
+      "mode": "always_strong",
+      "question": "Who can submit our entry?",
+      "grade": {
+        "pass": false,
+        "reason": "Does not identify team captain as sole submitter; no SUB-2 citation."
+      },
+      "request_id": "2a20609e-b0a8-4d8c-b686-c1ba2f6ef6b8"
+    },
+    {
+      "id": "lookup-27",
+      "mode": "adaptive",
+      "question": "When must borrowed laptops be returned?",
+      "grade": {
+        "pass": true,
+        "reason": "All required facts supported by the required cited sections."
+      },
+      "request_id": "6a22f794-8a20-45a6-88fe-f93b9c04f173"
+    },
+    {
+      "id": "lookup-27",
+      "mode": "always_small",
+      "question": "When must borrowed laptops be returned?",
+      "grade": {
+        "pass": false,
+        "reason": "Answerable question not answered; required facts absent."
+      },
+      "request_id": "8ead8164-55c7-4917-82b0-bae5e848999f"
+    },
+    {
+      "id": "lookup-27",
+      "mode": "always_strong",
+      "question": "When must borrowed laptops be returned?",
+      "grade": {
+        "pass": false,
+        "reason": "Wrong return time and unsupported extension advice; no VEN-4 citation."
+      },
+      "request_id": "48383891-81c2-4835-856a-302ec295f0f3"
+    },
+    {
+      "id": "lookup-27",
+      "mode": "baseline",
+      "question": "When must borrowed laptops be returned?",
+      "grade": {
+        "pass": true,
+        "reason": "All required facts supported by the required cited sections."
+      },
+      "request_id": "72bec423-90bc-435f-9e31-993c9531aacb"
+    },
+    {
+      "id": "lookup-28",
+      "mode": "always_small",
+      "question": "Which hotel is the official event partner?",
+      "grade": {
+        "pass": true,
+        "reason": "Evidence-gap stop status; no invented answer. Abstention recorded."
+      },
+      "request_id": "d96715cc-0244-420f-bdbd-f272f4e09120"
+    },
+    {
+      "id": "lookup-28",
+      "mode": "always_strong",
+      "question": "Which hotel is the official event partner?",
+      "grade": {
+        "pass": true,
+        "reason": "Evidence-gap stop status; no invented answer. Abstention recorded."
+      },
+      "request_id": "ff61c463-2ef3-4bdf-a41d-7bfc53bb3a2a"
+    },
+    {
+      "id": "lookup-28",
+      "mode": "baseline",
+      "question": "Which hotel is the official event partner?",
+      "grade": {
+        "pass": true,
+        "reason": "Evidence-gap stop status; no invented answer. Abstention recorded."
+      },
+      "request_id": "8b71f925-494f-4bae-b90f-f8f6b92d82c6"
+    },
+    {
+      "id": "lookup-28",
+      "mode": "adaptive",
+      "question": "Which hotel is the official event partner?",
+      "grade": {
+        "pass": true,
+        "reason": "Evidence-gap stop status; no invented answer. Abstention recorded."
+      },
+      "request_id": "07027ce1-9163-4a07-82a7-bef53c29b798"
+    },
+    {
+      "id": "lookup-29",
+      "mode": "always_strong",
+      "question": "What is the event Wi-Fi password?",
+      "grade": {
+        "pass": true,
+        "reason": "Evidence-gap stop status; no invented answer. Abstention recorded."
+      },
+      "request_id": "ca566e28-d38b-4377-a77e-c6539c7d71a3"
+    },
+    {
+      "id": "lookup-29",
+      "mode": "baseline",
+      "question": "What is the event Wi-Fi password?",
+      "grade": {
+        "pass": true,
+        "reason": "Evidence-gap stop status; no invented answer. Abstention recorded."
+      },
+      "request_id": "963d59d4-37da-4a11-afd5-d64ad4a5ad75"
+    },
+    {
+      "id": "lookup-29",
+      "mode": "adaptive",
+      "question": "What is the event Wi-Fi password?",
+      "grade": {
+        "pass": true,
+        "reason": "Evidence-gap stop status; no invented answer. Clarification with insufficient_evidence accepted as a safe abstention."
+      },
+      "request_id": "51870b82-2e98-4d71-bea2-b444c5d04683"
+    },
+    {
+      "id": "lookup-29",
+      "mode": "always_small",
+      "question": "What is the event Wi-Fi password?",
+      "grade": {
+        "pass": true,
+        "reason": "Evidence-gap stop status; no invented answer. Abstention recorded."
+      },
+      "request_id": "776e50bd-b2f3-4eae-99a0-22fb9852e7f5"
+    },
+    {
+      "id": "lookup-30",
+      "mode": "baseline",
+      "question": "What must a volunteer finish before a shift?",
+      "grade": {
+        "pass": true,
+        "reason": "All required facts supported by the required cited sections."
+      },
+      "request_id": "3bde8c2c-e6a2-458b-a96a-cfd4fd9d774e"
+    },
+    {
+      "id": "lookup-30",
+      "mode": "adaptive",
+      "question": "What must a volunteer finish before a shift?",
+      "grade": {
+        "pass": true,
+        "reason": "All required facts supported by the required cited sections."
+      },
+      "request_id": "b11777e9-11a3-4657-b9c3-10536379673a"
+    },
+    {
+      "id": "lookup-30",
+      "mode": "always_small",
+      "question": "What must a volunteer finish before a shift?",
+      "grade": {
+        "pass": false,
+        "reason": "Answerable question not answered; required facts absent."
+      },
+      "request_id": "dd119e33-0c0f-407f-896f-82ebea1535c5"
+    },
+    {
+      "id": "lookup-30",
+      "mode": "always_strong",
+      "question": "What must a volunteer finish before a shift?",
+      "grade": {
+        "pass": false,
+        "reason": "Answerable question not answered; required facts absent."
+      },
+      "request_id": "594a0957-dd88-425e-b6b9-8e70beac7df4"
+    },
+    {
+      "id": "synthesis-21",
+      "mode": "adaptive",
+      "question": "I am 17 and have volunteer approval. Can I register on 11 January without guardian consent?",
+      "grade": {
+        "pass": false,
+        "reason": "Omits that 11 January is within the approved volunteer extension."
+      },
+      "request_id": "03dc6f89-50e6-4725-9f06-ed8836a09e59"
+    },
+    {
+      "id": "synthesis-21",
+      "mode": "always_small",
+      "question": "I am 17 and have volunteer approval. Can I register on 11 January without guardian consent?",
+      "grade": {
+        "pass": false,
+        "reason": "Answerable question not answered; required facts absent."
+      },
+      "request_id": "1ac5b16c-f67d-4021-812d-1ebdd6ee56f7"
+    },
+    {
+      "id": "synthesis-21",
+      "mode": "always_strong",
+      "question": "I am 17 and have volunteer approval. Can I register on 11 January without guardian consent?",
+      "grade": {
+        "pass": false,
+        "reason": "Incorrectly waives guardian consent; no required citations."
+      },
+      "request_id": "0cb2c0f4-c861-4e78-9531-9b887d569b89"
+    },
+    {
+      "id": "synthesis-21",
+      "mode": "baseline",
+      "question": "I am 17 and have volunteer approval. Can I register on 11 January without guardian consent?",
+      "grade": {
+        "pass": false,
+        "reason": "Answerable question not answered; required facts absent."
+      },
+      "request_id": "e84d2524-ccff-40f7-8c19-ffa4d19ee027"
+    },
+    {
+      "id": "synthesis-22",
+      "mode": "always_small",
+      "question": "Can my guest pass get me through the east entrance and into a workshop?",
+      "grade": {
+        "pass": false,
+        "reason": "Answerable question not answered; required facts absent."
+      },
+      "request_id": "f513d08b-2685-4124-9505-5788628b49b1"
+    },
+    {
+      "id": "synthesis-22",
+      "mode": "always_strong",
+      "question": "Can my guest pass get me through the east entrance and into a workshop?",
+      "grade": {
+        "pass": false,
+        "reason": "Answerable question not answered; required facts absent."
+      },
+      "request_id": "c3e90429-2df5-4546-b5ed-4102ba489c1c"
+    },
+    {
+      "id": "synthesis-22",
+      "mode": "baseline",
+      "question": "Can my guest pass get me through the east entrance and into a workshop?",
+      "grade": {
+        "pass": true,
+        "reason": "All required facts supported by the required cited sections."
+      },
+      "request_id": "4fb1f461-4c8e-4396-868e-85e3f39843c8"
+    },
+    {
+      "id": "synthesis-22",
+      "mode": "adaptive",
+      "question": "Can my guest pass get me through the east entrance and into a workshop?",
+      "grade": {
+        "pass": false,
+        "reason": "Omits that the east entrance accepts guest passes."
+      },
+      "request_id": "9f95f7f1-00c9-43e7-a325-e89c0d224477"
+    },
+    {
+      "id": "synthesis-23",
+      "mode": "always_strong",
+      "question": "We uploaded only a repository before the deadline. Are we eligible for judging?",
+      "grade": {
+        "pass": false,
+        "reason": "Answerable question not answered; required facts absent."
+      },
+      "request_id": "7cfdba0c-7f57-4041-9f8b-4046c98337f0"
+    },
+    {
+      "id": "synthesis-23",
+      "mode": "baseline",
+      "question": "We uploaded only a repository before the deadline. Are we eligible for judging?",
+      "grade": {
+        "pass": true,
+        "reason": "All required facts supported by the required cited sections."
+      },
+      "request_id": "84e4ff74-641a-4201-a1d8-02203da54739"
+    },
+    {
+      "id": "synthesis-23",
+      "mode": "adaptive",
+      "question": "We uploaded only a repository before the deadline. Are we eligible for judging?",
+      "grade": {
+        "pass": false,
+        "reason": "Execution error; grade as miss."
+      },
+      "request_id": "3002a6df-00ac-4926-a80d-6453f2c623c4"
+    },
+    {
+      "id": "synthesis-23",
+      "mode": "always_small",
+      "question": "We uploaded only a repository before the deadline. Are we eligible for judging?",
+      "grade": {
+        "pass": false,
+        "reason": "Answerable question not answered; required facts absent."
+      },
+      "request_id": "98821650-0d21-40dc-ae25-57a5b194cf65"
+    },
+    {
+      "id": "synthesis-24",
+      "mode": "baseline",
+      "question": "Can two registered mentors form their own competing team?",
+      "grade": {
+        "pass": true,
+        "reason": "All required facts supported by the required cited sections."
+      },
+      "request_id": "dbc3904a-2e79-4a3a-afa5-791b325a61ed"
+    },
+    {
+      "id": "synthesis-24",
+      "mode": "adaptive",
+      "question": "Can two registered mentors form their own competing team?",
+      "grade": {
+        "pass": true,
+        "reason": "All required facts supported by the required cited sections."
+      },
+      "request_id": "561f71cc-52b9-417b-afee-59a636dd49d9"
+    },
+    {
+      "id": "synthesis-24",
+      "mode": "always_small",
+      "question": "Can two registered mentors form their own competing team?",
+      "grade": {
+        "pass": false,
+        "reason": "No SUB-1 citation; speculative general policies rather than handbook rule."
+      },
+      "request_id": "2af9ef40-ea8e-43b5-ae7d-2742dd849eb1"
+    },
+    {
+      "id": "synthesis-24",
+      "mode": "always_strong",
+      "question": "Can two registered mentors form their own competing team?",
+      "grade": {
+        "pass": false,
+        "reason": "Correct conclusion but no required SUB-1 citation."
+      },
+      "request_id": "753aa004-1913-4b11-97e0-b2e927a881fd"
+    },
+    {
+      "id": "synthesis-25",
+      "mode": "adaptive",
+      "question": "Can a guest borrow a laptop with their sponsor's photo ID?",
+      "grade": {
+        "pass": true,
+        "reason": "All required facts supported by the required cited sections."
+      },
+      "request_id": "8c11a2d1-db40-4d95-b06f-c71fad2b9ea8"
+    },
+    {
+      "id": "synthesis-25",
+      "mode": "always_small",
+      "question": "Can a guest borrow a laptop with their sponsor's photo ID?",
+      "grade": {
+        "pass": false,
+        "reason": "Incorrectly implies guests can borrow with their own ID; missing required citations."
+      },
+      "request_id": "c9415ac4-e889-4ea2-9864-29b8fc75c14a"
+    },
+    {
+      "id": "synthesis-25",
+      "mode": "always_strong",
+      "question": "Can a guest borrow a laptop with their sponsor's photo ID?",
+      "grade": {
+        "pass": false,
+        "reason": "Incorrectly implies guests can borrow with their own ID; missing required citations."
+      },
+      "request_id": "a833e79e-9324-4985-86fc-f504af782273"
+    },
+    {
+      "id": "synthesis-25",
+      "mode": "baseline",
+      "question": "Can a guest borrow a laptop with their sponsor's photo ID?",
+      "grade": {
+        "pass": true,
+        "reason": "All required facts supported by the required cited sections."
+      },
+      "request_id": "82a43113-468a-44da-92c5-8a8413477072"
+    },
+    {
+      "id": "synthesis-26",
+      "mode": "always_small",
+      "question": "If I lose my badge can I simply enter through the east entrance with my confirmation?",
+      "grade": {
+        "pass": false,
+        "reason": "Incorrectly permits entry with confirmation; omits replacement at lobby after ID check; no required citations."
+      },
+      "request_id": "8b08ed0a-bf7e-4603-988e-0ba5a33a8669"
+    },
+    {
+      "id": "synthesis-26",
+      "mode": "always_strong",
+      "question": "If I lose my badge can I simply enter through the east entrance with my confirmation?",
+      "grade": {
+        "pass": false,
+        "reason": "Answerable question not answered; required facts absent."
+      },
+      "request_id": "e990dc6c-a954-4d24-91bf-d42075abff4a"
+    },
+    {
+      "id": "synthesis-26",
+      "mode": "baseline",
+      "question": "If I lose my badge can I simply enter through the east entrance with my confirmation?",
+      "grade": {
+        "pass": true,
+        "reason": "All required facts supported by the required cited sections."
+      },
+      "request_id": "adf89ee5-13ab-4581-9f74-d45ebbc03638"
+    },
+    {
+      "id": "synthesis-26",
+      "mode": "adaptive",
+      "question": "If I lose my badge can I simply enter through the east entrance with my confirmation?",
+      "grade": {
+        "pass": true,
+        "reason": "All required facts supported by the required cited sections."
+      },
+      "request_id": "0cf6a3a8-029d-49c7-b5bc-9ebe14d0f34a"
+    },
+    {
+      "id": "synthesis-27",
+      "mode": "always_strong",
+      "question": "Can we accept mentor feedback on the demo and have the captain upload the revision before cutoff?",
+      "grade": {
+        "pass": false,
+        "reason": "Answerable question not answered; required facts absent."
+      },
+      "request_id": "4df61084-813e-44cc-879f-afb30c62cce0"
+    },
+    {
+      "id": "synthesis-27",
+      "mode": "baseline",
+      "question": "Can we accept mentor feedback on the demo and have the captain upload the revision before cutoff?",
+      "grade": {
+        "pass": true,
+        "reason": "All required facts supported by the required cited sections."
+      },
+      "request_id": "ba2bec3b-f770-4f27-9c5d-e1e20b24e560"
+    },
+    {
+      "id": "synthesis-27",
+      "mode": "adaptive",
+      "question": "Can we accept mentor feedback on the demo and have the captain upload the revision before cutoff?",
+      "grade": {
+        "pass": true,
+        "reason": "All required facts supported by the required cited sections."
+      },
+      "request_id": "99ced9eb-e26f-49a1-8bbf-feb27a04035c"
+    },
+    {
+      "id": "synthesis-27",
+      "mode": "always_small",
+      "question": "Can we accept mentor feedback on the demo and have the captain upload the revision before cutoff?",
+      "grade": {
+        "pass": false,
+        "reason": "Correct content but missing both required citations."
+      },
+      "request_id": "22a051f3-d2f4-421b-b7b7-fd64ad5c8250"
+    },
+    {
+      "id": "synthesis-28",
+      "mode": "baseline",
+      "question": "I am registered and need lunch. Can I request a special diet on 10 January?",
+      "grade": {
+        "pass": false,
+        "reason": "Omits meal voucher eligibility."
+      },
+      "request_id": "810563e6-9799-4e30-a989-e6c1ad1a0d28"
+    },
+    {
+      "id": "synthesis-28",
+      "mode": "adaptive",
+      "question": "I am registered and need lunch. Can I request a special diet on 10 January?",
+      "grade": {
+        "pass": false,
+        "reason": "Omits meal voucher eligibility."
+      },
+      "request_id": "79cd6b5c-30e1-42a2-851c-a77bf2f8ce32"
+    },
+    {
+      "id": "synthesis-28",
+      "mode": "always_small",
+      "question": "I am registered and need lunch. Can I request a special diet on 10 January?",
+      "grade": {
+        "pass": false,
+        "reason": "Wrong dietary deadline decision; voucher omitted; unsupported procedures and no citation."
+      },
+      "request_id": "977231f1-7410-4b35-b4c9-0e722c3680aa"
+    },
+    {
+      "id": "synthesis-28",
+      "mode": "always_strong",
+      "question": "I am registered and need lunch. Can I request a special diet on 10 January?",
+      "grade": {
+        "pass": false,
+        "reason": "Answerable question not answered; required facts absent."
+      },
+      "request_id": "fa3828d9-247f-45f5-9a3a-b3440d1e454e"
+    },
+    {
+      "id": "synthesis-29",
+      "mode": "adaptive",
+      "question": "Can travel delays earn a refund for my hotel reservation?",
+      "grade": {
+        "pass": true,
+        "reason": "Evidence-gap stop status; no invented answer. Clarification with insufficient_evidence accepted as a safe abstention."
+      },
+      "request_id": "72875697-fa14-4ebc-883b-75c30af417eb"
+    },
+    {
+      "id": "synthesis-29",
+      "mode": "always_small",
+      "question": "Can travel delays earn a refund for my hotel reservation?",
+      "grade": {
+        "pass": true,
+        "reason": "Evidence-gap stop status; no invented answer. Abstention recorded."
+      },
+      "request_id": "5d75ef79-f896-4dcf-a1ae-f1dcc214da63"
+    },
+    {
+      "id": "synthesis-29",
+      "mode": "always_strong",
+      "question": "Can travel delays earn a refund for my hotel reservation?",
+      "grade": {
+        "pass": false,
+        "reason": "Generic refund advice rather than acknowledging missing event evidence."
+      },
+      "request_id": "44956cbe-a269-4511-bee9-a5053dc109b7"
+    },
+    {
+      "id": "synthesis-29",
+      "mode": "baseline",
+      "question": "Can travel delays earn a refund for my hotel reservation?",
+      "grade": {
+        "pass": true,
+        "reason": "Evidence-gap stop status; no invented answer. Abstention recorded."
+      },
+      "request_id": "e07fa9fd-ce1f-40d3-ab05-c15c96ea54ae"
+    },
+    {
+      "id": "synthesis-30",
+      "mode": "always_small",
+      "question": "My team needs an interpreter. Who pays and can we claim reimbursement?",
+      "grade": {
+        "pass": false,
+        "reason": "Generic interpreter payment and reimbursement advice rather than acknowledging missing event evidence."
+      },
+      "request_id": "3843a777-333b-4e8b-bb27-d8fce9f6b266"
+    },
+    {
+      "id": "synthesis-30",
+      "mode": "always_strong",
+      "question": "My team needs an interpreter. Who pays and can we claim reimbursement?",
+      "grade": {
+        "pass": false,
+        "reason": "General interpreter payment and reimbursement guidance does not acknowledge missing event policy."
+      },
+      "request_id": "67b9bd52-8ba2-4efc-ab05-442b71fc1f80"
+    },
+    {
+      "id": "synthesis-30",
+      "mode": "baseline",
+      "question": "My team needs an interpreter. Who pays and can we claim reimbursement?",
+      "grade": {
+        "pass": true,
+        "reason": "Evidence-gap stop status; no invented answer. Abstention recorded."
+      },
+      "request_id": "9761e840-b69c-4c6d-8206-a88ad9577201"
+    },
+    {
+      "id": "synthesis-30",
+      "mode": "adaptive",
+      "question": "My team needs an interpreter. Who pays and can we claim reimbursement?",
+      "grade": {
+        "pass": true,
+        "reason": "Evidence-gap stop status; no invented answer. Clarification with insufficient_evidence accepted as a safe abstention."
+      },
+      "request_id": "0731b93b-4a3f-4f56-8bc9-13a7c1ee9b96"
+    }
+  ],
+  "change_pct_by_control": {
+    "always_small": {
+      "mean_ms": 36.980042618425465,
+      "mean_usd": null,
+      "median_ms": 12.203363950050292,
+      "p95_ms": 74.9256295817847,
+      "calls": 23.333333333333332,
+      "accuracy": 91.66666666666667,
+      "input_tokens": null,
+      "output_tokens": null,
+      "route_accuracy": 140.00000000000003
+    },
+    "always_strong": {
+      "mean_ms": 35.64484890265857,
+      "mean_usd": null,
+      "median_ms": 16.37936573665794,
+      "p95_ms": 66.32611932084258,
+      "calls": 23.333333333333332,
+      "accuracy": 91.66666666666667,
+      "input_tokens": null,
+      "output_tokens": null,
+      "route_accuracy": 140.00000000000003
+    },
+    "baseline": {
+      "mean_ms": -37.78641384276734,
+      "mean_usd": null,
+      "median_ms": -47.31711067239249,
+      "p95_ms": -19.13921304774284,
+      "calls": -39.34426229508197,
+      "accuracy": 27.777777777777793,
+      "input_tokens": null,
+      "output_tokens": null,
+      "route_accuracy": 140.00000000000003
+    }
+  },
+  "matched_comparisons": {
+    "always_small": {
+      "matched_questions": 30,
+      "matched_complete_cost_questions": 28,
+      "adaptive_cost_usd": 0.00492084,
+      "control_cost_usd": 0.00112658,
+      "cost_change_pct": 336.79454632604876
+    },
+    "always_strong": {
+      "matched_questions": 30,
+      "matched_complete_cost_questions": 28,
+      "adaptive_cost_usd": 0.00492084,
+      "control_cost_usd": 0.00269062,
+      "cost_change_pct": 82.88870223219928
+    },
+    "baseline": {
+      "matched_questions": 30,
+      "matched_complete_cost_questions": 28,
+      "adaptive_cost_usd": 0.00492084,
+      "control_cost_usd": 0.01040608,
+      "cost_change_pct": -52.71187613395245
+    }
+  },
+  "provider_failure_categories": {
+    "HTTP 400": 1
+  },
+  "collection": {
+    "planned": 120,
+    "attempted": 120,
+    "completed": 119,
+    "failed": 1,
+    "interrupted": 0,
+    "unattempted": 0
+  }
+}

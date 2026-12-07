@@ -25,7 +25,7 @@ def all_known_sum(values):
 def validate_execution_ledger(folder, manifest, expected):
     ledger_name = manifest.get("execution_ledger")
     if ledger_name is None:
-        return
+        return None
     if not isinstance(ledger_name, str) or Path(ledger_name).name != ledger_name:
         raise ValueError("Invalid execution ledger path")
     path = folder / ledger_name
@@ -49,6 +49,110 @@ def validate_execution_ledger(folder, manifest, expected):
               for status in ("unattempted", "in_progress", "completed", "failed", "interrupted")}
     if ledger.get("counts") != counts:
         raise ValueError("Execution ledger counts are inconsistent")
+    return ledger
+
+
+def failed_execution(row):
+    return row["result"]["status"] == "error" or row.get("http_status", 200) >= 400
+
+
+def failure_category(row):
+    error = (row["result"].get("error") or "").upper()
+    for status in (400, 429, 503):
+        if f"HTTP {status}" in error:
+            return f"HTTP {status}"
+    status = row.get("http_status")
+    return f"HTTP {status}" if status is not None and status >= 400 else "execution error"
+
+
+def question_category(case, category):
+    unanswerable = case["expected_facts"] == "ABSTAIN"
+    if category == "direct_general_knowledge":
+        return case["label"] == "direct"
+    if category in ("lookup", "synthesis"):
+        return case["label"] == category
+    if category == "answerable_handbook":
+        return case["label"] in ("lookup", "synthesis") and not unanswerable
+    if category == "unanswerable":
+        return unanswerable
+    raise ValueError(f"Unknown question category: {category}")
+
+
+def four_mode_metrics(rows, execution_entries):
+    result = metrics(rows)
+    entries = [item for item in execution_entries if item["mode"] == rows[0]["result"]["mode"]]
+    counts = {status: sum(item["status"] == status for item in entries)
+              for status in ("unattempted", "in_progress", "completed", "failed", "interrupted")}
+    totals = [row["result"]["totals"] for row in rows]
+    steps = [step for row in rows for step in row["result"]["trace"] if step["usage_source"] != "local"]
+    result.update(
+        planned=len(entries),
+        attempted=sum(counts[s] for s in ("in_progress", "completed", "failed", "interrupted")),
+        execution_counts=counts,
+        rubric_failures=len(rows) - result["correct"],
+        provider_failures=sum(failed_execution(row) for row in rows),
+        mean_ms=mean(total["elapsed_ms"] for total in totals),
+        missing_input_tokens=sum(total["input_tokens"] is None for total in totals),
+        missing_output_tokens=sum(total["output_tokens"] is None for total in totals),
+        unknown_provider_step_usage={
+            field: sum(step.get(field) is None for step in steps)
+            for field in ("input_tokens", "output_tokens", "cost_usd")
+        },
+    )
+    categories = {}
+    for category in ("direct_general_knowledge", "lookup", "synthesis", "answerable_handbook", "unanswerable"):
+        selected = [row for row in rows if question_category(row["case"], category)]
+        passed = sum(row["grade"]["pass"] for row in selected)
+        categories[category] = {
+            "n": len(selected),
+            "passed": passed,
+            "failed": len(selected) - passed,
+            "accuracy": passed / len(selected) if selected else None,
+        }
+    answerable = [row for row in rows if not question_category(row["case"], "unanswerable")]
+    unanswerable = [row for row in rows if question_category(row["case"], "unanswerable")]
+    result["question_categories"] = categories
+    result["correct_abstentions_unanswerable"] = sum(
+        row["grade"]["pass"] and row["result"]["status"] in ("abstained", "clarification")
+        for row in unanswerable
+    )
+    result["incorrect_abstentions_answerable"] = sum(
+        not row["grade"]["pass"] and row["result"]["status"] == "abstained"
+        for row in answerable
+    )
+    result["missed_answerable_clarifications"] = sum(
+        not row["grade"]["pass"] and row["result"]["status"] == "clarification"
+        for row in answerable
+    )
+    return result
+
+
+def matched_cost_comparisons(raw, selected):
+    by_mode = {
+        mode: {row["case"]["id"]: row for row in raw if row["result"]["mode"] == mode}
+        for mode in selected
+    }
+    adaptive = by_mode["adaptive"]
+    comparisons = {}
+    for mode in selected:
+        if mode == "adaptive":
+            continue
+        common = set(adaptive) & set(by_mode[mode])
+        known = sorted(
+            case_id for case_id in common
+            if adaptive[case_id]["result"]["totals"]["cost_usd"] is not None
+            and by_mode[mode][case_id]["result"]["totals"]["cost_usd"] is not None
+        )
+        adaptive_cost = sum(adaptive[case_id]["result"]["totals"]["cost_usd"] for case_id in known)
+        control_cost = sum(by_mode[mode][case_id]["result"]["totals"]["cost_usd"] for case_id in known)
+        comparisons[mode] = {
+            "matched_questions": len(common),
+            "matched_complete_cost_questions": len(known),
+            "adaptive_cost_usd": adaptive_cost,
+            "control_cost_usd": control_cost,
+            "cost_change_pct": 100 * (adaptive_cost / control_cost - 1) if control_cost else None,
+        }
+    return comparisons
 
 
 def metrics(rows):
@@ -87,7 +191,7 @@ def make_report(folder):
     if tuple(selected) not in (MODES, EVALUATION_MODES):
         raise ValueError("Unsupported evaluation mode contract")
     expected = {(case_id, mode) for case_id in held for mode in selected}
-    validate_execution_ledger(folder, manifest, expected)
+    ledger = validate_execution_ledger(folder, manifest, expected)
     raw = [json.loads(line) for line in (folder/"raw.jsonl").read_text(encoding="utf8").splitlines()]
     key, grades = load(folder/"key.json"), load(folder/"grades.json")
     pairs = [(row["case"]["id"], row["result"]["mode"]) for row in raw]
@@ -103,16 +207,31 @@ def make_report(folder):
         grade = mapped[pair]
         if type(grade["pass"]) is not bool or not grade["reason"].strip():
             raise ValueError("Every case needs an explicit grade and reason")
-        if (row["result"]["status"] == "error" or row.get("http_status", 200) >= 400) and grade["pass"]:
+        if failed_execution(row) and grade["pass"]:
             raise ValueError("HTTP and provider errors must be scored as misses")
         row["grade"] = grade
         comparison.append(dict(id=pair[0],mode=pair[1],question=row["case"]["question"],
                                grade=grade,request_id=row["result"]["request_id"]))
-    modes = {m:metrics([r for r in raw if r["result"]["mode"]==m]) for m in selected}
+    if tuple(selected) == EVALUATION_MODES:
+        execution_entries = (ledger["executions"] if ledger else [
+            {"mode": row["result"]["mode"],
+             "status": "failed" if failed_execution(row) else "completed"}
+            for row in raw
+        ])
+        modes = {
+            mode: four_mode_metrics(
+                [row for row in raw if row["result"]["mode"] == mode], execution_entries
+            )
+            for mode in selected
+        }
+    else:
+        modes = {m:metrics([r for r in raw if r["result"]["mode"]==m]) for m in selected}
     adaptive, baseline = modes["adaptive"], modes["baseline"]
-    def relative_changes(control):
+    def relative_changes(control, include_mean=False):
         fields = ("mean_usd", "median_ms", "p95_ms", "calls", "accuracy",
                   "input_tokens", "output_tokens", "route_accuracy")
+        if include_mean:
+            fields = ("mean_ms",) + fields
         return {k: 100 * (adaptive[k] - control[k]) / control[k]
                 if control[k] and adaptive[k] is not None else None for k in fields}
 
@@ -132,7 +251,28 @@ def make_report(folder):
                                 confusion=confusion_matrix(actual,predicted,labels=LABELS).tolist()),
                 pairs=comparison)
     if "modes" in manifest:
-        report["change_pct_by_control"] = {m: relative_changes(modes[m]) for m in selected if m != "adaptive"}
+        include_mean = tuple(selected) == EVALUATION_MODES
+        report["change_pct_by_control"] = {
+            m: relative_changes(modes[m], include_mean)
+            for m in selected if m != "adaptive"
+        }
+    if tuple(selected) == EVALUATION_MODES:
+        report["matched_comparisons"] = matched_cost_comparisons(raw, selected)
+        report["provider_failure_categories"] = dict(Counter(
+            failure_category(row) for row in raw if failed_execution(row)
+        ))
+        if ledger:
+            report["collection"] = {
+                "planned": ledger["planned_count"],
+                "attempted": sum(
+                    ledger["counts"][status]
+                    for status in ("in_progress", "completed", "failed", "interrupted")
+                ),
+                "completed": ledger["counts"]["completed"],
+                "failed": ledger["counts"]["failed"],
+                "interrupted": ledger["counts"]["interrupted"],
+                "unattempted": ledger["counts"]["unattempted"],
+            }
     return report
 
 

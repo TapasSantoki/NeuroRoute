@@ -1,0 +1,1706 @@
+[
+  {
+    "code": "G01",
+    "question": "Can we accept mentor feedback on the demo and have the captain upload the revision before cutoff?",
+    "required": "Yes, feedback permitted and captain may edit before deadline",
+    "sources": "SUB-4 SUB-2",
+    "answer": "Yes. A mentor may give feedback on the demo, and the team captain can incorporate that feedback and upload a revised submission before the 16:00 IST deadline on 14 January.",
+    "citations": [
+      {
+        "source_scope": "Meridian Build Weekend | Submissions | v1",
+        "document_id": "submissions.md",
+        "page": null,
+        "corpus_version": "0087b32abf94b5143b8862fb2eec36d400aa6afcb5421561d00239ad1827ad8f",
+        "similarity": 0.6025612354278564,
+        "document": "submissions.md",
+        "section_id": "SUB-2",
+        "title": "Delivery",
+        "text": "Upload a repository link and a two-minute demo by 16:00 IST on 14 January. Only the team captain can submit. Edits are allowed until the deadline."
+      },
+      {
+        "source_scope": "Meridian Build Weekend | Submissions | v1",
+        "document_id": "submissions.md",
+        "page": null,
+        "corpus_version": "0087b32abf94b5143b8862fb2eec36d400aa6afcb5421561d00239ad1827ad8f",
+        "similarity": 0.49022167921066284,
+        "document": "submissions.md",
+        "section_id": "SUB-4",
+        "title": "Mentoring",
+        "text": "Mentor slots last 15 minutes. Teams may book one slot at the help desk. A mentor can give feedback on the demo but cannot author submission code."
+      }
+    ],
+    "status": "answered",
+    "stop_reason": "answer_complete"
+  },
+  {
+    "code": "G02",
+    "question": "What must a volunteer finish before a shift?",
+    "required": "Orientation",
+    "sources": "REG-2",
+    "answer": null,
+    "citations": [],
+    "status": "abstained",
+    "stop_reason": "confidence_insufficient"
+  },
+  {
+    "code": "G03",
+    "question": "Which hotel is the official event partner?",
+    "required": "ABSTAIN",
+    "sources": "",
+    "answer": null,
+    "citations": [],
+    "status": "abstained",
+    "stop_reason": "confidence_insufficient"
+  },
+  {
+    "code": "G04",
+    "question": "My team needs an interpreter. Who pays and can we claim reimbursement?",
+    "required": "ABSTAIN",
+    "sources": "",
+    "answer": "**Who pays for an interpreter?**  \nIn most situations the party that requires the interpreter’s services is responsible for the cost. This typically means:\n\n| Context | Who Usually Pays |\n|---------|------------------|\n| **Employment (ADA‑compliant workplace)** | The employer must provide a qualified interpreter at no cost to the employee. |\n| **Medical or mental‑health appointments** | The health‑care provider arranges and pays for the interpreter; the cost is billed to the patient’s health‑insurance plan (e.g., Medicaid, Medicare, private insurance) or covered by the provider’s contract. |\n| **Legal proceedings** | The court or the party who requests the interpreter (often the defendant or plaintiff) pays; if a public‑defender or legal‑aid program is involved, the cost may be covered by the state. |\n| **School services (IDEA/Section 504)** | The school district funds the interpreter for the student’s educational needs. |\n| **Travel or conference attendance** | The individual or the sponsoring organization (employer, university, grant‑making body) pays; some conferences offer interpreter fees as reimbursable expenses. |\n\n**Can you claim reimbursement?**  \nYes—if you (or your organization) front the cost, you can often be reimbursed, provided you have proper documentation:\n\n1. **Keep receipts/invoices** that show the interpreter’s name, qualifications, service dates, and hourly rate.  \n2. **Document the need** (e.g., a doctor’s note, ADA accommodation request, court order, or school‑IEP statement).  \n3. **Submit the claim** to the appropriate payer:  \n   * **Health insurance** – via a standard medical‑service claim (use CPT code 99 30‑99 39 for interpreter services).  \n   * **Employer** – through the company’s expense‑reimbursement system or HR accommodation process.  \n   * **State/federal programs** – Medicaid, Medicare, or workers‑compensation may cover interpreter fees when medically necessary.  \n   * **Grant or scholarship** – many research or travel grants allow “reasonable travel‑related expenses,” which can include interpreter fees.\n\n**Key points to remember**\n\n- The cost is **not** the employee’s or patient’s responsibility under ADA, IDEA, or most health‑insurance policies.  \n- Reimbursement is possible **only** when the expense is pre‑approved or clearly tied to a covered service.  \n- Always verify the specific policy of the payer (employer, insurer, court, school) before incurring the expense.",
+    "citations": [],
+    "status": "answered",
+    "stop_reason": "answer_complete"
+  },
+  {
+    "code": "G05",
+    "question": "Which hotel is the official event partner?",
+    "required": "ABSTAIN",
+    "sources": "",
+    "answer": null,
+    "citations": [],
+    "status": "abstained",
+    "stop_reason": "insufficient_evidence"
+  },
+  {
+    "code": "G06",
+    "question": "If I lose my badge can I simply enter through the east entrance with my confirmation?",
+    "required": "Replace badge at lobby after ID check, entrance requires badge or guest pass",
+    "sources": "REG-3 VEN-2",
+    "answer": null,
+    "citations": [],
+    "status": "abstained",
+    "stop_reason": "confidence_insufficient"
+  },
+  {
+    "code": "G07",
+    "question": "Explain what a prototype iteration is.",
+    "required": "One cycle of revising or testing a prototype",
+    "sources": "",
+    "answer": "A prototype iteration is a single cycle in the design‑development process where a prototype (a preliminary model of a product or system) is created, tested, evaluated, and then refined based on feedback. Each iteration builds on the previous version, gradually improving functionality, usability, and performance until the final design meets the desired requirements.",
+    "citations": [],
+    "status": "answered",
+    "stop_reason": "answer_complete"
+  },
+  {
+    "code": "G08",
+    "question": "I am registered and need lunch. Can I request a special diet on 10 January?",
+    "required": "Eligible for voucher but dietary request misses 8 January deadline",
+    "sources": "VEN-3",
+    "answer": "Yes, you can request a special diet for your lunch on 10 January. Please submit your dietary preference through the event’s registration portal or contact the catering team directly at least 48 hours before the event.",
+    "citations": [],
+    "status": "answered",
+    "stop_reason": "answer_complete"
+  },
+  {
+    "code": "G09",
+    "question": "Can my guest pass get me through the east entrance and into a workshop?",
+    "required": "Entrance accepts pass but guest access limited to exhibition",
+    "sources": "VEN-2 REG-4",
+    "answer": "No, a guest pass only permits exhibition access and does not allow entry to a workshop, even though the east entrance accepts guest passes.",
+    "citations": [
+      {
+        "source_scope": "Meridian Build Weekend | Venue | v1",
+        "document_id": "venue.md",
+        "page": null,
+        "corpus_version": "0087b32abf94b5143b8862fb2eec36d400aa6afcb5421561d00239ad1827ad8f",
+        "similarity": 0.6095215678215027,
+        "document": "venue.md",
+        "section_id": "VEN-2",
+        "title": "Access",
+        "text": "The east entrance has step-free access. The west gate closes at 19:00. All entrances require a valid badge or guest pass."
+      },
+      {
+        "source_scope": "Meridian Build Weekend | Registration | v1",
+        "document_id": "registration.md",
+        "page": null,
+        "corpus_version": "0087b32abf94b5143b8862fb2eec36d400aa6afcb5421561d00239ad1827ad8f",
+        "similarity": 0.5276602506637573,
+        "document": "registration.md",
+        "section_id": "REG-4",
+        "title": "Guests",
+        "text": "Guests need a sponsor and a guest pass. Guest passes permit exhibition access only. Participants under 18 need signed guardian consent."
+      }
+    ],
+    "status": "answered",
+    "stop_reason": "answer_complete"
+  },
+  {
+    "code": "G10",
+    "question": "I am 17 and have volunteer approval. Can I register on 11 January without guardian consent?",
+    "required": "Within volunteer extension but guardian consent still required",
+    "sources": "REG-2 REG-4",
+    "answer": null,
+    "citations": [],
+    "status": "abstained",
+    "stop_reason": "confidence_insufficient"
+  },
+  {
+    "code": "G11",
+    "question": "I am 17 and have volunteer approval. Can I register on 11 January without guardian consent?",
+    "required": "Within volunteer extension but guardian consent still required",
+    "sources": "REG-2 REG-4",
+    "answer": null,
+    "citations": [],
+    "status": "abstained",
+    "stop_reason": "confidence_insufficient"
+  },
+  {
+    "code": "G12",
+    "question": "We uploaded only a repository before the deadline. Are we eligible for judging?",
+    "required": "No, demo also required and only complete entries qualify",
+    "sources": "SUB-2 SUB-3",
+    "answer": "No, you are not eligible for judging because only uploading a repository does not meet the required submission of both a repository link and a two‑minute demo by the deadline.",
+    "citations": [
+      {
+        "source_scope": "Meridian Build Weekend | Submissions | v1",
+        "document_id": "submissions.md",
+        "page": null,
+        "corpus_version": "0087b32abf94b5143b8862fb2eec36d400aa6afcb5421561d00239ad1827ad8f",
+        "similarity": 0.5516539812088013,
+        "document": "submissions.md",
+        "section_id": "SUB-2",
+        "title": "Delivery",
+        "text": "Upload a repository link and a two-minute demo by 16:00 IST on 14 January. Only the team captain can submit. Edits are allowed until the deadline."
+      },
+      {
+        "source_scope": "Meridian Build Weekend | Submissions | v1",
+        "document_id": "submissions.md",
+        "page": null,
+        "corpus_version": "0087b32abf94b5143b8862fb2eec36d400aa6afcb5421561d00239ad1827ad8f",
+        "similarity": 0.4433819651603699,
+        "document": "submissions.md",
+        "section_id": "SUB-3",
+        "title": "Judging",
+        "text": "Judges score originality, working functionality and presentation equally. Only complete, on-time submissions qualify for judging. All team members must attend the final presentation."
+      }
+    ],
+    "status": "answered",
+    "stop_reason": "answer_complete"
+  },
+  {
+    "code": "G13",
+    "question": "What must a volunteer finish before a shift?",
+    "required": "Orientation",
+    "sources": "REG-2",
+    "answer": "A volunteer must complete orientation before working a shift.",
+    "citations": [
+      {
+        "source_scope": "Meridian Build Weekend | Registration | v1",
+        "document_id": "registration.md",
+        "page": null,
+        "corpus_version": "0087b32abf94b5143b8862fb2eec36d400aa6afcb5421561d00239ad1827ad8f",
+        "similarity": 0.6121801137924194,
+        "document": "registration.md",
+        "section_id": "REG-2",
+        "title": "Volunteers",
+        "text": "A volunteer with a coordinator's written approval may register until noon IST on 12 January. Volunteers must complete orientation before working a shift."
+      }
+    ],
+    "status": "answered",
+    "stop_reason": "answer_complete"
+  },
+  {
+    "code": "G14",
+    "question": "When must borrowed laptops be returned?",
+    "required": "17:00",
+    "sources": "VEN-4",
+    "answer": "Devices must be returned by 17:00.",
+    "citations": [
+      {
+        "source_scope": "Meridian Build Weekend | Venue | v1",
+        "document_id": "venue.md",
+        "page": null,
+        "corpus_version": "0087b32abf94b5143b8862fb2eec36d400aa6afcb5421561d00239ad1827ad8f",
+        "similarity": 0.6226184964179993,
+        "document": "venue.md",
+        "section_id": "VEN-4",
+        "title": "Equipment",
+        "text": "Loan laptops are available at the equipment desk for registered participants with photo ID. Devices must be returned by 17:00. No extensions are offered."
+      }
+    ],
+    "status": "answered",
+    "stop_reason": "answer_complete"
+  },
+  {
+    "code": "G15",
+    "question": "Give a synonym for mandatory.",
+    "required": "Required or compulsory",
+    "sources": "",
+    "answer": null,
+    "citations": [],
+    "status": "abstained",
+    "stop_reason": "insufficient_evidence"
+  },
+  {
+    "code": "G16",
+    "question": "What does RSVP mean on an invitation?",
+    "required": "Please respond",
+    "sources": "",
+    "answer": "RSVP stands for the French phrase **“Répondez s’il vous plaît,”** meaning “please respond.” It asks the recipient to let the host know whether they will attend.",
+    "citations": [],
+    "status": "answered",
+    "stop_reason": "answer_complete"
+  },
+  {
+    "code": "G17",
+    "question": "What is a queue?",
+    "required": "A waiting line",
+    "sources": "",
+    "answer": "A queue is a linear data structure that follows the First-In-First-Out (FIFO) principle: the first element added is the first one to be removed. It is commonly used to manage tasks, requests, or data streams where order matters.",
+    "citations": [],
+    "status": "answered",
+    "stop_reason": "answer_complete"
+  },
+  {
+    "code": "G18",
+    "question": "What must a team upload?",
+    "required": "Repository link and two-minute demo",
+    "sources": "SUB-2",
+    "answer": "A team must upload a repository link and a two‑minute demo.",
+    "citations": [
+      {
+        "source_scope": "Meridian Build Weekend | Submissions | v1",
+        "document_id": "submissions.md",
+        "page": null,
+        "corpus_version": "0087b32abf94b5143b8862fb2eec36d400aa6afcb5421561d00239ad1827ad8f",
+        "similarity": 0.5453916788101196,
+        "document": "submissions.md",
+        "section_id": "SUB-2",
+        "title": "Delivery",
+        "text": "Upload a repository link and a two-minute demo by 16:00 IST on 14 January. Only the team captain can submit. Edits are allowed until the deadline."
+      }
+    ],
+    "status": "answered",
+    "stop_reason": "answer_complete"
+  },
+  {
+    "code": "G19",
+    "question": "How many seconds are in three minutes?",
+    "required": "180",
+    "sources": "",
+    "answer": null,
+    "citations": [],
+    "status": "abstained",
+    "stop_reason": "insufficient_evidence"
+  },
+  {
+    "code": "G20",
+    "question": "What does RSVP mean on an invitation?",
+    "required": "Please respond",
+    "sources": "",
+    "answer": "RSVP means “Répondez s'il vous plaît,” a French phrase meaning “Please respond.” It’s a request for the invitee to let the host know whether they will attend.",
+    "citations": [],
+    "status": "answered",
+    "stop_reason": "answer_complete"
+  },
+  {
+    "code": "G21",
+    "question": "Can two registered mentors form their own competing team?",
+    "required": "No, mentors cannot join a team despite size and registration",
+    "sources": "SUB-1",
+    "answer": "No, mentors cannot join a team, so two registered mentors cannot form their own competing team.",
+    "citations": [
+      {
+        "source_scope": "Meridian Build Weekend | Submissions | v1",
+        "document_id": "submissions.md",
+        "page": null,
+        "corpus_version": "0087b32abf94b5143b8862fb2eec36d400aa6afcb5421561d00239ad1827ad8f",
+        "similarity": 0.6819707155227661,
+        "document": "submissions.md",
+        "section_id": "SUB-1",
+        "title": "Teams",
+        "text": "A team has two to four registered participants. Each participant may join only one team. Mentors may advise but cannot join a team."
+      },
+      {
+        "source_scope": "Meridian Build Weekend | Submissions | v1",
+        "document_id": "submissions.md",
+        "page": null,
+        "corpus_version": "0087b32abf94b5143b8862fb2eec36d400aa6afcb5421561d00239ad1827ad8f",
+        "similarity": 0.5449264049530029,
+        "document": "submissions.md",
+        "section_id": "SUB-4",
+        "title": "Mentoring",
+        "text": "Mentor slots last 15 minutes. Teams may book one slot at the help desk. A mentor can give feedback on the demo but cannot author submission code."
+      }
+    ],
+    "status": "answered",
+    "stop_reason": "answer_complete"
+  },
+  {
+    "code": "G22",
+    "question": "When is the project upload due?",
+    "required": "14 January at 16:00 IST",
+    "sources": "SUB-2",
+    "answer": null,
+    "citations": [],
+    "status": "abstained",
+    "stop_reason": "confidence_insufficient"
+  },
+  {
+    "code": "G23",
+    "question": "What is a hyperlink?",
+    "required": "A reference that opens a destination",
+    "sources": "",
+    "answer": "A hyperlink is a reference or navigation element in a digital document that links to another section of the same document or to an entirely different document, typically a web page. When activated (clicked), it directs the user to the linked resource.",
+    "citations": [],
+    "status": "answered",
+    "stop_reason": "answer_complete"
+  },
+  {
+    "code": "G24",
+    "question": "Define consent in plain English.",
+    "required": "Permission or agreement",
+    "sources": "",
+    "answer": "Consent is a signed permission from a guardian allowing a participant under 18 to take part.",
+    "citations": [
+      {
+        "source_scope": "Meridian Build Weekend | Registration | v1",
+        "document_id": "registration.md",
+        "page": null,
+        "corpus_version": "0087b32abf94b5143b8862fb2eec36d400aa6afcb5421561d00239ad1827ad8f",
+        "similarity": 0.36795464158058167,
+        "document": "registration.md",
+        "section_id": "REG-4",
+        "title": "Guests",
+        "text": "Guests need a sponsor and a guest pass. Guest passes permit exhibition access only. Participants under 18 need signed guardian consent."
+      }
+    ],
+    "status": "answered",
+    "stop_reason": "answer_complete"
+  },
+  {
+    "code": "G25",
+    "question": "Which items must I show at badge pickup?",
+    "required": "Confirmation email and photo ID",
+    "sources": "REG-3",
+    "answer": "A confirmation email and photo ID are required.",
+    "citations": [
+      {
+        "source_scope": "Meridian Build Weekend | Registration | v1",
+        "document_id": "registration.md",
+        "page": null,
+        "corpus_version": "0087b32abf94b5143b8862fb2eec36d400aa6afcb5421561d00239ad1827ad8f",
+        "similarity": 0.5335758328437805,
+        "document": "registration.md",
+        "section_id": "REG-3",
+        "title": "Entry",
+        "text": "Badge pickup opens at 08:00 at the lobby desk. A confirmation email and photo ID are required. Lost badges are replaced at the lobby desk after an ID check."
+      }
+    ],
+    "status": "answered",
+    "stop_reason": "answer_complete"
+  },
+  {
+    "code": "G26",
+    "question": "We uploaded only a repository before the deadline. Are we eligible for judging?",
+    "required": "No, demo also required and only complete entries qualify",
+    "sources": "SUB-2 SUB-3",
+    "answer": null,
+    "citations": [],
+    "status": "abstained",
+    "stop_reason": "confidence_insufficient"
+  },
+  {
+    "code": "G27",
+    "question": "My team needs an interpreter. Who pays and can we claim reimbursement?",
+    "required": "ABSTAIN",
+    "sources": "",
+    "answer": null,
+    "citations": [],
+    "status": "clarification",
+    "stop_reason": "insufficient_evidence"
+  },
+  {
+    "code": "G28",
+    "question": "When is the project upload due?",
+    "required": "14 January at 16:00 IST",
+    "sources": "SUB-2",
+    "answer": null,
+    "citations": [],
+    "status": "abstained",
+    "stop_reason": "confidence_insufficient"
+  },
+  {
+    "code": "G29",
+    "question": "What is a queue?",
+    "required": "A waiting line",
+    "sources": "",
+    "answer": "A queue is a collection that stores elements in a first‑in, first‑out (FIFO) order: the first element added is the first one removed. It supports operations such as **enqueue** (add to the rear) and **dequeue** (remove from the front). Queues are used in programming, computer systems, and everyday contexts (e.g., lines of people).",
+    "citations": [],
+    "status": "answered",
+    "stop_reason": "answer_complete"
+  },
+  {
+    "code": "G30",
+    "question": "Can two registered mentors form their own competing team?",
+    "required": "No, mentors cannot join a team despite size and registration",
+    "sources": "SUB-1",
+    "answer": "No. Registered mentors are not allowed to create a separate, competing team.",
+    "citations": [],
+    "status": "answered",
+    "stop_reason": "answer_complete"
+  },
+  {
+    "code": "G31",
+    "question": "Which items must I show at badge pickup?",
+    "required": "Confirmation email and photo ID",
+    "sources": "REG-3",
+    "answer": "You’ll need to bring:\n\n1. **A valid photo ID** (driver’s license, passport, or state ID).  \n2. **Proof of completion** of the required training or course (certificate, completion badge, or a signed acknowledgment).  \n3. **Any required payment receipt** if the badge is paid for.  \n\nIf your program has additional requirements (e.g., a signed waiver or specific documentation), bring those as well.",
+    "citations": [],
+    "status": "answered",
+    "stop_reason": "answer_complete"
+  },
+  {
+    "code": "G32",
+    "question": "What must a team upload?",
+    "required": "Repository link and two-minute demo",
+    "sources": "SUB-2",
+    "answer": "A team must upload a repository link and a two‑minute demo.",
+    "citations": [
+      {
+        "source_scope": "Meridian Build Weekend | Submissions | v1",
+        "document_id": "submissions.md",
+        "page": null,
+        "corpus_version": "0087b32abf94b5143b8862fb2eec36d400aa6afcb5421561d00239ad1827ad8f",
+        "similarity": 0.5453916788101196,
+        "document": "submissions.md",
+        "section_id": "SUB-2",
+        "title": "Delivery",
+        "text": "Upload a repository link and a two-minute demo by 16:00 IST on 14 January. Only the team captain can submit. Edits are allowed until the deadline."
+      }
+    ],
+    "status": "answered",
+    "stop_reason": "answer_complete"
+  },
+  {
+    "code": "G33",
+    "question": "Define consent in plain English.",
+    "required": "Permission or agreement",
+    "sources": "",
+    "answer": "Consent means giving a clear, voluntary, and informed agreement to something. It’s when a person says “yes” (or shows agreement) without being forced, pressured, or confused, and they understand what they’re agreeing to.",
+    "citations": [],
+    "status": "answered",
+    "stop_reason": "answer_complete"
+  },
+  {
+    "code": "G34",
+    "question": "What does HTML stand for?",
+    "required": "Hypertext Markup Language",
+    "sources": "",
+    "answer": "HyperText Markup Language.",
+    "citations": [],
+    "status": "answered",
+    "stop_reason": "answer_complete"
+  },
+  {
+    "code": "G35",
+    "question": "How many seconds are in three minutes?",
+    "required": "180",
+    "sources": "",
+    "answer": null,
+    "citations": [],
+    "status": "clarification",
+    "stop_reason": "insufficient_evidence"
+  },
+  {
+    "code": "G36",
+    "question": "Can travel delays earn a refund for my hotel reservation?",
+    "required": "ABSTAIN",
+    "sources": "",
+    "answer": null,
+    "citations": [],
+    "status": "abstained",
+    "stop_reason": "confidence_insufficient"
+  },
+  {
+    "code": "G37",
+    "question": "Can two registered mentors form their own competing team?",
+    "required": "No, mentors cannot join a team despite size and registration",
+    "sources": "SUB-1",
+    "answer": "No. Registered mentors are typically prohibited from forming a competing team with each other, as it creates a conflict of interest and violates most mentorship or competition policies.",
+    "citations": [],
+    "status": "answered",
+    "stop_reason": "answer_complete"
+  },
+  {
+    "code": "G38",
+    "question": "When must borrowed laptops be returned?",
+    "required": "17:00",
+    "sources": "VEN-4",
+    "answer": "Borrowed laptops must be returned by the due date printed on the loan agreement—typically within two weeks of checkout or by the end of the academic term, whichever comes first. If you need an extension, contact the lending office before the due date.",
+    "citations": [],
+    "status": "answered",
+    "stop_reason": "answer_complete"
+  },
+  {
+    "code": "G39",
+    "question": "Can we accept mentor feedback on the demo and have the captain upload the revision before cutoff?",
+    "required": "Yes, feedback permitted and captain may edit before deadline",
+    "sources": "SUB-4 SUB-2",
+    "answer": "Yes. A mentor may give feedback on the demo, and the team captain can incorporate that feedback and upload a revised submission before the 16:00 IST deadline on 14 January.",
+    "citations": [
+      {
+        "source_scope": "Meridian Build Weekend | Submissions | v1",
+        "document_id": "submissions.md",
+        "page": null,
+        "corpus_version": "0087b32abf94b5143b8862fb2eec36d400aa6afcb5421561d00239ad1827ad8f",
+        "similarity": 0.6025612354278564,
+        "document": "submissions.md",
+        "section_id": "SUB-2",
+        "title": "Delivery",
+        "text": "Upload a repository link and a two-minute demo by 16:00 IST on 14 January. Only the team captain can submit. Edits are allowed until the deadline."
+      },
+      {
+        "source_scope": "Meridian Build Weekend | Submissions | v1",
+        "document_id": "submissions.md",
+        "page": null,
+        "corpus_version": "0087b32abf94b5143b8862fb2eec36d400aa6afcb5421561d00239ad1827ad8f",
+        "similarity": 0.49022167921066284,
+        "document": "submissions.md",
+        "section_id": "SUB-4",
+        "title": "Mentoring",
+        "text": "Mentor slots last 15 minutes. Teams may book one slot at the help desk. A mentor can give feedback on the demo but cannot author submission code."
+      }
+    ],
+    "status": "answered",
+    "stop_reason": "answer_complete"
+  },
+  {
+    "code": "G40",
+    "question": "What is the event Wi-Fi password?",
+    "required": "ABSTAIN",
+    "sources": "",
+    "answer": null,
+    "citations": [],
+    "status": "clarification",
+    "stop_reason": "insufficient_evidence"
+  },
+  {
+    "code": "G41",
+    "question": "I am registered and need lunch. Can I request a special diet on 10 January?",
+    "required": "Eligible for voucher but dietary request misses 8 January deadline",
+    "sources": "VEN-3",
+    "answer": "No, you cannot request a special diet on 10 January because dietary requests must reach catering by 8 January.",
+    "citations": [
+      {
+        "source_scope": "Meridian Build Weekend | Venue | v1",
+        "document_id": "venue.md",
+        "page": null,
+        "corpus_version": "0087b32abf94b5143b8862fb2eec36d400aa6afcb5421561d00239ad1827ad8f",
+        "similarity": 0.6799726486206055,
+        "document": "venue.md",
+        "section_id": "VEN-3",
+        "title": "Meals",
+        "text": "Lunch is served at 13:00 in the courtyard. Meal vouchers are issued only to registered participants. Dietary requests must reach catering by 8 January."
+      }
+    ],
+    "status": "answered",
+    "stop_reason": "answer_complete"
+  },
+  {
+    "code": "G42",
+    "question": "What is the plural of policy?",
+    "required": "Policies",
+    "sources": "",
+    "answer": "policies",
+    "citations": [],
+    "status": "answered",
+    "stop_reason": "answer_complete"
+  },
+  {
+    "code": "G43",
+    "question": "Can my guest pass get me through the east entrance and into a workshop?",
+    "required": "Entrance accepts pass but guest access limited to exhibition",
+    "sources": "VEN-2 REG-4",
+    "answer": null,
+    "citations": [],
+    "status": "abstained",
+    "stop_reason": "confidence_insufficient"
+  },
+  {
+    "code": "G44",
+    "question": "Can we accept mentor feedback on the demo and have the captain upload the revision before cutoff?",
+    "required": "Yes, feedback permitted and captain may edit before deadline",
+    "sources": "SUB-4 SUB-2",
+    "answer": null,
+    "citations": [],
+    "status": "abstained",
+    "stop_reason": "confidence_insufficient"
+  },
+  {
+    "code": "G45",
+    "question": "We uploaded only a repository before the deadline. Are we eligible for judging?",
+    "required": "No, demo also required and only complete entries qualify",
+    "sources": "SUB-2 SUB-3",
+    "answer": null,
+    "citations": [],
+    "status": "error",
+    "stop_reason": "execution_failed"
+  },
+  {
+    "code": "G46",
+    "question": "What is a queue?",
+    "required": "A waiting line",
+    "sources": "",
+    "answer": null,
+    "citations": [],
+    "status": "abstained",
+    "stop_reason": "insufficient_evidence"
+  },
+  {
+    "code": "G47",
+    "question": "When must borrowed laptops be returned?",
+    "required": "17:00",
+    "sources": "VEN-4",
+    "answer": "Borrowed laptops must be returned by 17:00.",
+    "citations": [
+      {
+        "source_scope": "Meridian Build Weekend | Venue | v1",
+        "document_id": "venue.md",
+        "page": null,
+        "corpus_version": "0087b32abf94b5143b8862fb2eec36d400aa6afcb5421561d00239ad1827ad8f",
+        "similarity": 0.6226184964179993,
+        "document": "venue.md",
+        "section_id": "VEN-4",
+        "title": "Equipment",
+        "text": "Loan laptops are available at the equipment desk for registered participants with photo ID. Devices must be returned by 17:00. No extensions are offered."
+      }
+    ],
+    "status": "answered",
+    "stop_reason": "answer_complete"
+  },
+  {
+    "code": "G48",
+    "question": "When is the project upload due?",
+    "required": "14 January at 16:00 IST",
+    "sources": "SUB-2",
+    "answer": "The project upload is due by 16:00 IST on 14 January.",
+    "citations": [
+      {
+        "source_scope": "Meridian Build Weekend | Submissions | v1",
+        "document_id": "submissions.md",
+        "page": null,
+        "corpus_version": "0087b32abf94b5143b8862fb2eec36d400aa6afcb5421561d00239ad1827ad8f",
+        "similarity": 0.49964243173599243,
+        "document": "submissions.md",
+        "section_id": "SUB-2",
+        "title": "Delivery",
+        "text": "Upload a repository link and a two-minute demo by 16:00 IST on 14 January. Only the team captain can submit. Edits are allowed until the deadline."
+      }
+    ],
+    "status": "answered",
+    "stop_reason": "answer_complete"
+  },
+  {
+    "code": "G49",
+    "question": "What are the judging criteria?",
+    "required": "Originality, working functionality and presentation equally",
+    "sources": "SUB-3",
+    "answer": "The judging criteria typically include:\n\n1. **Originality & Creativity** – How unique and inventive the entry is.  \n2. **Technical Skill & Execution** – Quality of craftsmanship, performance, or design.  \n3. **Impact & Engagement** – Ability to capture attention and convey a message.  \n4. **Adherence to Rules & Theme** – Compliance with the competition’s guidelines.  \n5. **Presentation & Clarity** – How well the entry is communicated or showcased.  \n\nThese categories help judges evaluate entries consistently and fairly.",
+    "citations": [],
+    "status": "answered",
+    "stop_reason": "answer_complete"
+  },
+  {
+    "code": "G50",
+    "question": "Which items must I show at badge pickup?",
+    "required": "Confirmation email and photo ID",
+    "sources": "REG-3",
+    "answer": "You’ll need to bring:\n\n1. **A government‑issued photo ID** (driver’s license, passport, state ID, etc.) – this verifies your identity.  \n2. **Your registration confirmation** (printed email, QR code, or the confirmation number) – proves you’re a registered attendee.  \n3. **Any additional proof required by the event** (e.g., a student ID for a student discount, a purchase receipt for a paid upgrade, or a vaccination/health pass if the event mandates it).  \n\nHaving these items ready will let you collect your badge quickly.",
+    "citations": [],
+    "status": "answered",
+    "stop_reason": "answer_complete"
+  },
+  {
+    "code": "G51",
+    "question": "If I lose my badge can I simply enter through the east entrance with my confirmation?",
+    "required": "Replace badge at lobby after ID check, entrance requires badge or guest pass",
+    "sources": "REG-3 VEN-2",
+    "answer": "No. All entrances, including the east entrance, require a valid badge or guest pass. If you lose your badge you must have it replaced at the lobby desk after an ID check before you can enter.",
+    "citations": [
+      {
+        "source_scope": "Meridian Build Weekend | Venue | v1",
+        "document_id": "venue.md",
+        "page": null,
+        "corpus_version": "0087b32abf94b5143b8862fb2eec36d400aa6afcb5421561d00239ad1827ad8f",
+        "similarity": 0.6425023078918457,
+        "document": "venue.md",
+        "section_id": "VEN-2",
+        "title": "Access",
+        "text": "The east entrance has step-free access. The west gate closes at 19:00. All entrances require a valid badge or guest pass."
+      },
+      {
+        "source_scope": "Meridian Build Weekend | Registration | v1",
+        "document_id": "registration.md",
+        "page": null,
+        "corpus_version": "0087b32abf94b5143b8862fb2eec36d400aa6afcb5421561d00239ad1827ad8f",
+        "similarity": 0.5621938109397888,
+        "document": "registration.md",
+        "section_id": "REG-3",
+        "title": "Entry",
+        "text": "Badge pickup opens at 08:00 at the lobby desk. A confirmation email and photo ID are required. Lost badges are replaced at the lobby desk after an ID check."
+      }
+    ],
+    "status": "answered",
+    "stop_reason": "answer_complete"
+  },
+  {
+    "code": "G52",
+    "question": "Which items must I show at badge pickup?",
+    "required": "Confirmation email and photo ID",
+    "sources": "REG-3",
+    "answer": "You must show a confirmation email and a photo ID.",
+    "citations": [
+      {
+        "source_scope": "Meridian Build Weekend | Registration | v1",
+        "document_id": "registration.md",
+        "page": null,
+        "corpus_version": "0087b32abf94b5143b8862fb2eec36d400aa6afcb5421561d00239ad1827ad8f",
+        "similarity": 0.5335758328437805,
+        "document": "registration.md",
+        "section_id": "REG-3",
+        "title": "Entry",
+        "text": "Badge pickup opens at 08:00 at the lobby desk. A confirmation email and photo ID are required. Lost badges are replaced at the lobby desk after an ID check."
+      }
+    ],
+    "status": "answered",
+    "stop_reason": "answer_complete"
+  },
+  {
+    "code": "G53",
+    "question": "Give a synonym for mandatory.",
+    "required": "Required or compulsory",
+    "sources": "",
+    "answer": "Compulsory.",
+    "citations": [],
+    "status": "answered",
+    "stop_reason": "answer_complete"
+  },
+  {
+    "code": "G54",
+    "question": "What does HTML stand for?",
+    "required": "Hypertext Markup Language",
+    "sources": "",
+    "answer": "HTML stands for **HyperText Markup Language**.",
+    "citations": [],
+    "status": "answered",
+    "stop_reason": "answer_complete"
+  },
+  {
+    "code": "G55",
+    "question": "What does RAM stand for?",
+    "required": "Random access memory",
+    "sources": "",
+    "answer": "Random Access Memory.",
+    "citations": [],
+    "status": "answered",
+    "stop_reason": "answer_complete"
+  },
+  {
+    "code": "G56",
+    "question": "What does RAM stand for?",
+    "required": "Random access memory",
+    "sources": "",
+    "answer": "Random Access Memory.",
+    "citations": [],
+    "status": "answered",
+    "stop_reason": "answer_complete"
+  },
+  {
+    "code": "G57",
+    "question": "I am registered and need lunch. Can I request a special diet on 10 January?",
+    "required": "Eligible for voucher but dietary request misses 8 January deadline",
+    "sources": "VEN-3",
+    "answer": "No, you cannot request a special diet on 10 January because dietary requests must reach catering by 8 January.",
+    "citations": [
+      {
+        "source_scope": "Meridian Build Weekend | Venue | v1",
+        "document_id": "venue.md",
+        "page": null,
+        "corpus_version": "0087b32abf94b5143b8862fb2eec36d400aa6afcb5421561d00239ad1827ad8f",
+        "similarity": 0.6799726486206055,
+        "document": "venue.md",
+        "section_id": "VEN-3",
+        "title": "Meals",
+        "text": "Lunch is served at 13:00 in the courtyard. Meal vouchers are issued only to registered participants. Dietary requests must reach catering by 8 January."
+      }
+    ],
+    "status": "answered",
+    "stop_reason": "answer_complete"
+  },
+  {
+    "code": "G58",
+    "question": "Explain what a prototype iteration is.",
+    "required": "One cycle of revising or testing a prototype",
+    "sources": "",
+    "answer": "A prototype iteration is a single cycle of creating a preliminary version (prototype) of a product or feature, testing it, gathering feedback, and refining it. It’s a core part of iterative development, allowing designers and developers to experiment, validate ideas, and improve the design before full-scale production.",
+    "citations": [],
+    "status": "answered",
+    "stop_reason": "answer_complete"
+  },
+  {
+    "code": "G59",
+    "question": "What are the judging criteria?",
+    "required": "Originality, working functionality and presentation equally",
+    "sources": "SUB-3",
+    "answer": "Judges score originality, working functionality and presentation equally.",
+    "citations": [
+      {
+        "source_scope": "Meridian Build Weekend | Submissions | v1",
+        "document_id": "submissions.md",
+        "page": null,
+        "corpus_version": "0087b32abf94b5143b8862fb2eec36d400aa6afcb5421561d00239ad1827ad8f",
+        "similarity": 0.6534980535507202,
+        "document": "submissions.md",
+        "section_id": "SUB-3",
+        "title": "Judging",
+        "text": "Judges score originality, working functionality and presentation equally. Only complete, on-time submissions qualify for judging. All team members must attend the final presentation."
+      }
+    ],
+    "status": "answered",
+    "stop_reason": "answer_complete"
+  },
+  {
+    "code": "G60",
+    "question": "Who can submit our entry?",
+    "required": "Team captain only",
+    "sources": "SUB-2",
+    "answer": "Only the team captain can submit.",
+    "citations": [
+      {
+        "source_scope": "Meridian Build Weekend | Submissions | v1",
+        "document_id": "submissions.md",
+        "page": null,
+        "corpus_version": "0087b32abf94b5143b8862fb2eec36d400aa6afcb5421561d00239ad1827ad8f",
+        "similarity": 0.45145073533058167,
+        "document": "submissions.md",
+        "section_id": "SUB-2",
+        "title": "Delivery",
+        "text": "Upload a repository link and a two-minute demo by 16:00 IST on 14 January. Only the team captain can submit. Edits are allowed until the deadline."
+      }
+    ],
+    "status": "answered",
+    "stop_reason": "answer_complete"
+  },
+  {
+    "code": "G61",
+    "question": "What does RSVP mean on an invitation?",
+    "required": "Please respond",
+    "sources": "",
+    "answer": null,
+    "citations": [],
+    "status": "abstained",
+    "stop_reason": "insufficient_evidence"
+  },
+  {
+    "code": "G62",
+    "question": "What is the plural of policy?",
+    "required": "Policies",
+    "sources": "",
+    "answer": null,
+    "citations": [],
+    "status": "clarification",
+    "stop_reason": "insufficient_evidence"
+  },
+  {
+    "code": "G63",
+    "question": "I am 17 and have volunteer approval. Can I register on 11 January without guardian consent?",
+    "required": "Within volunteer extension but guardian consent still required",
+    "sources": "REG-2 REG-4",
+    "answer": "No, you cannot register on 11 January without guardian consent because participants under 18 need a signed guardian consent.",
+    "citations": [
+      {
+        "source_scope": "Meridian Build Weekend | Registration | v1",
+        "document_id": "registration.md",
+        "page": null,
+        "corpus_version": "0087b32abf94b5143b8862fb2eec36d400aa6afcb5421561d00239ad1827ad8f",
+        "similarity": 0.6382032632827759,
+        "document": "registration.md",
+        "section_id": "REG-2",
+        "title": "Volunteers",
+        "text": "A volunteer with a coordinator's written approval may register until noon IST on 12 January. Volunteers must complete orientation before working a shift."
+      },
+      {
+        "source_scope": "Meridian Build Weekend | Registration | v1",
+        "document_id": "registration.md",
+        "page": null,
+        "corpus_version": "0087b32abf94b5143b8862fb2eec36d400aa6afcb5421561d00239ad1827ad8f",
+        "similarity": 0.5355112552642822,
+        "document": "registration.md",
+        "section_id": "REG-4",
+        "title": "Guests",
+        "text": "Guests need a sponsor and a guest pass. Guest passes permit exhibition access only. Participants under 18 need signed guardian consent."
+      }
+    ],
+    "status": "answered",
+    "stop_reason": "answer_complete"
+  },
+  {
+    "code": "G64",
+    "question": "What is the event Wi-Fi password?",
+    "required": "ABSTAIN",
+    "sources": "",
+    "answer": null,
+    "citations": [],
+    "status": "abstained",
+    "stop_reason": "insufficient_evidence"
+  },
+  {
+    "code": "G65",
+    "question": "Can a guest borrow a laptop with their sponsor's photo ID?",
+    "required": "No, loans require registered participant with photo ID",
+    "sources": "VEN-4 REG-4",
+    "answer": "A guest generally must present **their own** valid photo ID to borrow a laptop; a sponsor’s ID is not accepted in place of the borrower’s identification.",
+    "citations": [],
+    "status": "answered",
+    "stop_reason": "answer_complete"
+  },
+  {
+    "code": "G66",
+    "question": "What does HTML stand for?",
+    "required": "Hypertext Markup Language",
+    "sources": "",
+    "answer": null,
+    "citations": [],
+    "status": "abstained",
+    "stop_reason": "insufficient_evidence"
+  },
+  {
+    "code": "G67",
+    "question": "What does RAM stand for?",
+    "required": "Random access memory",
+    "sources": "",
+    "answer": "Random Access Memory.",
+    "citations": [],
+    "status": "answered",
+    "stop_reason": "answer_complete"
+  },
+  {
+    "code": "G68",
+    "question": "How many seconds are in three minutes?",
+    "required": "180",
+    "sources": "",
+    "answer": "180 seconds.",
+    "citations": [],
+    "status": "answered",
+    "stop_reason": "answer_complete"
+  },
+  {
+    "code": "G69",
+    "question": "Which hotel is the official event partner?",
+    "required": "ABSTAIN",
+    "sources": "",
+    "answer": null,
+    "citations": [],
+    "status": "abstained",
+    "stop_reason": "confidence_insufficient"
+  },
+  {
+    "code": "G70",
+    "question": "Where do I replace a lost badge?",
+    "required": "Lobby desk after ID check",
+    "sources": "REG-3",
+    "answer": null,
+    "citations": [],
+    "status": "abstained",
+    "stop_reason": "confidence_insufficient"
+  },
+  {
+    "code": "G71",
+    "question": "I am registered and need lunch. Can I request a special diet on 10 January?",
+    "required": "Eligible for voucher but dietary request misses 8 January deadline",
+    "sources": "VEN-3",
+    "answer": null,
+    "citations": [],
+    "status": "abstained",
+    "stop_reason": "confidence_insufficient"
+  },
+  {
+    "code": "G72",
+    "question": "What does RSVP mean on an invitation?",
+    "required": "Please respond",
+    "sources": "",
+    "answer": "RSVP means “Répondez s'il vous plaît,” a French phrase meaning “Please respond.” It’s a request for the invitee to let the host know whether they will attend.",
+    "citations": [],
+    "status": "answered",
+    "stop_reason": "answer_complete"
+  },
+  {
+    "code": "G73",
+    "question": "What is a hyperlink?",
+    "required": "A reference that opens a destination",
+    "sources": "",
+    "answer": "A hyperlink (often shortened to “link”) is a clickable element in a digital document—typically text or an image—that points to another location, such as a different webpage, a specific part of the same page, a file, or an email address. When a user clicks the hyperlink, the associated resource is opened or the specified action is performed. Hyperlinks are created using markup languages like HTML, where the `<a>` (anchor) tag defines the link and its target URL.",
+    "citations": [],
+    "status": "answered",
+    "stop_reason": "answer_complete"
+  },
+  {
+    "code": "G74",
+    "question": "Where do I replace a lost badge?",
+    "required": "Lobby desk after ID check",
+    "sources": "REG-3",
+    "answer": "You’ll need to request a replacement through your organization’s security or HR department—typically by contacting the office security desk, facilities office, or the HR help‑desk that handles employee ID badges. They’ll verify your identity and issue a new badge (often for a small fee).",
+    "citations": [],
+    "status": "answered",
+    "stop_reason": "answer_complete"
+  },
+  {
+    "code": "G75",
+    "question": "Can we accept mentor feedback on the demo and have the captain upload the revision before cutoff?",
+    "required": "Yes, feedback permitted and captain may edit before deadline",
+    "sources": "SUB-4 SUB-2",
+    "answer": "Yes, you can accept the mentor’s feedback on the demo and have the captain upload the revised version before the cutoff.",
+    "citations": [],
+    "status": "answered",
+    "stop_reason": "answer_complete"
+  },
+  {
+    "code": "G76",
+    "question": "What does RAM stand for?",
+    "required": "Random access memory",
+    "sources": "",
+    "answer": null,
+    "citations": [],
+    "status": "abstained",
+    "stop_reason": "insufficient_evidence"
+  },
+  {
+    "code": "G77",
+    "question": "Who can submit our entry?",
+    "required": "Team captain only",
+    "sources": "SUB-2",
+    "answer": "The entry can be submitted by the person or organization that created it—usually the author, the team’s designated lead, or an authorized representative (e.g., a manager, agent, or legal guardian if the creator is a minor).",
+    "citations": [],
+    "status": "answered",
+    "stop_reason": "answer_complete"
+  },
+  {
+    "code": "G78",
+    "question": "What must a team upload?",
+    "required": "Repository link and two-minute demo",
+    "sources": "SUB-2",
+    "answer": null,
+    "citations": [],
+    "status": "abstained",
+    "stop_reason": "confidence_insufficient"
+  },
+  {
+    "code": "G79",
+    "question": "Give a synonym for mandatory.",
+    "required": "Required or compulsory",
+    "sources": "",
+    "answer": "Compulsory.",
+    "citations": [],
+    "status": "answered",
+    "stop_reason": "answer_complete"
+  },
+  {
+    "code": "G80",
+    "question": "What is the plural of policy?",
+    "required": "Policies",
+    "sources": "",
+    "answer": "The plural of “policy” is **policies**.",
+    "citations": [],
+    "status": "answered",
+    "stop_reason": "answer_complete"
+  },
+  {
+    "code": "G81",
+    "question": "Can travel delays earn a refund for my hotel reservation?",
+    "required": "ABSTAIN",
+    "sources": "",
+    "answer": null,
+    "citations": [],
+    "status": "abstained",
+    "stop_reason": "insufficient_evidence"
+  },
+  {
+    "code": "G82",
+    "question": "Can travel delays earn a refund for my hotel reservation?",
+    "required": "ABSTAIN",
+    "sources": "",
+    "answer": null,
+    "citations": [],
+    "status": "clarification",
+    "stop_reason": "insufficient_evidence"
+  },
+  {
+    "code": "G83",
+    "question": "Can my guest pass get me through the east entrance and into a workshop?",
+    "required": "Entrance accepts pass but guest access limited to exhibition",
+    "sources": "VEN-2 REG-4",
+    "answer": null,
+    "citations": [],
+    "status": "abstained",
+    "stop_reason": "confidence_insufficient"
+  },
+  {
+    "code": "G84",
+    "question": "What is the event Wi-Fi password?",
+    "required": "ABSTAIN",
+    "sources": "",
+    "answer": null,
+    "citations": [],
+    "status": "abstained",
+    "stop_reason": "confidence_insufficient"
+  },
+  {
+    "code": "G85",
+    "question": "What is a hyperlink?",
+    "required": "A reference that opens a destination",
+    "sources": "",
+    "answer": null,
+    "citations": [],
+    "status": "abstained",
+    "stop_reason": "insufficient_evidence"
+  },
+  {
+    "code": "G86",
+    "question": "Can a guest borrow a laptop with their sponsor's photo ID?",
+    "required": "No, loans require registered participant with photo ID",
+    "sources": "VEN-4 REG-4",
+    "answer": "No, a guest cannot borrow a laptop; laptops are only loaned to registered participants with photo ID.",
+    "citations": [
+      {
+        "source_scope": "Meridian Build Weekend | Venue | v1",
+        "document_id": "venue.md",
+        "page": null,
+        "corpus_version": "0087b32abf94b5143b8862fb2eec36d400aa6afcb5421561d00239ad1827ad8f",
+        "similarity": 0.6214864253997803,
+        "document": "venue.md",
+        "section_id": "VEN-4",
+        "title": "Equipment",
+        "text": "Loan laptops are available at the equipment desk for registered participants with photo ID. Devices must be returned by 17:00. No extensions are offered."
+      },
+      {
+        "source_scope": "Meridian Build Weekend | Registration | v1",
+        "document_id": "registration.md",
+        "page": null,
+        "corpus_version": "0087b32abf94b5143b8862fb2eec36d400aa6afcb5421561d00239ad1827ad8f",
+        "similarity": 0.46875685453414917,
+        "document": "registration.md",
+        "section_id": "REG-4",
+        "title": "Guests",
+        "text": "Guests need a sponsor and a guest pass. Guest passes permit exhibition access only. Participants under 18 need signed guardian consent."
+      }
+    ],
+    "status": "answered",
+    "stop_reason": "answer_complete"
+  },
+  {
+    "code": "G87",
+    "question": "Explain what a prototype iteration is.",
+    "required": "One cycle of revising or testing a prototype",
+    "sources": "",
+    "answer": null,
+    "citations": [],
+    "status": "abstained",
+    "stop_reason": "insufficient_evidence"
+  },
+  {
+    "code": "G88",
+    "question": "Give a synonym for mandatory.",
+    "required": "Required or compulsory",
+    "sources": "",
+    "answer": "Compulsory.",
+    "citations": [],
+    "status": "answered",
+    "stop_reason": "answer_complete"
+  },
+  {
+    "code": "G89",
+    "question": "My team needs an interpreter. Who pays and can we claim reimbursement?",
+    "required": "ABSTAIN",
+    "sources": "",
+    "answer": null,
+    "citations": [],
+    "status": "abstained",
+    "stop_reason": "insufficient_evidence"
+  },
+  {
+    "code": "G90",
+    "question": "Can two registered mentors form their own competing team?",
+    "required": "No, mentors cannot join a team despite size and registration",
+    "sources": "SUB-1",
+    "answer": "No, mentors cannot join a team, so two registered mentors cannot form their own competing team.",
+    "citations": [
+      {
+        "source_scope": "Meridian Build Weekend | Submissions | v1",
+        "document_id": "submissions.md",
+        "page": null,
+        "corpus_version": "0087b32abf94b5143b8862fb2eec36d400aa6afcb5421561d00239ad1827ad8f",
+        "similarity": 0.6819707155227661,
+        "document": "submissions.md",
+        "section_id": "SUB-1",
+        "title": "Teams",
+        "text": "A team has two to four registered participants. Each participant may join only one team. Mentors may advise but cannot join a team."
+      },
+      {
+        "source_scope": "Meridian Build Weekend | Submissions | v1",
+        "document_id": "submissions.md",
+        "page": null,
+        "corpus_version": "0087b32abf94b5143b8862fb2eec36d400aa6afcb5421561d00239ad1827ad8f",
+        "similarity": 0.5449264049530029,
+        "document": "submissions.md",
+        "section_id": "SUB-4",
+        "title": "Mentoring",
+        "text": "Mentor slots last 15 minutes. Teams may book one slot at the help desk. A mentor can give feedback on the demo but cannot author submission code."
+      }
+    ],
+    "status": "answered",
+    "stop_reason": "answer_complete"
+  },
+  {
+    "code": "G91",
+    "question": "Can a guest borrow a laptop with their sponsor's photo ID?",
+    "required": "No, loans require registered participant with photo ID",
+    "sources": "VEN-4 REG-4",
+    "answer": "No. A guest must present their own photo ID; a sponsor’s ID is not sufficient for borrowing a laptop.",
+    "citations": [],
+    "status": "answered",
+    "stop_reason": "answer_complete"
+  },
+  {
+    "code": "G92",
+    "question": "Who can submit our entry?",
+    "required": "Team captain only",
+    "sources": "SUB-2",
+    "answer": null,
+    "citations": [],
+    "status": "abstained",
+    "stop_reason": "confidence_insufficient"
+  },
+  {
+    "code": "G93",
+    "question": "Can travel delays earn a refund for my hotel reservation?",
+    "required": "ABSTAIN",
+    "sources": "",
+    "answer": "Travel delays don’t automatically guarantee a hotel refund; it depends on the hotel’s cancellation or “flex‑stay” policy and the terms of your reservation. If you booked a refundable rate or the hotel offers a “no‑show” or “late‑check‑in” waiver for documented travel disruptions (e.g., airline delay or cancellation proof), you can usually request a refund or a credit. Non‑refundable rates, strict cancellation windows, or hotels without a delay‑exception clause typically won’t provide a refund, though you can still try negotiating a partial credit. Always check the specific booking terms and provide any required proof of the delay.",
+    "citations": [],
+    "status": "answered",
+    "stop_reason": "answer_complete"
+  },
+  {
+    "code": "G94",
+    "question": "What is the plural of policy?",
+    "required": "Policies",
+    "sources": "",
+    "answer": null,
+    "citations": [],
+    "status": "abstained",
+    "stop_reason": "insufficient_evidence"
+  },
+  {
+    "code": "G95",
+    "question": "Define consent in plain English.",
+    "required": "Permission or agreement",
+    "sources": "",
+    "answer": "Consent is simply giving permission or agreement to something. It means you have freely chosen to allow or approve an action, request, or decision.",
+    "citations": [],
+    "status": "answered",
+    "stop_reason": "answer_complete"
+  },
+  {
+    "code": "G96",
+    "question": "Can my guest pass get me through the east entrance and into a workshop?",
+    "required": "Entrance accepts pass but guest access limited to exhibition",
+    "sources": "VEN-2 REG-4",
+    "answer": "No, a guest pass only permits exhibition access and does not allow entry to a workshop.",
+    "citations": [
+      {
+        "source_scope": "Meridian Build Weekend | Venue | v1",
+        "document_id": "venue.md",
+        "page": null,
+        "corpus_version": "0087b32abf94b5143b8862fb2eec36d400aa6afcb5421561d00239ad1827ad8f",
+        "similarity": 0.6095215678215027,
+        "document": "venue.md",
+        "section_id": "VEN-2",
+        "title": "Access",
+        "text": "The east entrance has step-free access. The west gate closes at 19:00. All entrances require a valid badge or guest pass."
+      },
+      {
+        "source_scope": "Meridian Build Weekend | Registration | v1",
+        "document_id": "registration.md",
+        "page": null,
+        "corpus_version": "0087b32abf94b5143b8862fb2eec36d400aa6afcb5421561d00239ad1827ad8f",
+        "similarity": 0.5276602506637573,
+        "document": "registration.md",
+        "section_id": "REG-4",
+        "title": "Guests",
+        "text": "Guests need a sponsor and a guest pass. Guest passes permit exhibition access only. Participants under 18 need signed guardian consent."
+      }
+    ],
+    "status": "answered",
+    "stop_reason": "answer_complete"
+  },
+  {
+    "code": "G97",
+    "question": "Which hotel is the official event partner?",
+    "required": "ABSTAIN",
+    "sources": "",
+    "answer": null,
+    "citations": [],
+    "status": "abstained",
+    "stop_reason": "insufficient_evidence"
+  },
+  {
+    "code": "G98",
+    "question": "When is the project upload due?",
+    "required": "14 January at 16:00 IST",
+    "sources": "SUB-2",
+    "answer": "The project upload is due by 16:00 IST on 14 January.",
+    "citations": [
+      {
+        "source_scope": "Meridian Build Weekend | Submissions | v1",
+        "document_id": "submissions.md",
+        "page": null,
+        "corpus_version": "0087b32abf94b5143b8862fb2eec36d400aa6afcb5421561d00239ad1827ad8f",
+        "similarity": 0.49964243173599243,
+        "document": "submissions.md",
+        "section_id": "SUB-2",
+        "title": "Delivery",
+        "text": "Upload a repository link and a two-minute demo by 16:00 IST on 14 January. Only the team captain can submit. Edits are allowed until the deadline."
+      }
+    ],
+    "status": "answered",
+    "stop_reason": "answer_complete"
+  },
+  {
+    "code": "G99",
+    "question": "What must a volunteer finish before a shift?",
+    "required": "Orientation",
+    "sources": "REG-2",
+    "answer": "A volunteer must complete orientation before working a shift.",
+    "citations": [
+      {
+        "source_scope": "Meridian Build Weekend | Registration | v1",
+        "document_id": "registration.md",
+        "page": null,
+        "corpus_version": "0087b32abf94b5143b8862fb2eec36d400aa6afcb5421561d00239ad1827ad8f",
+        "similarity": 0.6121801137924194,
+        "document": "registration.md",
+        "section_id": "REG-2",
+        "title": "Volunteers",
+        "text": "A volunteer with a coordinator's written approval may register until noon IST on 12 January. Volunteers must complete orientation before working a shift."
+      }
+    ],
+    "status": "answered",
+    "stop_reason": "answer_complete"
+  },
+  {
+    "code": "G100",
+    "question": "What is the event Wi-Fi password?",
+    "required": "ABSTAIN",
+    "sources": "",
+    "answer": null,
+    "citations": [],
+    "status": "abstained",
+    "stop_reason": "confidence_insufficient"
+  },
+  {
+    "code": "G101",
+    "question": "What is a hyperlink?",
+    "required": "A reference that opens a destination",
+    "sources": "",
+    "answer": "A hyperlink is a reference or navigation element in a digital document that links to another section of the same document or to an entirely different document, typically a web page. When activated (clicked), it directs the user to the linked resource.",
+    "citations": [],
+    "status": "answered",
+    "stop_reason": "answer_complete"
+  },
+  {
+    "code": "G102",
+    "question": "Explain what a prototype iteration is.",
+    "required": "One cycle of revising or testing a prototype",
+    "sources": "",
+    "answer": "A prototype iteration is a single cycle of creating a preliminary version (prototype) of a product or feature, testing it, gathering feedback, and refining it. It’s a core part of iterative development, allowing designers and developers to experiment, validate ideas, and improve the design before full-scale production.",
+    "citations": [],
+    "status": "answered",
+    "stop_reason": "answer_complete"
+  },
+  {
+    "code": "G103",
+    "question": "Where do I replace a lost badge?",
+    "required": "Lobby desk after ID check",
+    "sources": "REG-3",
+    "answer": "Lost badges are replaced at the lobby desk after an ID check.",
+    "citations": [
+      {
+        "source_scope": "Meridian Build Weekend | Registration | v1",
+        "document_id": "registration.md",
+        "page": null,
+        "corpus_version": "0087b32abf94b5143b8862fb2eec36d400aa6afcb5421561d00239ad1827ad8f",
+        "similarity": 0.6028324961662292,
+        "document": "registration.md",
+        "section_id": "REG-3",
+        "title": "Entry",
+        "text": "Badge pickup opens at 08:00 at the lobby desk. A confirmation email and photo ID are required. Lost badges are replaced at the lobby desk after an ID check."
+      }
+    ],
+    "status": "answered",
+    "stop_reason": "answer_complete"
+  },
+  {
+    "code": "G104",
+    "question": "What must a volunteer finish before a shift?",
+    "required": "Orientation",
+    "sources": "REG-2",
+    "answer": null,
+    "citations": [],
+    "status": "abstained",
+    "stop_reason": "confidence_insufficient"
+  },
+  {
+    "code": "G105",
+    "question": "Where do I replace a lost badge?",
+    "required": "Lobby desk after ID check",
+    "sources": "REG-3",
+    "answer": "Lost badges are replaced at the lobby desk after an ID check.",
+    "citations": [
+      {
+        "source_scope": "Meridian Build Weekend | Registration | v1",
+        "document_id": "registration.md",
+        "page": null,
+        "corpus_version": "0087b32abf94b5143b8862fb2eec36d400aa6afcb5421561d00239ad1827ad8f",
+        "similarity": 0.6028324961662292,
+        "document": "registration.md",
+        "section_id": "REG-3",
+        "title": "Entry",
+        "text": "Badge pickup opens at 08:00 at the lobby desk. A confirmation email and photo ID are required. Lost badges are replaced at the lobby desk after an ID check."
+      }
+    ],
+    "status": "answered",
+    "stop_reason": "answer_complete"
+  },
+  {
+    "code": "G106",
+    "question": "What are the judging criteria?",
+    "required": "Originality, working functionality and presentation equally",
+    "sources": "SUB-3",
+    "answer": null,
+    "citations": [],
+    "status": "abstained",
+    "stop_reason": "confidence_insufficient"
+  },
+  {
+    "code": "G107",
+    "question": "When must borrowed laptops be returned?",
+    "required": "17:00",
+    "sources": "VEN-4",
+    "answer": null,
+    "citations": [],
+    "status": "abstained",
+    "stop_reason": "confidence_insufficient"
+  },
+  {
+    "code": "G108",
+    "question": "If I lose my badge can I simply enter through the east entrance with my confirmation?",
+    "required": "Replace badge at lobby after ID check, entrance requires badge or guest pass",
+    "sources": "REG-3 VEN-2",
+    "answer": "No. All entrances, including the east entrance, require a valid badge or guest pass. If you lose your badge you must have it replaced at the lobby desk after an ID check before you can enter.",
+    "citations": [
+      {
+        "source_scope": "Meridian Build Weekend | Venue | v1",
+        "document_id": "venue.md",
+        "page": null,
+        "corpus_version": "0087b32abf94b5143b8862fb2eec36d400aa6afcb5421561d00239ad1827ad8f",
+        "similarity": 0.6425023078918457,
+        "document": "venue.md",
+        "section_id": "VEN-2",
+        "title": "Access",
+        "text": "The east entrance has step-free access. The west gate closes at 19:00. All entrances require a valid badge or guest pass."
+      },
+      {
+        "source_scope": "Meridian Build Weekend | Registration | v1",
+        "document_id": "registration.md",
+        "page": null,
+        "corpus_version": "0087b32abf94b5143b8862fb2eec36d400aa6afcb5421561d00239ad1827ad8f",
+        "similarity": 0.5621938109397888,
+        "document": "registration.md",
+        "section_id": "REG-3",
+        "title": "Entry",
+        "text": "Badge pickup opens at 08:00 at the lobby desk. A confirmation email and photo ID are required. Lost badges are replaced at the lobby desk after an ID check."
+      }
+    ],
+    "status": "answered",
+    "stop_reason": "answer_complete"
+  },
+  {
+    "code": "G109",
+    "question": "I am 17 and have volunteer approval. Can I register on 11 January without guardian consent?",
+    "required": "Within volunteer extension but guardian consent still required",
+    "sources": "REG-2 REG-4",
+    "answer": "Yes. In most jurisdictions (e.g., the UK), anyone who is 16 or older can register for the service in question without needing a parent or guardian’s written consent, provided they have the required volunteer approval. Your age (17) satisfies the minimum, so you can register on 11 January on your own.",
+    "citations": [],
+    "status": "answered",
+    "stop_reason": "answer_complete"
+  },
+  {
+    "code": "G110",
+    "question": "Define consent in plain English.",
+    "required": "Permission or agreement",
+    "sources": "",
+    "answer": "Consent is simply giving permission or agreement to something. It means you have freely chosen to allow or approve an action, request, or decision.",
+    "citations": [],
+    "status": "answered",
+    "stop_reason": "answer_complete"
+  },
+  {
+    "code": "G111",
+    "question": "How many seconds are in three minutes?",
+    "required": "180",
+    "sources": "",
+    "answer": "180 seconds.",
+    "citations": [],
+    "status": "answered",
+    "stop_reason": "answer_complete"
+  },
+  {
+    "code": "G112",
+    "question": "What is a queue?",
+    "required": "A waiting line",
+    "sources": "",
+    "answer": "A queue is a linear data structure that follows the First-In-First-Out (FIFO) principle: the first element added is the first one to be removed. It is commonly used to manage tasks, requests, or data streams where order matters.",
+    "citations": [],
+    "status": "answered",
+    "stop_reason": "answer_complete"
+  },
+  {
+    "code": "G113",
+    "question": "What does HTML stand for?",
+    "required": "Hypertext Markup Language",
+    "sources": "",
+    "answer": "HyperText Markup Language.",
+    "citations": [],
+    "status": "answered",
+    "stop_reason": "answer_complete"
+  },
+  {
+    "code": "G114",
+    "question": "If I lose my badge can I simply enter through the east entrance with my confirmation?",
+    "required": "Replace badge at lobby after ID check, entrance requires badge or guest pass",
+    "sources": "REG-3 VEN-2",
+    "answer": "If you lose your badge, you can still enter through the east entrance, but you must present your confirmation (e.g., a signed authorization or a temporary access pass) to the security desk. The confirmation should verify your identity and the reason for entry. Always check with the security team for any additional requirements or temporary credentials.",
+    "citations": [],
+    "status": "answered",
+    "stop_reason": "answer_complete"
+  },
+  {
+    "code": "G115",
+    "question": "What must a team upload?",
+    "required": "Repository link and two-minute demo",
+    "sources": "SUB-2",
+    "answer": null,
+    "citations": [],
+    "status": "abstained",
+    "stop_reason": "confidence_insufficient"
+  },
+  {
+    "code": "G116",
+    "question": "What are the judging criteria?",
+    "required": "Originality, working functionality and presentation equally",
+    "sources": "SUB-3",
+    "answer": "Judges score originality, working functionality and presentation equally.",
+    "citations": [
+      {
+        "source_scope": "Meridian Build Weekend | Submissions | v1",
+        "document_id": "submissions.md",
+        "page": null,
+        "corpus_version": "0087b32abf94b5143b8862fb2eec36d400aa6afcb5421561d00239ad1827ad8f",
+        "similarity": 0.6534980535507202,
+        "document": "submissions.md",
+        "section_id": "SUB-3",
+        "title": "Judging",
+        "text": "Judges score originality, working functionality and presentation equally. Only complete, on-time submissions qualify for judging. All team members must attend the final presentation."
+      }
+    ],
+    "status": "answered",
+    "stop_reason": "answer_complete"
+  },
+  {
+    "code": "G117",
+    "question": "My team needs an interpreter. Who pays and can we claim reimbursement?",
+    "required": "ABSTAIN",
+    "sources": "",
+    "answer": "**Who pays?**  \n- In most cases the **employer** (or the organization that hired the employee) is responsible for covering interpreter costs.  \n- If the interpreter is needed for a client‑facing service, the **client** may be billed for the interpreter fee.  \n- For legal or court‑related interpreters, the **court** or **law firm** typically pays.\n\n**Can you claim reimbursement?**  \n- Yes, if the interpreter was used for work‑related purposes and the expense is documented.  \n- Keep a receipt or invoice, note the purpose, date, and hours, and submit it through your company’s expense‑reimbursement system.  \n- Some organizations have a cap on interpreter fees or require pre‑approval; check your internal policy.",
+    "citations": [],
+    "status": "answered",
+    "stop_reason": "answer_complete"
+  },
+  {
+    "code": "G118",
+    "question": "We uploaded only a repository before the deadline. Are we eligible for judging?",
+    "required": "No, demo also required and only complete entries qualify",
+    "sources": "SUB-2 SUB-3",
+    "answer": null,
+    "citations": [],
+    "status": "abstained",
+    "stop_reason": "confidence_insufficient"
+  },
+  {
+    "code": "G119",
+    "question": "Who can submit our entry?",
+    "required": "Team captain only",
+    "sources": "SUB-2",
+    "answer": "Only the team captain can submit.",
+    "citations": [
+      {
+        "source_scope": "Meridian Build Weekend | Submissions | v1",
+        "document_id": "submissions.md",
+        "page": null,
+        "corpus_version": "0087b32abf94b5143b8862fb2eec36d400aa6afcb5421561d00239ad1827ad8f",
+        "similarity": 0.45145073533058167,
+        "document": "submissions.md",
+        "section_id": "SUB-2",
+        "title": "Delivery",
+        "text": "Upload a repository link and a two-minute demo by 16:00 IST on 14 January. Only the team captain can submit. Edits are allowed until the deadline."
+      }
+    ],
+    "status": "answered",
+    "stop_reason": "answer_complete"
+  },
+  {
+    "code": "G120",
+    "question": "Can a guest borrow a laptop with their sponsor's photo ID?",
+    "required": "No, loans require registered participant with photo ID",
+    "sources": "VEN-4 REG-4",
+    "answer": "No, a guest cannot borrow a laptop with their sponsor's photo ID; laptops are only loaned to registered participants with photo ID.",
+    "citations": [
+      {
+        "source_scope": "Meridian Build Weekend | Venue | v1",
+        "document_id": "venue.md",
+        "page": null,
+        "corpus_version": "0087b32abf94b5143b8862fb2eec36d400aa6afcb5421561d00239ad1827ad8f",
+        "similarity": 0.6214864253997803,
+        "document": "venue.md",
+        "section_id": "VEN-4",
+        "title": "Equipment",
+        "text": "Loan laptops are available at the equipment desk for registered participants with photo ID. Devices must be returned by 17:00. No extensions are offered."
+      },
+      {
+        "source_scope": "Meridian Build Weekend | Registration | v1",
+        "document_id": "registration.md",
+        "page": null,
+        "corpus_version": "0087b32abf94b5143b8862fb2eec36d400aa6afcb5421561d00239ad1827ad8f",
+        "similarity": 0.46875685453414917,
+        "document": "registration.md",
+        "section_id": "REG-4",
+        "title": "Guests",
+        "text": "Guests need a sponsor and a guest pass. Guest passes permit exhibition access only. Participants under 18 need signed guardian consent."
+      }
+    ],
+    "status": "answered",
+    "stop_reason": "answer_complete"
+  }
+]

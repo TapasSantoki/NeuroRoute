@@ -1,0 +1,54 @@
+{
+  "started_utc": "2026-12-07T10:11:39.573225+00:00",
+  "git": "9ba5b3b235cf60d020b2e52f664a690e828a4bc6",
+  "modes": [
+    "adaptive",
+    "always_small",
+    "always_strong",
+    "baseline"
+  ],
+  "corpus": "handbook",
+  "retrieval": "hybrid",
+  "models": {
+    "small": "openai/gpt-oss-20b",
+    "strong": "openai/gpt-oss-120b"
+  },
+  "encoder": "sentence-transformers/all-MiniLM-L6-v2",
+  "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+  "execution_ledger": "execution-ledger.json",
+  "settings": {
+    "max_calls": 4,
+    "max_usd": 0.02,
+    "seconds": 25.0,
+    "max_output": 1024,
+    "rates": {
+      "openai/gpt-oss-20b": {
+        "input": 0.17,
+        "output": 0.36
+      },
+      "openai/gpt-oss-120b": {
+        "input": 0.33,
+        "output": 0.71
+      }
+    },
+    "currency": "USD",
+    "policy_version": "scoped-evidence-v6",
+    "retrieval_version": "bm25-rrf-v1",
+    "candidate_depth": 8,
+    "rrf_constant": 60,
+    "routing_threshold": 0.65,
+    "evidence_threshold": 0.3
+  },
+  "pause_seconds": 4.0,
+  "hashes": {
+    "queries.csv": "2847ecfaa7cae9c94f2a98e9e221c968a5f529ed02a2d2f88c3402b20e36049b",
+    "classifier.joblib": "670941d7b37bc63b0544026726f9a5800c96c096940b1d8560bdfec14086b425",
+    "handbook.npz": "6d9683b811ee384516f9fd918e64fe6e43cb48df0f0282707cfcb6639d392adf",
+    "provider.py": "d65597aa613281d3e33beef633df0b5b940e24131206b49e1323b4f82a1d847b",
+    "policy.py": "4721f3f02d9c70b80072a0283932d8ec427c060e1f81b8b81c6a25b8ac1457d7",
+    "executor.py": "994486f8081d7f94017792abd31bcf736e4cbf7bdf3c5a7d39cf8e3642ff595a",
+    "retrieval.py": "50d081e5204e6f4acaedb0ff913d7b85d7abbd957a0659f9ac7f6722db7f60a1",
+    "ranking.py": "8171e363545a3e8fcbbef21fe17720232caa6049a0a3110362e27ff09e291c60",
+    "grounding.py": "f48546fa0e2d5acdb3ea214f59d9b3f39ef53f71c5d91de1637c82083569eb1e"
+  }
+}

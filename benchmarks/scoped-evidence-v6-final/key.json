@@ -1,0 +1,482 @@
+{
+  "G01": [
+    "synthesis-27",
+    "adaptive"
+  ],
+  "G02": [
+    "lookup-30",
+    "always_small"
+  ],
+  "G03": [
+    "lookup-28",
+    "always_strong"
+  ],
+  "G04": [
+    "synthesis-30",
+    "always_strong"
+  ],
+  "G05": [
+    "lookup-28",
+    "baseline"
+  ],
+  "G06": [
+    "synthesis-26",
+    "always_strong"
+  ],
+  "G07": [
+    "direct-30",
+    "always_strong"
+  ],
+  "G08": [
+    "synthesis-28",
+    "always_small"
+  ],
+  "G09": [
+    "synthesis-22",
+    "baseline"
+  ],
+  "G10": [
+    "synthesis-21",
+    "always_small"
+  ],
+  "G11": [
+    "synthesis-21",
+    "baseline"
+  ],
+  "G12": [
+    "synthesis-23",
+    "baseline"
+  ],
+  "G13": [
+    "lookup-30",
+    "baseline"
+  ],
+  "G14": [
+    "lookup-27",
+    "adaptive"
+  ],
+  "G15": [
+    "direct-27",
+    "baseline"
+  ],
+  "G16": [
+    "direct-29",
+    "always_strong"
+  ],
+  "G17": [
+    "direct-26",
+    "always_small"
+  ],
+  "G18": [
+    "lookup-25",
+    "baseline"
+  ],
+  "G19": [
+    "direct-24",
+    "baseline"
+  ],
+  "G20": [
+    "direct-29",
+    "adaptive"
+  ],
+  "G21": [
+    "synthesis-24",
+    "adaptive"
+  ],
+  "G22": [
+    "lookup-24",
+    "always_strong"
+  ],
+  "G23": [
+    "direct-23",
+    "always_small"
+  ],
+  "G24": [
+    "direct-22",
+    "baseline"
+  ],
+  "G25": [
+    "lookup-21",
+    "adaptive"
+  ],
+  "G26": [
+    "synthesis-23",
+    "always_strong"
+  ],
+  "G27": [
+    "synthesis-30",
+    "adaptive"
+  ],
+  "G28": [
+    "lookup-24",
+    "always_small"
+  ],
+  "G29": [
+    "direct-26",
+    "always_strong"
+  ],
+  "G30": [
+    "synthesis-24",
+    "always_strong"
+  ],
+  "G31": [
+    "lookup-21",
+    "always_small"
+  ],
+  "G32": [
+    "lookup-25",
+    "adaptive"
+  ],
+  "G33": [
+    "direct-22",
+    "always_strong"
+  ],
+  "G34": [
+    "direct-25",
+    "adaptive"
+  ],
+  "G35": [
+    "direct-24",
+    "adaptive"
+  ],
+  "G36": [
+    "synthesis-29",
+    "always_small"
+  ],
+  "G37": [
+    "synthesis-24",
+    "always_small"
+  ],
+  "G38": [
+    "lookup-27",
+    "always_strong"
+  ],
+  "G39": [
+    "synthesis-27",
+    "baseline"
+  ],
+  "G40": [
+    "lookup-29",
+    "adaptive"
+  ],
+  "G41": [
+    "synthesis-28",
+    "baseline"
+  ],
+  "G42": [
+    "direct-28",
+    "always_small"
+  ],
+  "G43": [
+    "synthesis-22",
+    "always_strong"
+  ],
+  "G44": [
+    "synthesis-27",
+    "always_strong"
+  ],
+  "G45": [
+    "synthesis-23",
+    "adaptive"
+  ],
+  "G46": [
+    "direct-26",
+    "baseline"
+  ],
+  "G47": [
+    "lookup-27",
+    "baseline"
+  ],
+  "G48": [
+    "lookup-24",
+    "baseline"
+  ],
+  "G49": [
+    "lookup-23",
+    "always_small"
+  ],
+  "G50": [
+    "lookup-21",
+    "always_strong"
+  ],
+  "G51": [
+    "synthesis-26",
+    "adaptive"
+  ],
+  "G52": [
+    "lookup-21",
+    "baseline"
+  ],
+  "G53": [
+    "direct-27",
+    "always_small"
+  ],
+  "G54": [
+    "direct-25",
+    "always_strong"
+  ],
+  "G55": [
+    "direct-21",
+    "always_small"
+  ],
+  "G56": [
+    "direct-21",
+    "adaptive"
+  ],
+  "G57": [
+    "synthesis-28",
+    "adaptive"
+  ],
+  "G58": [
+    "direct-30",
+    "adaptive"
+  ],
+  "G59": [
+    "lookup-23",
+    "adaptive"
+  ],
+  "G60": [
+    "lookup-26",
+    "baseline"
+  ],
+  "G61": [
+    "direct-29",
+    "baseline"
+  ],
+  "G62": [
+    "direct-28",
+    "adaptive"
+  ],
+  "G63": [
+    "synthesis-21",
+    "adaptive"
+  ],
+  "G64": [
+    "lookup-29",
+    "baseline"
+  ],
+  "G65": [
+    "synthesis-25",
+    "always_strong"
+  ],
+  "G66": [
+    "direct-25",
+    "baseline"
+  ],
+  "G67": [
+    "direct-21",
+    "always_strong"
+  ],
+  "G68": [
+    "direct-24",
+    "always_strong"
+  ],
+  "G69": [
+    "lookup-28",
+    "always_small"
+  ],
+  "G70": [
+    "lookup-22",
+    "always_small"
+  ],
+  "G71": [
+    "synthesis-28",
+    "always_strong"
+  ],
+  "G72": [
+    "direct-29",
+    "always_small"
+  ],
+  "G73": [
+    "direct-23",
+    "always_strong"
+  ],
+  "G74": [
+    "lookup-22",
+    "always_strong"
+  ],
+  "G75": [
+    "synthesis-27",
+    "always_small"
+  ],
+  "G76": [
+    "direct-21",
+    "baseline"
+  ],
+  "G77": [
+    "lookup-26",
+    "always_strong"
+  ],
+  "G78": [
+    "lookup-25",
+    "always_small"
+  ],
+  "G79": [
+    "direct-27",
+    "adaptive"
+  ],
+  "G80": [
+    "direct-28",
+    "always_strong"
+  ],
+  "G81": [
+    "synthesis-29",
+    "baseline"
+  ],
+  "G82": [
+    "synthesis-29",
+    "adaptive"
+  ],
+  "G83": [
+    "synthesis-22",
+    "always_small"
+  ],
+  "G84": [
+    "lookup-29",
+    "always_strong"
+  ],
+  "G85": [
+    "direct-23",
+    "baseline"
+  ],
+  "G86": [
+    "synthesis-25",
+    "adaptive"
+  ],
+  "G87": [
+    "direct-30",
+    "baseline"
+  ],
+  "G88": [
+    "direct-27",
+    "always_strong"
+  ],
+  "G89": [
+    "synthesis-30",
+    "baseline"
+  ],
+  "G90": [
+    "synthesis-24",
+    "baseline"
+  ],
+  "G91": [
+    "synthesis-25",
+    "always_small"
+  ],
+  "G92": [
+    "lookup-26",
+    "always_small"
+  ],
+  "G93": [
+    "synthesis-29",
+    "always_strong"
+  ],
+  "G94": [
+    "direct-28",
+    "baseline"
+  ],
+  "G95": [
+    "direct-22",
+    "always_small"
+  ],
+  "G96": [
+    "synthesis-22",
+    "adaptive"
+  ],
+  "G97": [
+    "lookup-28",
+    "adaptive"
+  ],
+  "G98": [
+    "lookup-24",
+    "adaptive"
+  ],
+  "G99": [
+    "lookup-30",
+    "adaptive"
+  ],
+  "G100": [
+    "lookup-29",
+    "always_small"
+  ],
+  "G101": [
+    "direct-23",
+    "adaptive"
+  ],
+  "G102": [
+    "direct-30",
+    "always_small"
+  ],
+  "G103": [
+    "lookup-22",
+    "baseline"
+  ],
+  "G104": [
+    "lookup-30",
+    "always_strong"
+  ],
+  "G105": [
+    "lookup-22",
+    "adaptive"
+  ],
+  "G106": [
+    "lookup-23",
+    "always_strong"
+  ],
+  "G107": [
+    "lookup-27",
+    "always_small"
+  ],
+  "G108": [
+    "synthesis-26",
+    "baseline"
+  ],
+  "G109": [
+    "synthesis-21",
+    "always_strong"
+  ],
+  "G110": [
+    "direct-22",
+    "adaptive"
+  ],
+  "G111": [
+    "direct-24",
+    "always_small"
+  ],
+  "G112": [
+    "direct-26",
+    "adaptive"
+  ],
+  "G113": [
+    "direct-25",
+    "always_small"
+  ],
+  "G114": [
+    "synthesis-26",
+    "always_small"
+  ],
+  "G115": [
+    "lookup-25",
+    "always_strong"
+  ],
+  "G116": [
+    "lookup-23",
+    "baseline"
+  ],
+  "G117": [
+    "synthesis-30",
+    "always_small"
+  ],
+  "G118": [
+    "synthesis-23",
+    "always_small"
+  ],
+  "G119": [
+    "lookup-26",
+    "adaptive"
+  ],
+  "G120": [
+    "synthesis-25",
+    "baseline"
+  ]
+}

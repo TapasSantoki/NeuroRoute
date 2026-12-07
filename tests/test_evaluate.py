@@ -50,6 +50,9 @@ class FakeClient:
                         answer=None, stop_reason="rate_limited")
             body["totals"].update(input_tokens=None, output_tokens=None, cost_usd=None)
             return FakeResponse(429, body)
+        if outcome == "abstain":
+            body.update(status="abstained", answer=None, stop_reason="insufficient_evidence")
+            return FakeResponse(200, body)
         if outcome == "malformed_json":
             return FakeResponse(200, error=MalformedJSON("invalid", "", 0))
         if outcome == "missing_answer":
@@ -146,7 +149,15 @@ def test_successful_collection_is_blinded_and_reportable(monkeypatch, tmp_path):
         (case["id"], mode) for case in held for mode in EVALUATION_MODES
     }
     make_grades(folder)
-    assert len(reporting.make_report(folder)["pairs"]) == 8
+    report = reporting.make_report(folder)
+    assert len(report["pairs"]) == 8
+    assert report["collection"] == {
+        "planned": 8, "attempted": 8, "completed": 8,
+        "failed": 0, "interrupted": 0, "unattempted": 0,
+    }
+    assert report["modes"]["adaptive"]["mean_ms"] == pytest.approx(12)
+    assert report["modes"]["adaptive"]["question_categories"]["direct_general_knowledge"]["n"] == 2
+    assert report["matched_comparisons"]["always_small"]["matched_complete_cost_questions"] == 2
 
 
 def test_provider_error_is_raw_failed_and_unknown_usage_stays_unknown(monkeypatch, tmp_path):
@@ -180,6 +191,24 @@ def test_rate_limit_keeps_retry_after_pause_without_retrying(monkeypatch, tmp_pa
     assert result["counts"]["failed"] == 1
     assert delays[0] == 9
     assert delays[1:] == [4] * 7
+
+
+def test_unanswerable_abstentions_are_separate_from_answerable_accuracy(monkeypatch, tmp_path):
+    held, _client, folder = harness(monkeypatch, tmp_path, ["abstain"])
+    held[0]["label"] = "lookup"
+    held[0]["expected_facts"] = "ABSTAIN"
+    held[0]["source_ids"] = ""
+
+    evaluate.collect(folder, 0)
+
+    make_grades(folder)
+    adaptive = reporting.make_report(folder)["modes"]["adaptive"]
+    assert adaptive["question_categories"]["unanswerable"] == {
+        "n": 1, "passed": 1, "failed": 0, "accuracy": 1.0,
+    }
+    assert adaptive["question_categories"]["answerable_handbook"]["n"] == 0
+    assert adaptive["correct_abstentions_unanswerable"] == 1
+    assert adaptive["incorrect_abstentions_answerable"] == 0
 
 
 def test_unexpected_application_exception_is_recorded_and_collection_continues(monkeypatch, tmp_path):
