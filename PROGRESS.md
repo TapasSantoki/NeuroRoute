@@ -64,32 +64,11 @@ Day 1 checkpoint: `c592128`. The Git index excludes the virtual environment, rea
 - Load the classifier, local encoder and saved index at service startup. Plain `POST /query` preserves the Day 1 contract. The frontend requests `POST /query?run=true`, which dispatches the selected steps. Direct uses one small-model call. Lookup first retrieves three passages and sends them to the same provider with citation instructions. Expand a cited section in the answer to read the indexed source. Synthesis returns its plan pending Day 3 verification.
 - All provider calls go from FastAPI to Groq. Unknown provider charges remain null. No live baseline or quality/cost comparison is available at this stage.
 
-## Configuration and startup
+## Configuration and startup (Day 2 workflow)
 
-Use Python 3.12 and Node 24. From the project root on PowerShell:
+The initial Day 2 workflow has been superseded for the frozen release; do not run its classifier-training step for a normal install. The current clean-clone setup, generated artifacts and startup instructions are documented in [Reproducible installation and startup](#reproducible-installation-and-startup) at the end of this file and in [README.md](README.md).
 
-```powershell
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-npm.cmd --prefix frontend ci
-.\.venv\Scripts\python.exe -m scripts.train_classifier
-.\.venv\Scripts\python.exe -m scripts.build_index
-if (!(Test-Path .env)) { Copy-Item .env.example .env }
-notepad .env
-```
-
-Create a GroqCloud API key at [Groq Console](https://console.groq.com/keys). Set `GROQ_API_KEY` in the root `.env` to that key, save, and start or restart FastAPI. Leave the frontend environment free of credentials. The template sets `SMALL_MODEL=openai/gpt-oss-20b` and `STRONG_MODEL=openai/gpt-oss-120b`. Day 2 uses the small tier. Access and quotas depend on the Groq account. The pinned public encoder downloads on the first index build and can subsequently rebuild with `--offline`.
-
-Run the services in two PowerShell windows from the repository root:
-
-```powershell
-.\.venv\Scripts\python.exe -m uvicorn backend.app.main:app --host 127.0.0.1 --port 8000
-```
-
-```powershell
-npm.cmd --prefix frontend run dev -- --hostname 127.0.0.1 --port 3000
-```
-
-Open `http://127.0.0.1:3000`. For the exit check submit “What does ID stand for?” and “What time does event registration close?” and expand REG-1. With both services running, `node frontend/check-browser.mjs` automates these checks in headless Edge. Set `EDGE_PATH` for another Chromium installation. The live check sends two requests to Groq.
+The current template keeps `GROQ_API_KEY` blank and configures the small and strong model IDs. A key is required only for live provider generation; keep it in the root `.env`, never the frontend. The encoder is pinned and downloads during first-time setup. The original Day 2 browser check sent two live Groq requests; it is historical evidence, not part of setup.
 
 ## Day 2 verification
 
@@ -223,3 +202,13 @@ SQLite confirmed both manual regressions under v5.1 with handbook/hybrid selecte
 - Three executions have unknown token usage and complete cost: two adaptive and one fixed grounded. Full-run token and cost totals for those modes remain unknown. On 28 paired complete-usage questions, adaptive cost was 336.8% higher than always-small, 82.9% higher than always-strong, and 52.7% lower than fixed grounded. These are matched-subset comparisons, not complete-run savings.
 - Published the run and its nine original evidence files at `benchmarks/scoped-evidence-v6-final/`; the `meridian-v1` and `meridian-v2` archives were not changed. The Benchmarks page now identifies scoped-evidence-v6, separates execution completion from answer quality, discloses missing usage and replays all four modes. Browser verification passed in light and dark themes, including trace replay and mobile-width checks.
 - Final validation: 147 Python tests passed with one existing Starlette TestClient deprecation warning; the production Next.js build and benchmark browser check passed. The generated summary is `benchmarks/scoped-evidence-v6-final/summary.json`.
+
+## Reproducible installation and startup
+
+- The supported clean-clone workflow is `git clone https://github.com/TapasSantoki/NeuroRoute.git`, `Set-Location NeuroRoute`, `.\setup.ps1`, then `.\start.ps1`. Setup requires Windows 10/11 x64, PowerShell 5.1+, 64-bit Python 3.12 and its `py` launcher, and Node.js 20.9+ (Node 24 recommended) with npm 9+. CPU is supported; setup, archived dashboard replay and local calculator queries do not require a Groq key.
+- `setup.ps1` creates the virtual environment only when absent, installs pinned `requirements.txt` with `requirements-constraints.txt`, uses `npm ci`, preserves any existing `.env` and generated files, and creates the required artifact/model directories. An existing unmarked `.venv` is validated but not modified; setup-managed environments can resume dependency installation after interruption. The local `.env` is copied from `.env.example` only when missing. Set `GROQ_API_KEY` there only for live provider generation; never put credentials in the frontend or Git.
+- The frozen `artifacts/classifier.joblib` is checked into Git and matches the classifier hash recorded in the final benchmark manifest. A clean training run produced a different serialized hash, so ordinary setup deliberately does not train or replace this checkpoint. The frozen questions and handbook source remain tracked; the pinned Sentence Transformers model snapshot and generated `artifacts/handbook.npz` retrieval index are local, checksum-verified setup outputs. `artifacts/validation.json` is optional and not needed to serve.
+- `start.ps1` checks prerequisites and required artifacts, refuses occupied ports 8000/3000 without terminating owners, opens backend and frontend windows, and checks `/system` plus archived benchmark replay. Local URLs: dashboard `http://127.0.0.1:3000/`, Playground `/playground`, Benchmarks `/benchmark`, FastAPI docs `http://127.0.0.1:8000/docs`. Stop each service with Ctrl+C in its window. README retains manual two-terminal startup and troubleshooting instructions.
+- Isolated Windows clone verification completed: the pinned Python dependencies and locked frontend packages installed; the pinned encoder downloaded; the locally generated handbook index matched the final benchmark manifest; and the classifier remained the exact frozen file. `pip check` reported no broken requirements, npm reported zero vulnerabilities, and `start.ps1` served `/system` and the archived benchmark without running inference. The browser check covered archive replay, historical replay, both approved themes, trace replay and mobile width. A simulated occupied port was refused while its owner remained running.
+- Follow-up checks for this installation change: `tests/test_day4.py` passed (5 tests); production Next.js build passed; PowerShell parsing and `git diff --check` passed. No live Groq requests or benchmark collection were made. Full-suite status from the prior benchmark milestone remains 147 passing tests.
+- No deployment or push was performed. The final scoped-evidence-v6 archive and historical benchmark directories remain unchanged.

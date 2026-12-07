@@ -10,4 +10,5 @@ node_modules/
 .next/
 artifacts/*
 !artifacts/.gitkeep
+!artifacts/classifier.joblib
 *.sqlite*

@@ -76,31 +76,86 @@ flowchart TD
 - **Grounded answer format.** Generation returns a status, answer text and evidence IDs constrained to the retrieved passages. The verifier independently returns its verdict, reason and supporting IDs. The server validates both responses and retains the model's visible completions and validation reasons in the local execution trace. Configured replacement models must support Groq strict JSON schema output. When the draft and verifier both report missing support, execution can terminate before a revision.
 - **Stack.** Python 3.12, FastAPI, Scikit-learn, Sentence Transformers, FAISS, HTTPX, Groq and SQLite. The frontend uses Next.js, React and Tailwind CSS. Tests use pytest and Playwright with Chromium.
 
-## Install and run
+## Install and run · Windows PowerShell
 
-Tested on Windows PowerShell with Python 3.12 and Node 24. Use a trusted local checkout. Initial dependency and model downloads require network access.
+### Prerequisites
+
+- Windows 10/11 x64, PowerShell 5.1 or later, Git, 64-bit Python 3.12 with the `py` launcher, and Node.js 20.9 or later (Node 24 recommended) with npm 9 or later.
+- Internet access for the pinned Python packages, npm packages and the first download of the pinned Sentence Transformers encoder. Allow enough disk space for the Python/PyTorch environment and model files. CPU is supported; no GPU or Groq key is needed for setup and archive replay.
+
+The setup script checks these versions. It does not install or upgrade Python, Node.js or system software.
+
+### Quick start
+
+```powershell
+git clone https://github.com/TapasSantoki/NeuroRoute.git
+Set-Location NeuroRoute
+.\setup.ps1
+.\start.ps1
+```
+
+`setup.ps1` creates `.venv` only when absent, installs the versions in `requirements.txt` with the inference-critical constraints in `requirements-constraints.txt`, and runs `npm ci` from the frontend lockfile. An existing unmarked `.venv` is checked against the pinned versions and left unchanged; if it is incompatible, setup stops with an explanation rather than changing it. Setup-managed environments can be completed safely after an interrupted install. It creates `.env` from `.env.example` only if no `.env` already exists. Existing environment files and generated artifacts are preserved.
+
+The final benchmark's frozen `artifacts/classifier.joblib` is tracked and checksum-verified; setup never retrains or replaces it. `artifacts/validation.json` is an optional local report produced by the separate training script, not a serving prerequisite. The frozen question CSV and handbook source files are also tracked. Setup downloads the encoder `sentence-transformers/all-MiniLM-L6-v2` at its pinned revision to `artifacts/models/` and builds the local `artifacts/handbook.npz` index if absent. It verifies the dataset, frozen classifier and generated index against the final benchmark manifest. The encoder and index files, SQLite databases and user uploads remain local and ignored by Git. Setup does not make Groq requests or rerun a benchmark.
+
+### Environment configuration
+
+`.env` stays in the backend repository root and is never copied to the frontend. The template supplies the two configured model IDs. For live model generation, set `GROQ_API_KEY` locally in `.env`, then restart the backend. Do not commit or share the key. A key is **not** required to open the dashboard, replay the final or historical benchmark traces, inspect the system, or run local calculator queries. Without a key, live requests requiring an LLM return a provider-configuration error.
+
+Keep the configured models and rates unchanged when comparing against published measurements. Model IDs and `MODEL_RATES_JSON` affect reported costs; request limits and retrieval settings are also configurable for experiments, but changing them means the published measurements no longer describe that configuration. [Create a Groq key](https://console.groq.com/keys) · [Model pricing](https://console.groq.com/docs/models)
+
+### Startup, shutdown and URLs
+
+`start.ps1` checks dependencies, `.env`, the classifier, the pinned encoder/index and the tracked final benchmark archive. It refuses to start if either port 8000 or 3000 is occupied, reports the owning process, and never terminates processes. It opens separate backend and frontend windows, checks `/system` and the dashboard's archived-report proxy, then prints the local URLs. Press **Ctrl+C** in each service window to stop it.
+
+- Dashboard: [http://127.0.0.1:3000/](http://127.0.0.1:3000/)
+- Playground: [http://127.0.0.1:3000/playground](http://127.0.0.1:3000/playground)
+- Final benchmark: [http://127.0.0.1:3000/benchmark](http://127.0.0.1:3000/benchmark)
+- FastAPI docs: [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs)
+- Backend system check: [http://127.0.0.1:8000/system](http://127.0.0.1:8000/system)
+
+Startup checks only read the archived report; they do not execute inference or collect benchmark cases.
+
+### Manual fallback
+
+If you prefer individual commands, run setup steps from the repository root in a fresh checkout. These commands install into `.venv`; do not run them over a virtual environment you need to preserve. The `setup.ps1` workflow protects an existing unmarked environment.
 
 ```powershell
 py -3.12 -m venv .venv
-.\.venv\Scripts\python -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt -c requirements-constraints.txt
 npm.cmd --prefix frontend ci
-.\.venv\Scripts\python -m scripts.train_classifier
-.\.venv\Scripts\python -m scripts.build_index
 if (!(Test-Path .env)) { Copy-Item .env.example .env }
+New-Item -ItemType Directory -Force artifacts, artifacts\models
 ```
 
-For live generation, set `GROQ_API_KEY` in the root `.env` and restart FastAPI. The backend reads it. Leave the frontend free of credentials. The model IDs are configurable via `SMALL_MODEL` and `STRONG_MODEL`. When changing a model, set its input/output prices per million tokens in `MODEL_RATES_JSON`. `MAX_MODEL_CALLS`, `REQUEST_TIMEOUT_SECONDS` and `MAX_REQUEST_USD` control the limits. [Create a Groq key](https://console.groq.com/keys) · [Model pricing](https://console.groq.com/docs/models)
-
-Run each command from the repository root in a separate terminal:
+The classifier is supplied as the frozen tracked artifact; do not run `scripts.train_classifier` for a normal install. To build the handbook index on a fresh checkout (only if `artifacts\handbook.npz` is absent):
 
 ```powershell
-.\.venv\Scripts\python -m uvicorn backend.app.main:app --port 8000
+.\.venv\Scripts\python.exe -m scripts.build_index
+```
+
+The first index build downloads the pinned encoder. If the exact encoder snapshot is already present locally, `.\.venv\Scripts\python.exe -m scripts.build_index --offline` avoids network access. Do not rebuild over an existing frozen index.
+
+Start the services in two PowerShell windows from the repository root:
+
+```powershell
+.\.venv\Scripts\python.exe -m uvicorn backend.app.main:app --host 127.0.0.1 --port 8000
+```
+
+```powershell
 npm.cmd --prefix frontend run dev -- --hostname 127.0.0.1 --port 3000
 ```
 
-For a production frontend, run `npm.cmd --prefix frontend run build`, then `npm.cmd --prefix frontend run start -- --hostname 127.0.0.1 --port 3000` in place of the development command.
+Stop each with **Ctrl+C** in its own window. For a production frontend, run `npm.cmd --prefix frontend run build`, then `npm.cmd --prefix frontend run start -- --hostname 127.0.0.1 --port 3000` instead of the development command.
 
-Open [Inference Playground](http://127.0.0.1:3000/playground), [Benchmarks](http://127.0.0.1:3000/benchmark) or [API docs](http://127.0.0.1:8000/docs). Ask “What time does event registration close?” and expand REG-1. For synthesis try “Can a late volunteer register on January 11 if the coordinator approved in writing?” Plain `POST /query` plans without executing. Add `?run=true` to execute. Set the JSON field `mode` to `baseline` for the fixed path.
+### Troubleshooting
+
+- **A PowerShell script is blocked:** if your execution policy prevents running local scripts, use a process-scoped setting for that terminal: `Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass`, then rerun the script. This does not change the machine-wide policy.
+- **Port 8000 or 3000 is occupied:** `start.ps1` prints the owner name and PID and stops without killing anything. Inspect that process and stop it yourself if appropriate, then retry. Manual startup commands also report the bind error.
+- **Missing Python modules or `node_modules`:** run `.\setup.ps1`; inspect its first failed step. It uses pinned requirements and `npm ci`, not package upgrades.
+- **Encoder download fails:** ensure Hugging Face model downloads are reachable, then rerun `.\setup.ps1`. Partial downloads are left in the local model directory for the downloader to resume. No existing index is overwritten.
+- **An artifact checksum fails:** setup stops rather than substituting a different classifier or index. Preserve the local artifact and compare it with the tracked final benchmark manifest before repairing the checkout.
+- **Live query reports missing `GROQ_API_KEY`:** set the key in the root `.env` and restart the backend. Benchmark replay and local calculator queries still work without it.
 
 ## Live comparison
 

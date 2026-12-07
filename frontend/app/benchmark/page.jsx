@@ -30,7 +30,6 @@ const finalMeasures = [
   ["Missing output-token totals", "missing_output_tokens"],
   ["Mean latency", "mean_ms", "ms"],
   ["Median latency", "median_ms", "ms"],
-  ["p95 latency", "p95_ms", "ms"],
   ["Correct unanswerable abstentions", "correct_abstentions_unanswerable"],
   ["Incorrect answerable abstentions", "incorrect_abstentions_answerable"],
   ["Missed answerable clarifications", "missed_answerable_clarifications"],
