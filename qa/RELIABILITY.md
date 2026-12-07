@@ -2,7 +2,39 @@
 
 ## Release decision, 7 December 2026
 
-**Hold the final 120-run benchmark pending a stable provider connection and a restart of the operator's backend on the current checkout.** Commit `d55bb5d` changes the policy from `reliability-v5.1` to `scoped-evidence-v6`. The targeted manual routing and entity failures passed on the new code. Model availability remained intermittent. The historical decision and traces below describe the prior release.
+**The collector reliability correction is implemented and verified. Do not start the final 120-run benchmark until separately approved by the operator.** The operator restarted the backend on the current checkout, and six sequential authenticated provider probes succeeded. These short probes do not rule out intermittent connectivity. Commit `d55bb5d` changes the policy from `reliability-v5.1` to `scoped-evidence-v6`. The historical decision and traces below describe the prior release.
+
+## Final benchmark readiness preflight · 7 December 2026
+
+The operator confirmed the restarted backend reports `scoped-evidence-v6` from `/system`. Four manual regressions then passed:
+
+| Scenario | Verified result |
+|---|---|
+| Australia capital paraphrase | Direct route and correct answer |
+| Orion Hackathon deadline | Abstained with `subject_absent`; zero provider calls, tokens and estimated provider cost; 71 ms |
+| Meridian Hackathon deadline | Correct grounded answer |
+| Calculator | Correct deterministic answer with zero provider calls |
+
+Six authenticated requests through the existing `GroqProvider` used the factual question “What is the capital of France?”, an eight-second timeout, and four-second pauses. Tiers alternated, with three requests per configured model. No retries were made. The adapter returned token usage on every successful response; answer text and credentials are intentionally not recorded here.
+
+| Attempt | Model | Outcome | Latency | Input / output tokens | Sanitized error |
+|---:|---|---|---:|---:|---|
+| 1 | `openai/gpt-oss-20b` | Success | 1193.2 ms | 117 / 16 | — |
+| 2 | `openai/gpt-oss-120b` | Success | 943.4 ms | 117 / 21 | — |
+| 3 | `openai/gpt-oss-20b` | Success | 883.0 ms | 117 / 16 | — |
+| 4 | `openai/gpt-oss-120b` | Success | 1331.5 ms | 117 / 21 | — |
+| 5 | `openai/gpt-oss-20b` | Success | 1002.0 ms | 117 / 16 | — |
+| 6 | `openai/gpt-oss-120b` | Success | 1031.4 ms | 117 / 21 | — |
+
+The frozen input has 90 rows (45 train, 15 validation, 30 held out), 30 unique test IDs and no question groups split across assignments. The two historical manifests record the same dataset SHA-256 as the current CSV. The four modes are `adaptive`, `always_small`, `always_strong` and `baseline`. The rubric in `data/README.md` specifies required facts, source IDs, equivalent wording and expected abstentions.
+
+`app.state.settings.model_dump()` is safe for the current manifest: `Settings` contains policy/runtime settings, model rates and thresholds, but no credential field. `GROQ_API_KEY` belongs to the provider object and is not included. No secret values were inspected or written.
+
+The collector creates its requested output directory with `exist_ok=False`, so it will not overwrite either historical archive; raw output is line-buffered and each normal HTTP response is written before the next request. However, `TestClient` uses its default exception-raising behavior and the loop does not catch exceptions from `client.post()` or `response.json()`. An uncaught TestClient/application exception or malformed JSON can terminate collection without recording that attempted arm. For ordinary returned responses, the raw row is saved before `body["status"]` is printed, so a malformed response shape can also stop the run after one row. `blind.json` and `key.json` are written only after all 120 responses; `scripts.report` rejects missing or duplicate pairs. A partial `raw.jsonl` is manually inspectable, but there is no resumable run state or explicit record of unattempted case/mode pairs.
+
+The approved correction adds `execution-ledger.json`, with one unique entry per planned case/mode pair and status, timestamps, HTTP status, request ID, raw-recorded flag and sanitized diagnostic. The ledger is atomically persisted before dispatch and after every arm. Valid provider-error responses retain the existing raw-row format and are marked failed; unexpected application exceptions and malformed or invalid responses are recorded without exposing exception messages, and collection continues. Those invalid responses have no raw row, so the run is marked incomplete and blind/key files are not generated. KeyboardInterrupt marks the active arm interrupted and leaves later arms unattempted. An abrupt stop leaves the last persisted state, which may contain an in-progress arm; the report will not treat that run as complete. No automatic resume is attempted.
+
+The report generator now requires a complete, internally consistent ledger for new ledger-backed runs, in addition to the existing 120-pair, blind-grade and key checks. Historical reports without a ledger retain their existing contract. The collector still requires a new positional output directory; the bare `python -m scripts.evaluate` command does not start collection. Its four-second default pause and existing HTTP 429 Retry-After delay are unchanged. The live benchmark was not run and historical archives were not modified.
 
 ### Incident reconstruction
 

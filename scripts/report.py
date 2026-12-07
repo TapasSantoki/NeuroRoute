@@ -22,6 +22,35 @@ def all_known_sum(values):
     return None if None in values else sum(values)
 
 
+def validate_execution_ledger(folder, manifest, expected):
+    ledger_name = manifest.get("execution_ledger")
+    if ledger_name is None:
+        return
+    if not isinstance(ledger_name, str) or Path(ledger_name).name != ledger_name:
+        raise ValueError("Invalid execution ledger path")
+    path = folder / ledger_name
+    if not path.is_file():
+        raise ValueError("Execution ledger is missing")
+    ledger = load(path)
+    if ledger.get("run_status") != "completed" or ledger.get("grading_status") != "ready":
+        raise ValueError("Evaluation run is incomplete; aggregate report is unavailable")
+    executions = ledger.get("executions")
+    if not isinstance(executions, list):
+        raise ValueError("Execution ledger is invalid")
+    pairs = [(item.get("case_id"), item.get("mode")) for item in executions]
+    if len(pairs) != len(expected) or set(pairs) != expected or len(set(pairs)) != len(pairs):
+        raise ValueError("Execution ledger does not match the complete evaluation plan")
+    if any(item.get("status") not in ("completed", "failed") or not item.get("raw_recorded")
+           for item in executions):
+        raise ValueError("Execution ledger contains unmatched or unfinished executions")
+    if ledger.get("planned_count") != len(expected) or ledger.get("raw_response_count") != len(expected):
+        raise ValueError("Execution ledger does not contain all planned responses")
+    counts = {status: sum(item.get("status") == status for item in executions)
+              for status in ("unattempted", "in_progress", "completed", "failed", "interrupted")}
+    if ledger.get("counts") != counts:
+        raise ValueError("Execution ledger counts are inconsistent")
+
+
 def metrics(rows):
     results = [row["result"] for row in rows]
     n = len(rows)
@@ -52,14 +81,15 @@ def metrics(rows):
 
 
 def make_report(folder):
-    raw = [json.loads(line) for line in (folder/"raw.jsonl").read_text(encoding="utf8").splitlines()]
-    key, grades = load(folder/"key.json"), load(folder/"grades.json")
     held = {case["id"]: case for case in cases()}
     manifest = load(folder / "manifest.json")
     selected = manifest.get("modes", MODES)
     if tuple(selected) not in (MODES, EVALUATION_MODES):
         raise ValueError("Unsupported evaluation mode contract")
     expected = {(case_id, mode) for case_id in held for mode in selected}
+    validate_execution_ledger(folder, manifest, expected)
+    raw = [json.loads(line) for line in (folder/"raw.jsonl").read_text(encoding="utf8").splitlines()]
+    key, grades = load(folder/"key.json"), load(folder/"grades.json")
     pairs = [(row["case"]["id"], row["result"]["mode"]) for row in raw]
     if set(pairs) != expected or len(pairs) != len(expected):
         raise ValueError("Missing or duplicate evaluation pair")
@@ -73,8 +103,8 @@ def make_report(folder):
         grade = mapped[pair]
         if type(grade["pass"]) is not bool or not grade["reason"].strip():
             raise ValueError("Every case needs an explicit grade and reason")
-        if row["result"]["status"] == "error" and grade["pass"]:
-            raise ValueError("Provider errors must be scored as misses")
+        if (row["result"]["status"] == "error" or row.get("http_status", 200) >= 400) and grade["pass"]:
+            raise ValueError("HTTP and provider errors must be scored as misses")
         row["grade"] = grade
         comparison.append(dict(id=pair[0],mode=pair[1],question=row["case"]["question"],
                                grade=grade,request_id=row["result"]["request_id"]))
