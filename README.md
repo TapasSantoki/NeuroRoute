@@ -2,6 +2,18 @@
 
 NeuroRoute is a four-day prototype for **SNH-AI-02, Self-Optimizing AI Inference Architecture**. The challenge asks how much computation an input needs. A fixed pipeline can overspend on simple questions and give complex ones too little evidence or verification. NeuroRoute answers general questions and questions about a fictional event, Meridian Build Weekend. Each response comes with the plan, the actual operations and the reason execution stopped. [Original challenge, pages 3–5](AI%20Track%20_%20SpectoV%20National%20Hackathon.pdf)
 
+### Challenge requirements and implementation evidence
+
+The challenge statement describes a complexity estimator, per-input model/tool graph generation and execution, confidence checking, escalation or termination, cost and latency tracking, and measured comparison with a fixed pipeline. It calls for at least three computational components. The table maps those requirements to this prototype; it does not imply broader production readiness.
+
+| Challenge requirement | Implemented behavior | Evidence |
+|---|---|---|
+| Estimate input complexity and route dynamically | A saved TF-IDF/logistic-regression classifier predicts Direct, Lookup or Synthesis; the policy uses its probabilities and budgets to choose the initial route. | [Classifier](backend/app/classifier.py), [policy](backend/app/policy.py), [routing tests](tests/test_day1.py) |
+| Generate and execute a per-input computation graph with multiple components | The policy returns ordered steps; one executor records actual local, retrieval, generation, verification and escalation attempts. The UI distinguishes the initial plan from the recorded execution. | [Executor](backend/app/executor.py), [execution trace UI](frontend/app/RunDetails.jsx), [executor tests](tests/test_day3.py) |
+| Check confidence and escalate or stop | Evidence, citations and verification inform bounded escalation, clarification or abstention; call, time and cost limits constrain execution. | [Grounding checks](backend/app/grounding.py), [policy](backend/app/policy.py), [reliability tests](tests/test_reliability.py) |
+| Track computational cost and latency | Per-step and request traces record measured duration, provider usage and price estimates; unavailable usage remains unknown. | [Accounting](backend/app/accounting.py), [provider adapter](backend/app/provider.py), [SQLite store](backend/app/store.py) |
+| Compare adaptive execution with a fixed pipeline | One frozen 30-case evaluation records four modes, 120 attempted executions and blind rubric grades. Adaptive scored 23/30 versus 18/30 for fixed grounded; limitations and incomplete usage are reported below. | [Frozen manifest](benchmarks/scoped-evidence-v6-final/manifest.json), [raw rows](benchmarks/scoped-evidence-v6-final/raw.jsonl), [grades](benchmarks/scoped-evidence-v6-final/grades.json), [summary](benchmarks/scoped-evidence-v6-final/summary.json) |
+
 ## Live workspace
 
 Open [Overview](http://127.0.0.1:3000/) and choose **Open playground** to run a query. The pathway explorer opens saved adaptive executions. The performance strip identifies the published benchmark used for its metrics.
@@ -217,7 +229,9 @@ node frontend/check-browser.mjs --day3
 node frontend/check-benchmark.mjs
 ```
 
-The first browser script makes live calls. The second replays archived data. Both default to local Microsoft Edge. Set `EDGE_PATH` to another Chromium executable when needed. The full setup, scoring artifacts and measured results are intended for local review. See [progress](PROGRESS.md), [three-minute demo](DEMO.md) and [technical interview](INTERVIEW.md).
+The live browser scripts can make provider calls; the archive browser check replays saved data. They default to local Microsoft Edge. Set `EDGE_PATH` to another Chromium executable when needed. The final regression suite passed **153 tests**, including the six retrieval-evaluation tests, with no failures or skips and one existing Starlette test-client deprecation warning. The production frontend build passed. Browser checks covered the nine routes, presets, local calculator and abstention behavior, archived trace replay, execution details, retrieval metrics, both themes and 390-pixel mobile layout.
+
+For the judge walkthrough, see [DEMO.md](DEMO.md). Detailed retained QA and reliability evidence is in [qa/REVIEW.md](qa/REVIEW.md) and [qa/RELIABILITY.md](qa/RELIABILITY.md).
 
 ## Final benchmark · scoped-evidence-v6
 
@@ -247,6 +261,22 @@ The final four-mode run covers the frozen 30-case held-out split: 120 planned an
 Adaptive gained 11 passes (+36.7 percentage points) over each model-only control and five (+16.7 points) over fixed grounded. It was slower than both model-only controls (mean latency +37.0% versus always-small and +35.6% versus always-strong), but faster than fixed grounded (mean −37.8%, median −47.3%, p95 −19.1%) and used 24 fewer calls than fixed grounded. On 28 paired questions with complete usage, adaptive's measured cost was 336.8% above always-small and 82.9% above always-strong, but 52.7% below fixed grounded. These are matched-subset results, not full-run totals.
 
 Three executions have unknown input/output usage and complete cost: two adaptive and one fixed-grounded. The known cost subtotals above are not complete-run costs. The target was met against fixed grounded on the measured median-latency criterion and quality condition; this does not establish a cost saving. Each mode is represented by one run over 30 cases, so the results do not estimate run-to-run variance or broader generalization. Historical `meridian-v1` and `meridian-v2` results below retain their original labels and data.
+
+### Retrospective retrieval evaluation
+
+These are deterministic source-level retrieval metrics derived from the existing `scoped-evidence-v6-final` archive, not additional benchmark measurements or new provider runs. The evaluated mode is adaptive. The ranking is the archived hybrid candidate ranking (before selecting the passages forwarded to the model), deduplicated by source-section ID while preserving first rank. Relevance labels are the source-section IDs in the frozen rubric, not independently annotated passage labels.
+
+Of the 120 archived execution rows, 16 adaptive answerable Lookup/Synthesis cases are eligible; the other 104 rows are excluded because they are other modes, Direct cases or expected abstentions. All 16 eligible cases have usable candidate diagnostics, including one failed execution whose ranking was recorded. Each ranking contains 8–12 distinct sources, so all support K=1, 3 and 5. Direct and unanswerable cases have no applicable required source set and are not included.
+
+For each query, Hit@K is 1 when any required source appears in the top K, Recall@K is the fraction of required sources retrieved, Precision@K is relevant sources in the top K divided by K, and reciprocal rank is the inverse rank of the first required source (or zero when none appears). Reported values are macro-averages over all 16 cases. Since every ranking has at least five sources, the fixed-K precision denominator is available for every case.
+
+| K | Hit rate@K | Recall@K | Precision@K |
+|---:|---:|---:|---:|
+| 1 | 100.00% | 81.25% | 100.00% |
+| 3 | 100.00% | 100.00% | 45.83% |
+| 5 | 100.00% | 100.00% | 27.50% |
+
+**MRR: 1.000.** This small source-labeled set measures candidate retrieval only. It does not measure final forwarded-evidence relevance, answer correctness or factual entailment, and it does not establish universal retrieval quality. Reproduce the calculation without provider calls with `.\.venv\Scripts\python.exe -m scripts.retrieval_eval benchmarks\scoped-evidence-v6-final`; the implementation is [scripts/retrieval_eval.py](scripts/retrieval_eval.py), with focused cases in [tests/test_retrieval_eval.py](tests/test_retrieval_eval.py).
 
 ## Historical benchmark · meridian-v2
 
