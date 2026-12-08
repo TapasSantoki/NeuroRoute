@@ -2,6 +2,7 @@
 import json
 
 from fastapi import APIRouter, HTTPException, Response
+from scripts.retrieval_eval import evaluate_archive
 
 from .classifier import ROOT
 
@@ -25,7 +26,10 @@ def summary(response: Response, version: str | None = None):
     _, folder, report = latest(version)
     manifest = json.loads((folder / "manifest.json").read_text(encoding="utf8"))
     response.headers["X-Policy-Version"] = manifest["settings"]["policy_version"]
-    return report
+    public_report = dict(report)
+    if folder.name == "scoped-evidence-v6-final":
+        public_report["retrieval_quality"] = evaluate_archive(folder)
+    return public_report
 
 
 @router.get("/latest/runs/{request_id}")

@@ -132,6 +132,26 @@ export default function Benchmark() {
             </tr>;
           })}
         </tbody></table></div></section>}
+      {scopedV6 && report.retrieval_quality && (() => {
+        const retrieval = report.retrieval_quality;
+        const atK = retrieval.at_k;
+        return <section className="panel"><h2>Retrieval quality</h2>
+          <div className="metrics retrieval-metrics">
+            <div className="metric"><span>Eligible queries</span><strong>{retrieval.eligible_query_count}</strong><small>Adaptive · answerable source-labeled cases</small></div>
+            <div className="metric"><span>Recall@3</span><strong>{format(atK["3"].recall,"%")}</strong><small>Macro-averaged source recall</small></div>
+            <div className="metric"><span>Precision@3</span><strong>{format(atK["3"].precision,"%")}</strong><small>Relevant sources among top 3</small></div>
+            <div className="metric"><span>MRR</span><strong>{retrieval.mrr.toFixed(3)}</strong><small>Mean first-relevant rank</small></div>
+            <div className="metric"><span>Hit rate@1</span><strong>{format(atK["1"].hit_rate,"%")}</strong><small>Any required source at rank 1</small></div>
+          </div>
+          <div className="retrieval-detail"><p><b>Evaluated mode:</b> Adaptive NeuroRoute · <b>Ranking stage:</b> deduplicated hybrid candidate ranking · <b>Relevance:</b> source sections named by the frozen rubric.</p>
+            <p className="muted">Candidate rankings are distinct from the three passages ultimately forwarded as evidence. Source IDs are deduplicated in rank order. Precision@K divides relevant source hits by K, even if fewer than K sources are ranked; missing rankings would receive no hits. Macro-averages include all eligible answerable lookup/synthesis cases and a failed execution if retrieval diagnostics are usable.</p>
+          </div>
+          <div className="table-box retrieval-table"><table><thead><tr><th>K</th><th>Hit rate@K</th><th>Recall@K</th><th>Precision@K</th></tr></thead><tbody>
+            {[1,3,5].map(k=><tr key={k}><td>{k}</td><td>{format(atK[String(k)].hit_rate,"%")}</td><td>{format(atK[String(k)].recall,"%")}</td><td>{format(atK[String(k)].precision,"%")}</td></tr>)}
+          </tbody></table></div>
+          <p className="muted mt-3">Source-level relevance is not passage-level independent annotation and does not establish answer correctness or factual entailment. These values cover 16 small, frozen cases, not universal retrieval quality.</p>
+        </section>;
+      })()}
       <section className="panel"><h2>Run totals, execution and answer quality</h2><p className="muted">Rubric accuracy and execution completion are separate. USD estimates use provider-reported tokens and configured unit prices; billing is determined by Groq.</p>
         <table><thead><tr><th>Metric</th>{Object.keys(report.modes).map(m=><th key={m}>{m==="baseline"?"Fixed grounded":m.replaceAll("_"," ")}</th>)}</tr></thead><tbody>
         {[...measures,...(scopedV6?finalMeasures:[])].map(([label,key,unit])=><tr key={key}><td>{label}</td>

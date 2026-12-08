@@ -3,9 +3,29 @@ const words = value => value.replaceAll("_", " ");
 const money = value => value == null ? "Unknown" : "$" + value.toFixed(8);
 const time = value => value < 1000 ? Math.round(value) + " ms" : (value / 1000).toFixed(2) + " s";
 
+const stageLabels = {
+  classifier: "Classification",
+  policy: "Planning",
+  calculator: "Calculator",
+  retrieve_top_3: "Retrieval",
+  small_answer: "Model generation",
+  strong_answer: "Model generation",
+  small_cited_answer: "Model generation",
+  strong_draft: "Model generation",
+  small_verify: "Verification",
+};
+
+function stageLabel(step, escalations) {
+  if (step.component === "strong_draft" && escalations.length) return "Revision";
+  return stageLabels[step.component] || words(step.component);
+}
+
 export default function RunDetails({ run }) {
   const { totals, prediction } = run;
   const decisions = run.plan.decisions;
+  const executedComponents = new Set(run.trace.map(step => step.component));
+  const skippedSteps = (run.plan.steps || []).filter(step => !executedComponents.has(step));
+  const verification = run.verification.at(-1);
   const issue = run.signals.filter(s => s !== run.stop_reason).at(-1);
   const outcome = run.status === "abstained" && run.stop_reason === "confidence_insufficient"
     ? "Answer withheld after the evidence checks" + (issue ? " · " + words(issue) : "") : words(run.stop_reason);
@@ -23,7 +43,15 @@ export default function RunDetails({ run }) {
           ["Latency", time(totals.elapsed_ms)], ["Estimated USD", money(totals.cost_usd)]].map(([label,value]) =>
           <div key={label}><small>{label}</small><b className="block font-mono text-sm">{value}</b></div>)}
       </div></section>
-    <section className="panel"><h2>Execution graph</h2><p className="muted mt-1">{words(run.plan.reason)} · {run.status}</p>
+    <section className="panel"><h2>Execution graph</h2>
+      <div className="execution-summary" aria-label="Execution summary">
+        <div><small>Selected pathway</small><b>{words(run.plan.route)}</b></div>
+        <div><small>Planner reason</small><b>{words(run.plan.reason)}</b></div>
+        <div><small>Stop reason</small><b>{words(run.stop_reason)}</b></div>
+        <div><small>Provider calls</small><b>{totals.provider_calls}</b></div>
+        {run.verification.length > 0 && <div><small>Verification</small><b>{verification?.supported ? "Supported" : "Rejected"}</b></div>}
+        {run.escalations.length > 0 && <div><small>Escalations</small><b>{run.escalations.length}</b></div>}
+      </div>
       {decisions && <details open><summary>Initial planner decisions</summary><Facts rows={[
         ["Pathway",run.plan.route],["Complexity",decisions.complexity],["Input modality",decisions.modality],
         ["Retrieval",decisions.needs_retrieval?"Required":"Skipped"],["Calculator",decisions.needs_tool?"Required":"Skipped"],
@@ -31,12 +59,23 @@ export default function RunDetails({ run }) {
         ["Initial model budget",run.plan.model_call_budget+" calls"],["Request ceiling",decisions.max_provider_calls+" calls · "+money(decisions.max_cost_usd)+" · "+decisions.deadline_seconds+" s"],
         ["Output ceiling",decisions.max_output_tokens_per_call+" tokens per call"],["Reasons",decisions.reasons.map(words).join(" · ")]
       ]}/></details>}
-      <ol className="flow mt-5" aria-label="Executed components">
-        {run.trace.map((s) => <li key={s.sequence} className="flex items-center gap-2">
-
+      <div className="execution-plan"><div><small>Initial plan</small><span>{run.plan.steps.map(words).join(" → ") || "No provider or tool steps"}</span></div>
+        {skippedSteps.length > 0 && <div className="skipped-plan"><small>Not executed</small><span>{skippedSteps.map(words).join(" · ")}</span></div>}
+      </div>
+      <ol className="execution-flow" aria-label="Executed components in true sequence">
+        {run.trace.map((s) => <li key={s.sequence} className={"execution-step execution-"+s.status}>
           <div className="node">
-            <b className="text-sm">{words(s.component)}</b>{s.component === "calculator" && s.completion && <span className="block">Result · {s.completion}</span>}<small className="block">{s.status} · {time(s.elapsed_ms)}</small>
-          </div></li>)}
+            <span className="execution-stage">{stageLabel(s, run.escalations)}</span>
+            <b className="text-sm">{words(s.component)}</b>
+            {s.component === "calculator" && s.completion && <span className="execution-result">Result · {s.completion}</span>}
+            <span className={"execution-status execution-status-"+s.status}>{s.status}</span>
+            <small className="execution-model">{s.model || "Local"}</small>
+            <small className="execution-metric">Latency · {time(s.elapsed_ms)}</small>
+            <small className="execution-metric">Tokens · {s.input_tokens ?? "Unknown"} / {s.output_tokens ?? "Unknown"}</small>
+            <small className="execution-metric">Cost · {money(s.cost_usd)}</small>
+            {s.validation && <small className="execution-validation">Validation · {words(s.validation)}</small>}
+          </div>
+        </li>)}
       </ol>
       <details className="mt-4"><summary>Step usage and decisions</summary><div className="overflow-x-auto">
         <table><thead><tr>{["Component","Model","Reason","Tokens in / out","Estimated USD"].map(x=><th key={x}>{x}</th>)}</tr></thead>
